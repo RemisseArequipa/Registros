@@ -38,18 +38,21 @@ button { min-height:46px; border:0; border-radius:7px; padding:10px 16px; cursor
 #guardar { display:block; margin-left:auto; color:white; background:#932936 }
 button:disabled { opacity:.55; cursor:default }
 [aria-invalid=true],.turnos input[aria-invalid=true] + span { border:2px solid #a82c37; background:#fff0f1 }
-dialog { max-width:min(420px,90vw); padding:26px; border:0; border-radius:12px; color:#202731 }
+dialog { width:min(420px,90vw); padding:26px; border:0; border-radius:12px; color:#202731 }
 dialog::backdrop { background:#131c29aa }
 dialog h2 { padding-right:28px }
 #cerrar { position:absolute; right:4px; top:4px; background:white; font-size:24px }
 [hidden] { display:none!important }
 @media(max-width:620px) {
   .grid { grid-template-columns:minmax(0,1fr) }
-  header { gap:14px } header img { width:96px }
-  section { padding:16px } #guardar { width:100% }
+  header { gap:14px }
+  header img { width:96px }
+  section { padding:16px }
+  #guardar { width:100% }
 }
 </style>
 </head>
+
 <body>
 <header>
   <img src="./logo" alt="Remisse Arequipa">
@@ -60,6 +63,7 @@ dialog h2 { padding-right:28px }
 <form id="viaje" novalidate>
   <section>
     <h2>Datos del servicio</h2>
+
     <div class="grid">
       <label class="field">Empresa
         <select id="empresa" required>
@@ -77,13 +81,22 @@ dialog h2 { padding-right:28px }
         </select>
       </label>
 
+      <label class="field">Lugar de origen
+        <select id="origen" required>
+          <option value="">Seleccione el lugar de origen</option>
+          <option>METSO SACHACA</option>
+          <option>METSO RIO SECO</option>
+        </select>
+      </label>
+
       <label class="field">Fecha de servicio
         <input type="date" id="fecha" required>
       </label>
 
       <div>
         <label class="field">N.º de conductor
-          <input id="conductor" inputmode="numeric" placeholder="01 a 120" required>
+          <input id="conductor" type="text" inputmode="numeric"
+                 maxlength="3" placeholder="01 a 120" autocomplete="off" required>
         </label>
         <label class="check">
           <input type="checkbox" id="apoyo">Soy apoyo
@@ -92,7 +105,7 @@ dialog h2 { padding-right:28px }
 
       <label class="field" id="grupoNombre" hidden>
         Nombre completo del conductor de apoyo
-        <input id="nombre" maxlength="150">
+        <input id="nombre" type="text" maxlength="150" autocomplete="name">
       </label>
     </div>
 
@@ -111,16 +124,19 @@ dialog h2 { padding-right:28px }
 
   <section>
     <h2>Horario del servicio</h2>
+
     <div class="grid">
       <fieldset>
         <legend>Hora de inicio</legend>
         <div class="reloj" id="inicio"></div>
       </fieldset>
+
       <fieldset>
         <legend>Hora de fin</legend>
         <div class="reloj" id="fin"></div>
       </fieldset>
     </div>
+
     <p id="manana" hidden>El servicio termina al día siguiente</p>
   </section>
 
@@ -150,8 +166,6 @@ dialog h2 { padding-right:28px }
 <script>
 "use strict";
 
-// Coloca aquí la URL pública del intermediario una vez configurado.
-// La URL privada del flujo de OneDrive se guarda únicamente en el servidor.
 const API_REGISTRO = "";
 
 const $ = id => document.getElementById(id);
@@ -184,8 +198,10 @@ function modoApoyo() {
 }
 
 function completarNumero() {
-  if (/^[1-9]$/.test($("conductor").value)) {
-    $("conductor").value = "0" + $("conductor").value;
+  const campo = $("conductor");
+
+  if (/^[1-9]$/.test(campo.value)) {
+    campo.value = "0" + campo.value;
   }
 }
 
@@ -198,13 +214,30 @@ function restringir(campo, patron) {
 
   campo.addEventListener("input", () => {
     const valor = campo.value.normalize("NFC");
-    if (patron.test(valor)) anterior = valor;
+
+    if (patron.test(valor)) {
+      anterior = valor;
+    }
+
     campo.value = anterior;
   });
 }
 
-restringir($("conductor"), /^[0-9]*$/);
+restringir($("conductor"), /^[0-9]{0,3}$/);
 restringir($("nombre"), /^[\p{L} ]*$/u);
+
+$("conductor").addEventListener("input", () => {
+  const campo = $("conductor");
+
+  if (Number(campo.value) > 120) {
+    campo.value = "";
+    avisar(
+      "Revise el número de conductor",
+      "El máximo permitido es 120. Ingrese el número nuevamente.",
+      campo
+    );
+  }
+});
 
 $("conductor").onblur = completarNumero;
 $("apoyo").onchange = modoApoyo;
@@ -240,6 +273,7 @@ for (const tipo of ["inicio", "fin"]) {
 
 function hora(tipo) {
   const [h, m, periodo] = [...$(tipo).children].map(s => s.value);
+
   if (!h || !m || !periodo) return "";
 
   const hora24 = Number(h) % 12 + (periodo === "PM" ? 12 : 0);
@@ -249,6 +283,7 @@ function hora(tipo) {
 function horario() {
   const inicio = hora("inicio");
   const fin = hora("fin");
+
   $("manana").hidden = !(inicio && fin && fin < inicio);
 }
 
@@ -264,6 +299,7 @@ function agregar(enfocar) {
   label.textContent = "DNI del pasajero " + numero;
 
   const dni = document.createElement("input");
+  dni.type = "text";
   dni.inputMode = "numeric";
   dni.autocomplete = "off";
   dni.placeholder = "8 dígitos";
@@ -282,16 +318,22 @@ $("agregar").onclick = () => agregar(true);
 
 function errorDe(campo) {
   if (campo.disabled) return "";
+
   const valor = campo.value;
 
   if (campo === $("empresa") && !valor) {
     return "Seleccione la empresa.";
   }
 
+  if (campo === $("origen") && !valor) {
+    return "Seleccione el lugar de origen.";
+  }
+
   if (campo === $("fecha")) {
     if (!valor) return "Complete la fecha de servicio.";
+
     if (valor < campo.min || valor > campo.max) {
-      return "Seleccione la fecha de hoy o de ayer";
+      return "Seleccione la fecha de hoy o de ayer.";
     }
   }
 
@@ -303,8 +345,14 @@ function errorDe(campo) {
     }
   }
 
-  if (campo === $("nombre") && !valor.trim()) {
-    return "Ingrese el nombre completo del conductor de apoyo.";
+  if (campo === $("nombre")) {
+    if (!valor.trim()) {
+      return "Ingrese el nombre completo del conductor de apoyo.";
+    }
+
+    if (!/^\p{L}+(?: +\p{L}+)*$/u.test(valor.trim())) {
+      return "Ingrese el nombre usando únicamente letras y espacios.";
+    }
   }
 
   if (campo === $("dia") && !form.elements.turno.value) {
@@ -319,6 +367,7 @@ function errorDe(campo) {
       "Seleccione los minutos de ",
       "Seleccione AM o PM para la hora de "
     ];
+
     return frases[indice] + tipo + ".";
   }
 
@@ -326,6 +375,7 @@ function errorDe(campo) {
     if (!/^[0-9]{8}$/.test(valor)) {
       const entradas = [...$("pasajeros").querySelectorAll("input")];
       const numero = entradas.indexOf(campo) + 1;
+
       return "El DNI del pasajero " + numero + " debe tener exactamente 8 dígitos.";
     }
   }
@@ -389,6 +439,7 @@ form.onsubmit = async evento => {
 
   for (const campo of campos) {
     const error = errorDe(campo);
+
     if (error) {
       avisar("Revise este campo", error, campo);
       return;
@@ -407,6 +458,7 @@ form.onsubmit = async evento => {
 
   const viaje = {
     empresa: $("empresa").value,
+    origen: $("origen").value,
     fecha: $("fecha").value,
     apoyo,
     conductor: apoyo ? "" : $("conductor").value,
