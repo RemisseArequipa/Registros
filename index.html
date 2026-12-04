@@ -1,759 +1,468 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-PE">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18232f">
-  <title>Registro de viajes | Remisse Arequipa</title>
-
-  <style>
-    :root {
-      --texto: #18232f;
-      --secundario: #526171;
-      --borde: #c1cad3;
-      --azul: #175693;
-      --rojo: #972f39;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--texto);
-      background: #f2f4f6;
-      font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-
-    header {
-      background: white;
-      border-bottom: 1px solid #d9dfe5;
-    }
-
-    .cabecera, main {
-      width: min(100% - 32px, 780px);
-      margin-inline: auto;
-    }
-
-    .cabecera {
-      display: flex;
-      align-items: center;
-      min-height: 88px;
-      padding-block: 10px;
-    }
-
-    .cabecera img {
-      display: block;
-      width: 150px;
-      max-height: 78px;
-      object-fit: contain;
-    }
-
-    main { padding: 28px 0 48px; }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(32px, 5vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -0.04em;
-    }
-
-    .introduccion {
-      margin: 8px 0 24px;
-      color: var(--secundario);
-    }
-
-    section {
-      margin-bottom: 16px;
-      padding: 24px;
-      background: white;
-      border: 1px solid #d9dfe5;
-      border-radius: 14px;
-    }
-
-    h2 {
-      margin: 0 0 18px;
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .columnas {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .campo {
-      display: grid;
-      align-content: start;
-      gap: 6px;
-      min-width: 0;
-      font-weight: 600;
-    }
-
-    input, select, textarea, button {
-      font: inherit;
-      color: inherit;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-width: 0;
-      min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid var(--borde);
-      border-radius: 7px;
-      background: white;
-      font-weight: 400;
-    }
-
-    input:disabled {
-      background: #e9edf1;
-      color: var(--secundario);
-    }
-
-    textarea { resize: vertical; }
-
-    button {
-      min-height: 46px;
-      padding: 9px 15px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    button:disabled { opacity: 0.55; cursor: default; }
-
-    :focus-visible {
-      outline: 3px solid #2978bc;
-      outline-offset: 3px;
-    }
-
-    [aria-invalid="true"] { border-color: var(--rojo); }
-    [hidden] { display: none !important; }
-
-    .apoyo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 46px;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-
-    .apoyo input {
-      width: 21px;
-      height: 21px;
-      min-height: 0;
-      margin: 0;
-      accent-color: var(--texto);
-    }
-
-    fieldset {
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      border: none;
-    }
-
-    legend {
-      padding: 0;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .turnos { margin-top: 14px; }
-    .opciones { display: flex; gap: 8px; }
-
-    .opcion {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .opcion input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      min-height: 0;
-      padding: 0;
-      opacity: 0;
-    }
-
-    .opcion span {
-      display: block;
-      min-width: 92px;
-      padding: 10px 16px;
-      border: 1px solid black;
-      border-radius: 7px;
-      background: white;
-      color: black;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .opcion input:checked + span {
-      color: white;
-      background: black;
-    }
-
-    .opcion input:focus-visible + span {
-      outline: 3px solid #2978bc;
-      outline-offset: 3px;
-    }
-
-    .reloj {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
-      gap: 6px;
-    }
-
-    .reloj select { padding-inline: 5px; }
-
-    .nota {
-      margin: 10px 0 0;
-      color: var(--secundario);
-      font-size: 16px;
-    }
-
-    .pasajero {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .pasajero .campo { flex: 1; }
-
-    .agregar, .quitar {
-      color: var(--azul);
-      background: #eaf2fb;
-    }
-
-    .agregar b {
-      font-size: 21px;
-      line-height: 1;
-    }
-
-    .registrar {
-      display: block;
-      margin-left: auto;
-      padding: 13px 30px;
-      color: white;
-      background: var(--rojo);
-    }
-
-    .registrar:hover { background: #802630; }
-
-    dialog {
-      position: fixed;
-      width: min(400px, calc(100% - 32px));
-      padding: 26px;
-      border: none;
-      border-radius: 14px;
-      color: var(--texto);
-      box-shadow: 0 18px 60px #0003;
-    }
-
-    dialog::backdrop { background: #16212eb3; }
-    dialog h2 { padding-right: 26px; margin-bottom: 8px; }
-    dialog p { margin: 0 0 18px; }
-
-    .cerrar {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      min-width: 46px;
-      background: transparent;
-      font-size: 26px;
-    }
-
-    .entendido { color: white; background: var(--texto); }
-
-    @media (max-width: 620px) {
-      main { padding-top: 22px; }
-      section { padding: 18px 16px; }
-      .columnas { grid-template-columns: minmax(0, 1fr); }
-      .registrar { width: 100%; }
-      .cabecera { min-height: 76px; }
-      .cabecera img { width: 130px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de viajes · Remisse Arequipa</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f2f4f6; color:#202731; font:17px/1.45 system-ui,sans-serif }
+header,main { width:min(760px,calc(100% - 32px)); margin:auto }
+header { display:flex; align-items:center; gap:24px; padding:24px 0; border-bottom:3px solid #dfac27 }
+header img { width:145px; height:auto }
+h1 { font-size:clamp(28px,5vw,40px); line-height:1.1; margin:0 }
+main { padding:20px 0 42px }
+section { padding:22px; margin-bottom:14px; background:white; border:1px solid #d4dbe0; border-radius:12px }
+h2 { margin:0 0 14px; font-size:21px }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+label,legend { font-weight:600 }
+.field { display:grid; gap:6px; align-content:start; min-width:0 }
+input,select,textarea,button { font:inherit }
+input,select,textarea { min-width:0; width:100%; padding:10px; min-height:46px; background:white; color:#202731; border:1px solid #939fa9; border-radius:7px }
+input:disabled { background:#e7ebef }
+textarea { resize:vertical }
+.check,.turnos { display:flex; align-items:center; gap:10px; margin:12px 0 0 }
+.check input { width:20px; min-height:20px; height:20px }
+.turnos label { position:relative; cursor:pointer }
+.turnos input { position:absolute; opacity:0; width:1px; height:1px; min-height:0 }
+.turnos span { display:block; padding:10px 18px; border:1px solid black; border-radius:7px; color:black; background:white }
+.turnos input:checked + span { background:black; color:white }
+:focus-visible,.turnos input:focus-visible + span { outline:3px solid #2168a8; outline-offset:2px }
+fieldset { margin:0; padding:0; border:0; min-width:0 }
+legend { padding:0 0 6px }
+.reloj { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px }
+.reloj select { padding:9px 3px }
+.pax { margin-bottom:12px }
+button { min-height:46px; border:0; border-radius:7px; padding:10px 16px; cursor:pointer; font-weight:700 }
+#agregar { color:#15538a; background:#eaf2fc }
+#guardar { display:block; margin-left:auto; color:white; background:#932936 }
+button:disabled { opacity:.55; cursor:default }
+[aria-invalid=true],.turnos input[aria-invalid=true] + span { border:2px solid #a82c37; background:#fff0f1 }
+dialog { max-width:min(420px,90vw); padding:26px; border:0; border-radius:12px; color:#202731 }
+dialog::backdrop { background:#131c29aa }
+dialog h2 { padding-right:28px }
+#cerrar { position:absolute; right:4px; top:4px; background:white; font-size:24px }
+[hidden] { display:none!important }
+@media(max-width:620px) {
+  .grid { grid-template-columns:minmax(0,1fr) }
+  header { gap:14px } header img { width:96px }
+  section { padding:16px } #guardar { width:100% }
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="cabecera">
-      <img src="logo" alt="Remisse Arequipa · Vitesse Line Perú S.A.C.">
+<header>
+  <img src="./logo" alt="Remisse Arequipa">
+  <h1>Registro de viajes</h1>
+</header>
+
+<main>
+<form id="viaje" novalidate>
+  <section>
+    <h2>Datos del servicio</h2>
+    <div class="grid">
+      <label class="field">Empresa
+        <select id="empresa" required>
+          <option value="">Seleccione la empresa</option>
+          <option>METSO</option>
+          <option>BAMBAS</option>
+          <option>ALS</option>
+          <option>AUNA</option>
+          <option>CIFARMA</option>
+          <option>CONEXUS</option>
+          <option>EY-CONSULTORES</option>
+          <option>EY-TANAKA</option>
+          <option>EY- ASESORES EMPRESARIALES</option>
+          <option>NEUMA</option>
+        </select>
+      </label>
+
+      <label class="field">Fecha de servicio
+        <input type="date" id="fecha" required>
+      </label>
+
+      <div>
+        <label class="field">N.º de conductor
+          <input id="conductor" inputmode="numeric" placeholder="01 a 120" required>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="apoyo">Soy apoyo
+        </label>
+      </div>
+
+      <label class="field" id="grupoNombre" hidden>
+        Nombre completo del conductor de apoyo
+        <input id="nombre" maxlength="150">
+      </label>
     </div>
-  </header>
 
-  <main>
-    <h1>Registro de viajes</h1>
-    <p class="introduccion">
-      Ingrese los datos del servicio y de los pasajeros que abordan la unidad.
-    </p>
+    <div class="turnos" role="group" aria-labelledby="etTurno">
+      <strong id="etTurno">Turno</strong>
+      <label>
+        <input id="dia" type="radio" name="turno" value="Día" required>
+        <span>Día</span>
+      </label>
+      <label>
+        <input type="radio" name="turno" value="Noche">
+        <span>Noche</span>
+      </label>
+    </div>
+  </section>
 
-    <form id="formulario" novalidate>
-      <section>
-        <h2>Datos del servicio</h2>
+  <section>
+    <h2>Horario del servicio</h2>
+    <div class="grid">
+      <fieldset>
+        <legend>Hora de inicio</legend>
+        <div class="reloj" id="inicio"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Hora de fin</legend>
+        <div class="reloj" id="fin"></div>
+      </fieldset>
+    </div>
+    <p id="manana" hidden>El servicio termina al día siguiente</p>
+  </section>
 
-        <div class="columnas">
-          <label class="campo">
-            Empresa
-            <select id="empresa" required>
-              <option value="">Seleccione la empresa</option>
-              <option>METSO</option>
-              <option>BAMBAS</option>
-              <option>ALS</option>
-              <option>AUNA</option>
-              <option>CIFARMA</option>
-              <option>CONEXUS</option>
-              <option>EY-CONSULTORES</option>
-              <option>EY-TANAKA</option>
-              <option>EY- ASESORES EMPRESARIALES</option>
-              <option>NEUMA</option>
-            </select>
-          </label>
+  <section>
+    <h2>Pasajeros</h2>
+    <div id="pasajeros"></div>
+    <button type="button" id="agregar">＋ Agregar pasajero</button>
+  </section>
 
-          <label class="campo">
-            Fecha de servicio
-            <input id="fecha" type="date" required>
-          </label>
+  <section>
+    <label class="field">Observaciones (opcional)
+      <textarea id="obs" rows="3" maxlength="2000"></textarea>
+    </label>
+  </section>
 
-          <div>
-            <label class="campo">
-              N.º de conductor
-              <input id="conductor" type="text" inputmode="numeric"
-                     placeholder="Ej. 07" autocomplete="off" required>
-            </label>
+  <button id="guardar" type="submit">Registrar servicio</button>
+</form>
+</main>
 
-            <label class="apoyo">
-              <input id="apoyo" type="checkbox">
-              Soy apoyo
-            </label>
-          </div>
+<dialog id="aviso" aria-labelledby="titulo" aria-describedby="mensaje">
+  <button type="button" id="cerrar" aria-label="Cerrar">×</button>
+  <h2 id="titulo"></h2>
+  <p id="mensaje"></p>
+  <button type="button" id="aceptar">Entendido</button>
+</dialog>
 
-          <label id="campoNombre" class="campo" hidden>
-            Nombre completo del conductor de apoyo
-            <input id="nombre" type="text" maxlength="150"
-                   autocomplete="name">
-          </label>
-        </div>
+<script>
+"use strict";
 
-        <fieldset class="turnos">
-          <legend>Turno</legend>
-          <div class="opciones">
-            <label class="opcion">
-              <input id="turnoDia" name="turno" type="radio" value="Día" required>
-              <span>Día</span>
-            </label>
-            <label class="opcion">
-              <input name="turno" type="radio" value="Noche">
-              <span>Noche</span>
-            </label>
-          </div>
-        </fieldset>
-      </section>
+// Coloca aquí la URL pública del intermediario una vez configurado.
+// La URL privada del flujo de OneDrive se guarda únicamente en el servidor.
+const API_REGISTRO = "";
 
-      <section>
-        <h2>Horario del viaje</h2>
-        <div class="columnas" id="horarios"></div>
-        <p id="avisoMedianoche" class="nota" hidden>
-          El viaje termina al día siguiente.
-        </p>
-      </section>
+const $ = id => document.getElementById(id);
+const form = $("viaje");
+let pendiente = null;
+let intento = null;
+let enviando = false;
 
-      <section>
-        <h2>Pasajeros</h2>
-        <div id="pasajeros"></div>
-        <button id="agregar" class="agregar" type="button">
-          <b aria-hidden="true">＋</b> Agregar pasajero
-        </button>
-        <p class="nota">Máximo 4 pasajeros por viaje.</p>
-      </section>
+function limites() {
+  const lima = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Lima",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  });
 
-      <section>
-        <label class="campo">
-          Observaciones (opcional)
-          <textarea id="observaciones" rows="3" maxlength="2000"></textarea>
-        </label>
-      </section>
+  const hoy = Date.now();
+  $("fecha").max = lima.format(hoy);
+  $("fecha").min = lima.format(hoy - 86400000);
+}
 
-      <button id="registrar" class="registrar" type="submit">
-        Registrar viaje
-      </button>
-    </form>
-  </main>
+function modoApoyo() {
+  const activo = $("apoyo").checked;
 
-  <dialog id="ventana" aria-labelledby="tituloAviso"
-          aria-describedby="textoAviso">
-    <button id="cerrar" class="cerrar" type="button" aria-label="Cerrar">×</button>
-    <h2 id="tituloAviso"></h2>
-    <p id="textoAviso"></p>
-    <button id="entendido" class="entendido" type="button">Entendido</button>
-  </dialog>
+  $("conductor").disabled = activo;
+  $("conductor").required = !activo;
+  $("grupoNombre").hidden = !activo;
+  $("nombre").disabled = !activo;
+  $("nombre").required = activo;
+}
 
-  <script>
-    "use strict";
+function completarNumero() {
+  if (/^[1-9]$/.test($("conductor").value)) {
+    $("conductor").value = "0" + $("conductor").value;
+  }
+}
 
-    // Cuando la conexión con Excel esté lista, coloque aquí la URL
-    // pública del intermediario incluido en el ZIP del proyecto.
-    // La dirección privada del flujo de OneDrive se configura en el servidor.
-    const API_REGISTRO = "";
+function restringir(campo, patron) {
+  let anterior = campo.value;
 
-    const porId = id => document.getElementById(id);
-    const formulario = porId("formulario");
-    const ventana = porId("ventana");
-    const botonRegistrar = porId("registrar");
+  campo.addEventListener("focus", () => {
+    anterior = campo.value;
+  });
 
-    let campoPendiente = null;
-    let ultimoEnvio = null;
-    let enviando = false;
+  campo.addEventListener("input", () => {
+    const valor = campo.value.normalize("NFC");
+    if (patron.test(valor)) anterior = valor;
+    campo.value = anterior;
+  });
+}
 
-    function fechaDeLima() {
-      const partes = new Intl.DateTimeFormat("es-PE", {
-        timeZone: "America/Lima",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date());
+restringir($("conductor"), /^[0-9]*$/);
+restringir($("nombre"), /^[\p{L} ]*$/u);
 
-      const valor = tipo => partes.find(parte => parte.type === tipo).value;
-      return valor("year") + "-" + valor("month") + "-" + valor("day");
+$("conductor").onblur = completarNumero;
+$("apoyo").onchange = modoApoyo;
+$("fecha").onfocus = limites;
+
+function numeros(inicio, cantidad) {
+  return Array.from(
+    { length: cantidad },
+    (_, i) => String(i + inicio).padStart(2, "0")
+  );
+}
+
+for (const tipo of ["inicio", "fin"]) {
+  const partes = [
+    ["Hora", numeros(1, 12)],
+    ["Min", numeros(0, 60)],
+    ["AM/PM", ["AM", "PM"]]
+  ];
+
+  for (const [etiqueta, valores] of partes) {
+    const selector = document.createElement("select");
+    selector.required = true;
+    selector.setAttribute("aria-label", etiqueta + " de " + tipo);
+    selector.add(new Option(etiqueta, ""));
+
+    for (const valor of valores) {
+      selector.add(new Option(valor, valor));
     }
 
-    function mostrarAviso(titulo, mensaje, campo = null) {
-      campoPendiente = campo;
-      if (campo) campo.setAttribute("aria-invalid", "true");
+    $(tipo).append(selector);
+  }
+}
 
-      porId("tituloAviso").textContent = titulo;
-      porId("textoAviso").textContent = mensaje;
-      ventana.showModal();
+function hora(tipo) {
+  const [h, m, periodo] = [...$(tipo).children].map(s => s.value);
+  if (!h || !m || !periodo) return "";
+
+  const hora24 = Number(h) % 12 + (periodo === "PM" ? 12 : 0);
+  return String(hora24).padStart(2, "0") + ":" + m;
+}
+
+function horario() {
+  const inicio = hora("inicio");
+  const fin = hora("fin");
+  $("manana").hidden = !(inicio && fin && fin < inicio);
+}
+
+$("inicio").onchange = horario;
+$("fin").onchange = horario;
+
+function agregar(enfocar) {
+  const numero = $("pasajeros").children.length + 1;
+  if (numero > 4) return;
+
+  const label = document.createElement("label");
+  label.className = "field pax";
+  label.textContent = "DNI del pasajero " + numero;
+
+  const dni = document.createElement("input");
+  dni.inputMode = "numeric";
+  dni.autocomplete = "off";
+  dni.placeholder = "8 dígitos";
+  dni.required = numero === 1;
+
+  restringir(dni, /^[0-9]{0,8}$/);
+
+  label.append(dni);
+  $("pasajeros").append(label);
+  $("agregar").disabled = numero === 4;
+
+  if (enfocar) dni.focus();
+}
+
+$("agregar").onclick = () => agregar(true);
+
+function errorDe(campo) {
+  if (campo.disabled) return "";
+  const valor = campo.value;
+
+  if (campo === $("empresa") && !valor) {
+    return "Seleccione la empresa.";
+  }
+
+  if (campo === $("fecha")) {
+    if (!valor) return "Complete la fecha de servicio.";
+    if (valor < campo.min || valor > campo.max) {
+      return "Seleccione la fecha de hoy o de ayer";
     }
+  }
 
-    porId("cerrar").onclick = () => ventana.close();
-    porId("entendido").onclick = () => ventana.close();
+  if (campo === $("conductor")) {
+    if (!valor) return "Ingrese el número de conductor.";
 
-    ventana.addEventListener("close", () => {
-      if (campoPendiente) {
-        campoPendiente.focus();
-        campoPendiente = null;
-      }
+    if (!/^(?:0?[1-9]|[1-9][0-9]|1[01][0-9]|120)$/.test(valor)) {
+      return "El número de conductor debe estar entre 01 y 120.";
+    }
+  }
+
+  if (campo === $("nombre") && !valor.trim()) {
+    return "Ingrese el nombre completo del conductor de apoyo.";
+  }
+
+  if (campo === $("dia") && !form.elements.turno.value) {
+    return "Seleccione el turno.";
+  }
+
+  if (campo.closest(".reloj") && !valor) {
+    const tipo = campo.parentElement.id;
+    const indice = [...campo.parentElement.children].indexOf(campo);
+    const frases = [
+      "Seleccione la hora de ",
+      "Seleccione los minutos de ",
+      "Seleccione AM o PM para la hora de "
+    ];
+    return frases[indice] + tipo + ".";
+  }
+
+  if (campo.closest(".pax") && (campo.required || valor)) {
+    if (!/^[0-9]{8}$/.test(valor)) {
+      const entradas = [...$("pasajeros").querySelectorAll("input")];
+      const numero = entradas.indexOf(campo) + 1;
+      return "El DNI del pasajero " + numero + " debe tener exactamente 8 dígitos.";
+    }
+  }
+
+  return "";
+}
+
+function actualizarMarca() {
+  const campo = form.querySelector('[aria-invalid="true"]');
+
+  if (campo && !errorDe(campo)) {
+    campo.removeAttribute("aria-invalid");
+  }
+}
+
+form.addEventListener("input", actualizarMarca);
+form.addEventListener("change", actualizarMarca);
+
+function avisar(titulo, mensaje, campo = null) {
+  pendiente = campo;
+
+  if (campo) campo.setAttribute("aria-invalid", "true");
+
+  $("titulo").textContent = titulo;
+  $("mensaje").textContent = mensaje;
+  $("aviso").showModal();
+}
+
+$("cerrar").onclick = $("aceptar").onclick = () => $("aviso").close();
+
+$("aviso").onclose = () => {
+  if (pendiente) pendiente.focus();
+};
+
+function iniciar() {
+  form.reset();
+  limites();
+  $("fecha").value = $("fecha").max;
+
+  modoApoyo();
+  horario();
+
+  $("pasajeros").replaceChildren();
+  agregar(false);
+}
+
+iniciar();
+
+form.onsubmit = async evento => {
+  evento.preventDefault();
+  if (enviando) return;
+
+  limites();
+  completarNumero();
+
+  const campos = form.querySelectorAll("input,select,textarea");
+
+  for (const campo of campos) {
+    campo.removeAttribute("aria-invalid");
+  }
+
+  for (const campo of campos) {
+    const error = errorDe(campo);
+    if (error) {
+      avisar("Revise este campo", error, campo);
+      return;
+    }
+  }
+
+  if (!API_REGISTRO) {
+    avisar(
+      "Conexión pendiente",
+      "Falta configurar la conexión con Excel. Sus datos siguen en el formulario."
+    );
+    return;
+  }
+
+  const apoyo = $("apoyo").checked;
+
+  const viaje = {
+    empresa: $("empresa").value,
+    fecha: $("fecha").value,
+    apoyo,
+    conductor: apoyo ? "" : $("conductor").value,
+    nombre: apoyo ? $("nombre").value.trim() : "",
+    turno: form.elements.turno.value,
+    inicio: hora("inicio"),
+    fin: hora("fin"),
+    dni: [...$("pasajeros").querySelectorAll("input")].map(c => c.value),
+    obs: $("obs").value.trim()
+  };
+
+  const contenido = JSON.stringify(viaje);
+
+  if (intento?.contenido !== contenido) {
+    intento = { contenido, id: crypto.randomUUID() };
+  }
+
+  enviando = true;
+  form.inert = true;
+  $("guardar").disabled = true;
+  $("guardar").textContent = "Registrando…";
+
+  const control = new AbortController();
+  const temporizador = setTimeout(() => control.abort(), 60000);
+  let confirmado = false;
+
+  try {
+    const respuesta = await fetch(API_REGISTRO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...viaje, id: intento.id }),
+      signal: control.signal
     });
 
-    formulario.addEventListener("input", evento => {
-      evento.target.removeAttribute("aria-invalid");
-    });
+    confirmado = respuesta.ok && (await respuesta.json()).registrado === true;
+  } catch {
+    confirmado = false;
+  } finally {
+    clearTimeout(temporizador);
+    enviando = false;
+    form.inert = false;
+    $("guardar").disabled = false;
+    $("guardar").textContent = "Registrar servicio";
+  }
 
-    function actualizarApoyo() {
-      const esApoyo = porId("apoyo").checked;
-      porId("conductor").disabled = esApoyo;
-      porId("conductor").required = !esApoyo;
-      porId("campoNombre").hidden = !esApoyo;
-      porId("nombre").disabled = !esApoyo;
-      porId("nombre").required = esApoyo;
-    }
-
-    porId("apoyo").addEventListener("change", actualizarApoyo);
-
-    function soloNumeros(evento) {
-      const campo = evento.target;
-      campo.value = campo.value.replace(/[^0-9]/g, "");
-    }
-
-    porId("conductor").addEventListener("input", soloNumeros);
-
-    function completarNumeroConductor() {
-      const campo = porId("conductor");
-      if (/^\d$/.test(campo.value)) {
-        campo.value = campo.value.padStart(2, "0");
-      }
-    }
-
-    porId("conductor").addEventListener("blur", completarNumeroConductor);
-
-    porId("nombre").addEventListener("input", evento => {
-      const campo = evento.target;
-      campo.value = campo.value.normalize("NFC").replace(/[^\p{L} ]/gu, "");
-    });
-
-    function crearSelector(id, etiqueta, opciones, tipo) {
-      const selector = document.createElement("select");
-      selector.id = id;
-      selector.required = true;
-      selector.setAttribute("aria-label", etiqueta + " de " + tipo);
-      selector.add(new Option(etiqueta, ""));
-
-      for (const opcion of opciones) {
-        selector.add(new Option(opcion, opcion));
-      }
-      return selector;
-    }
-
-    function crearHorario(tipo, titulo) {
-      const grupo = document.createElement("fieldset");
-      const leyenda = document.createElement("legend");
-      const reloj = document.createElement("div");
-
-      leyenda.textContent = titulo;
-      reloj.className = "reloj";
-
-      const horas = Array.from({ length: 12 }, (_, i) =>
-        String(i + 1).padStart(2, "0")
-      );
-      const minutos = Array.from({ length: 60 }, (_, i) =>
-        String(i).padStart(2, "0")
-      );
-
-      reloj.append(
-        crearSelector(tipo + "Hora", "Hora", horas, tipo),
-        crearSelector(tipo + "Min", "Min", minutos, tipo),
-        crearSelector(tipo + "Periodo", "AM/PM", ["AM", "PM"], tipo)
-      );
-
-      grupo.append(leyenda, reloj);
-      porId("horarios").append(grupo);
-    }
-
-    crearHorario("inicio", "Hora de inicio");
-    crearHorario("fin", "Hora de fin");
-
-    function leerHorario(tipo) {
-      const hora = porId(tipo + "Hora").value;
-      const minutos = porId(tipo + "Min").value;
-      const periodo = porId(tipo + "Periodo").value;
-
-      if (!hora || !minutos || !periodo) return "";
-
-      const hora24 = (Number(hora) % 12) + (periodo === "PM" ? 12 : 0);
-      return String(hora24).padStart(2, "0") + ":" + minutos;
-    }
-
-    function actualizarMedianoche() {
-      const inicio = leerHorario("inicio");
-      const fin = leerHorario("fin");
-      porId("avisoMedianoche").hidden = !(inicio && fin && fin < inicio);
-    }
-
-    porId("horarios").addEventListener("change", actualizarMedianoche);
-
-    function actualizarPasajeros() {
-      const filas = [...porId("pasajeros").children];
-
-      filas.forEach((fila, indice) => {
-        const numero = indice + 1;
-        const entrada = fila.querySelector("input");
-        const quitar = fila.querySelector("button");
-
-        fila.querySelector("span").textContent = "DNI del pasajero " + numero;
-        entrada.required = indice === 0;
-        quitar.hidden = indice === 0;
-        quitar.setAttribute("aria-label", "Quitar pasajero " + numero);
-      });
-
-      porId("agregar").disabled = filas.length >= 4;
-    }
-
-    function agregarPasajero(enfocar = true) {
-      if (porId("pasajeros").children.length >= 4) return;
-
-      const fila = document.createElement("div");
-      fila.className = "pasajero";
-
-      fila.innerHTML = \`
-        <label class="campo">
-          <span></span>
-          <input type="text" inputmode="numeric" maxlength="8"
-                 autocomplete="off" placeholder="8 dígitos">
-        </label>
-        <button type="button" class="quitar">Quitar</button>
-      \`;
-
-      const entrada = fila.querySelector("input");
-      entrada.addEventListener("input", soloNumeros);
-
-      fila.querySelector("button").onclick = () => {
-        fila.remove();
-        actualizarPasajeros();
-        porId("agregar").focus();
-      };
-
-      porId("pasajeros").append(fila);
-      actualizarPasajeros();
-      if (enfocar) entrada.focus();
-    }
-
-    porId("agregar").onclick = () => agregarPasajero();
-
-    function revisarCampos() {
-      const empresa = porId("empresa");
-      const fecha = porId("fecha");
-      const conductor = porId("conductor");
-      const nombre = porId("nombre");
-
-      if (!empresa.value) {
-        return [empresa, "Seleccione la empresa."];
-      }
-
-      if (!fecha.value || !fecha.validity.valid) {
-        return [fecha, "Complete la fecha de servicio."];
-      }
-
-      if (porId("apoyo").checked) {
-        const nombreCompleto = nombre.value.trim();
-        if (!nombreCompleto) {
-          return [nombre, "Ingrese el nombre completo del conductor de apoyo."];
-        }
-        if (!/^\p{L}+(?: +\p{L}+)*$/u.test(nombreCompleto)) {
-          return [nombre, "Escriba el nombre utilizando letras y espacios."];
-        }
-      } else {
-        completarNumeroConductor();
-        if (!conductor.value) {
-          return [conductor, "Ingrese el número de conductor."];
-        }
-        const numero = Number(conductor.value);
-        if (!/^\d{2,3}$/.test(conductor.value) || numero < 1 || numero > 105) {
-          return [conductor, "El número de conductor debe estar entre 01 y 105."];
-        }
-        conductor.value = String(numero).padStart(2, "0");
-      }
-
-      if (!formulario.elements.turno.value) {
-        return [porId("turnoDia"), "Seleccione el turno del viaje: Día o Noche."];
-      }
-
-      for (const tipo of ["inicio", "fin"]) {
-        for (const parte of ["Hora", "Min", "Periodo"]) {
-          const selector = porId(tipo + parte);
-          if (!selector.value) {
-            const mensajes = {
-              Hora: "Seleccione la hora de " + tipo + ".",
-              Min: "Seleccione los minutos de la hora de " + tipo + ".",
-              Periodo: "Seleccione AM o PM para la hora de " + tipo + "."
-            };
-            return [selector, mensajes[parte]];
-          }
-        }
-      }
-
-      const entradas = [...porId("pasajeros").querySelectorAll("input")];
-
-      for (const [indice, entrada] of entradas.entries()) {
-        if (indice > 0 && entrada.value === "") continue;
-
-        if (!/^\d{8}$/.test(entrada.value)) {
-          return [
-            entrada,
-            "Ingrese los 8 dígitos del DNI del pasajero " + (indice + 1) + "."
-          ];
-        }
-      }
-
-      return null;
-    }
-
-    function obtenerViaje() {
-      const esApoyo = porId("apoyo").checked;
-      const entradas = [...porId("pasajeros").querySelectorAll("input")];
-
-      return {
-        empresa: porId("empresa").value,
-        fecha: porId("fecha").value,
-        apoyo: esApoyo,
-        conductor: esApoyo ? "" : porId("conductor").value,
-        nombre: esApoyo ? porId("nombre").value.trim() : "",
-        turno: formulario.elements.turno.value,
-        inicio: leerHorario("inicio"),
-        fin: leerHorario("fin"),
-        dni: entradas.map(entrada => entrada.value).filter(Boolean),
-        obs: porId("observaciones").value.trim()
-      };
-    }
-
-    function prepararFormulario() {
-      formulario.reset();
-      formulario.querySelectorAll('[aria-invalid="true"]').forEach(campo => {
-        campo.removeAttribute("aria-invalid");
-      });
-      porId("fecha").value = fechaDeLima();
-      porId("pasajeros").replaceChildren();
-      agregarPasajero(false);
-      actualizarApoyo();
-      actualizarMedianoche();
-    }
-
-    formulario.addEventListener("submit", async evento => {
-      evento.preventDefault();
-      if (enviando) return;
-
-      const pendiente = revisarCampos();
-      if (pendiente) {
-        mostrarAviso("Revise este campo", pendiente[1], pendiente[0]);
-        return;
-      }
-
-      if (!API_REGISTRO) {
-        mostrarAviso(
-          "Conexión pendiente",
-          "La conexión con Excel aún está pendiente. Los datos siguen en el formulario."
-        );
-        return;
-      }
-
-      const viaje = obtenerViaje();
-      const contenido = JSON.stringify(viaje);
-
-      // Un reintento del mismo viaje conserva su identificador.
-      if (!ultimoEnvio || ultimoEnvio.contenido !== contenido) {
-        ultimoEnvio = { contenido, id: crypto.randomUUID() };
-      }
-
-      enviando = true;
-      formulario.inert = true;
-      botonRegistrar.textContent = "Registrando…";
-
-      const controlador = new AbortController();
-      const limite = setTimeout(() => controlador.abort(), 60000);
-      let confirmado = false;
-
-      try {
-        const respuesta = await fetch(API_REGISTRO, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...viaje, id: ultimoEnvio.id }),
-          signal: controlador.signal
-        });
-
-        if (respuesta.ok) {
-          const resultado = await respuesta.json();
-          confirmado = resultado.registrado === true;
-        }
-      } catch {
-        confirmado = false;
-      } finally {
-        clearTimeout(limite);
-        enviando = false;
-        formulario.inert = false;
-        botonRegistrar.textContent = "Registrar viaje";
-      }
-
-      if (confirmado) {
-        ultimoEnvio = null;
-        prepararFormulario();
-        mostrarAviso(
-          "Viaje registrado",
-          "El viaje se guardó correctamente en el registro de administración."
-        );
-      } else {
-        mostrarAviso(
-          "Registro sin confirmar",
-          "No se pudo confirmar el registro. Sus datos siguen en el formulario. Puede volver a intentarlo."
-        );
-      }
-    });
-
-    prepararFormulario();
-  </script>
+  if (confirmado) {
+    intento = null;
+    iniciar();
+    avisar("SERVICIO REGISTRADO", "");
+  } else {
+    avisar(
+      "Registro sin confirmar",
+      "Sus datos siguen en el formulario. Puede volver a intentarlo."
+    );
+  }
+};
+</script>
 </body>
 </html>
