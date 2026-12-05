@@ -6,43 +6,122 @@
 <title>Registro de viajes · Remisse Arequipa</title>
 <style>
 * { box-sizing:border-box }
-body { margin:0; background:#f2f4f6; color:#202731; font:17px/1.45 system-ui,sans-serif }
+body {
+  margin:0;
+  background:#f2f4f6;
+  color:#202731;
+  font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
 header,main { width:min(760px,calc(100% - 32px)); margin:auto }
-header { display:flex; align-items:center; gap:24px; padding:24px 0; border-bottom:3px solid #dfac27 }
+header {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:24px 0;
+  border-bottom:3px solid #dfac27;
+}
 header img { width:145px; height:auto }
-h1 { font-size:clamp(28px,5vw,40px); line-height:1.1; margin:0 }
+h1 { font-size:clamp(27px,5vw,40px); line-height:1.12; margin:0 }
 main { padding:20px 0 42px }
-section { padding:22px; margin-bottom:14px; background:white; border:1px solid #d4dbe0; border-radius:12px }
+section {
+  padding:22px;
+  margin-bottom:14px;
+  background:white;
+  border:1px solid #d4dbe0;
+  border-radius:12px;
+}
 h2 { margin:0 0 14px; font-size:21px }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
 label,legend { font-weight:600 }
-.field { display:grid; gap:6px; align-content:start; min-width:0 }
+.campo { display:grid; gap:6px; align-content:start; min-width:0 }
 input,select,textarea,button { font:inherit }
-input,select,textarea { min-width:0; width:100%; padding:10px; min-height:46px; background:white; color:#202731; border:1px solid #939fa9; border-radius:7px }
-input:disabled { background:#e7ebef }
+input,select,textarea {
+  min-width:0;
+  width:100%;
+  padding:10px;
+  min-height:48px;
+  background:white;
+  color:#202731;
+  border:1px solid #939fa9;
+  border-radius:7px;
+  font-weight:400;
+}
+input:disabled,input[readonly] { background:#edf0f3 }
 textarea { resize:vertical }
-.check,.turnos { display:flex; align-items:center; gap:10px; margin:12px 0 0 }
-.check input { width:20px; min-height:20px; height:20px }
+.check,.turnos {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:12px 0 0;
+}
+.check { min-height:40px; cursor:pointer }
+.check input { width:21px; min-height:21px; height:21px; margin:0 }
+.turnos { flex-wrap:wrap }
 .turnos label { position:relative; cursor:pointer }
-.turnos input { position:absolute; opacity:0; width:1px; height:1px; min-height:0 }
-.turnos span { display:block; padding:10px 18px; border:1px solid black; border-radius:7px; color:black; background:white }
+.turnos input {
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+  min-height:0;
+  padding:0;
+}
+.turnos span {
+  display:block;
+  padding:10px 18px;
+  border:1px solid black;
+  border-radius:7px;
+  color:black;
+  background:white;
+}
 .turnos input:checked + span { background:black; color:white }
-:focus-visible,.turnos input:focus-visible + span { outline:3px solid #2168a8; outline-offset:2px }
+:focus-visible,.turnos input:focus-visible + span {
+  outline:3px solid #2168a8;
+  outline-offset:2px;
+}
 fieldset { margin:0; padding:0; border:0; min-width:0 }
 legend { padding:0 0 6px }
-.reloj { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px }
+.reloj {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);
+  gap:6px;
+}
 .reloj select { padding:9px 3px }
-.pax { margin-bottom:12px }
-button { min-height:46px; border:0; border-radius:7px; padding:10px 16px; cursor:pointer; font-weight:700 }
+.pasajero { margin-bottom:16px }
+.pasajero + .pasajero { padding-top:15px; border-top:1px solid #dce2e8 }
+button {
+  min-height:48px;
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:700;
+}
 #agregar { color:#15538a; background:#eaf2fc }
 #guardar { display:block; margin-left:auto; color:white; background:#932936 }
 button:disabled { opacity:.55; cursor:default }
-[aria-invalid=true],.turnos input[aria-invalid=true] + span { border:2px solid #a82c37; background:#fff0f1 }
-dialog { width:min(420px,90vw); padding:26px; border:0; border-radius:12px; color:#202731 }
+[aria-invalid="true"],.turnos input[aria-invalid="true"] + span {
+  border:2px solid #a82c37;
+  background:#fff0f1;
+}
+dialog {
+  width:min(420px,90vw);
+  padding:25px;
+  border:0;
+  border-radius:12px;
+  color:#202731;
+}
 dialog::backdrop { background:#131c29aa }
-dialog h2 { padding-right:28px }
-#cerrar { position:absolute; right:4px; top:4px; background:white; font-size:24px }
+dialog h2 { padding-right:30px; overflow-wrap:anywhere }
+#cerrar { position:absolute; right:4px; top:4px; background:white; font-size:25px }
+#aceptar { color:white; background:#243445 }
+#manana { margin-bottom:0; color:#394d61 }
 [hidden] { display:none!important }
+
 @media(max-width:620px) {
   .grid { grid-template-columns:minmax(0,1fr) }
   header { gap:14px }
@@ -52,10 +131,10 @@ dialog h2 { padding-right:28px }
 }
 </style>
 </head>
-
 <body>
+
 <header>
-  <img src="./logo" alt="Remisse Arequipa">
+  <img src="./logo" alt="Remisse Arequipa · Vitesse Line Perú S.A.C.">
   <h1>Registro de viajes</h1>
 </header>
 
@@ -65,7 +144,7 @@ dialog h2 { padding-right:28px }
     <h2>Datos del servicio</h2>
 
     <div class="grid">
-      <label class="field">Empresa
+      <label class="campo">Empresa
         <select id="empresa" required>
           <option value="">Seleccione la empresa</option>
           <option>METSO</option>
@@ -81,7 +160,7 @@ dialog h2 { padding-right:28px }
         </select>
       </label>
 
-      <label class="field">Lugar de origen
+      <label class="campo">Lugar de origen
         <select id="origen" required>
           <option value="">Seleccione el lugar de origen</option>
           <option>METSO SACHACA</option>
@@ -89,12 +168,12 @@ dialog h2 { padding-right:28px }
         </select>
       </label>
 
-      <label class="field">Fecha de servicio
+      <label class="campo">Fecha de servicio
         <input type="date" id="fecha" required>
       </label>
 
       <div>
-        <label class="field">N.º de conductor
+        <label class="campo">N.º de conductor
           <input id="conductor" type="text" inputmode="numeric"
                  maxlength="3" placeholder="01 a 120" autocomplete="off" required>
         </label>
@@ -103,7 +182,7 @@ dialog h2 { padding-right:28px }
         </label>
       </div>
 
-      <label class="field" id="grupoNombre" hidden>
+      <label class="campo" id="grupoNombre" hidden>
         Nombre completo del conductor de apoyo
         <input id="nombre" type="text" maxlength="150" autocomplete="name">
       </label>
@@ -124,19 +203,16 @@ dialog h2 { padding-right:28px }
 
   <section>
     <h2>Horario del servicio</h2>
-
     <div class="grid">
       <fieldset>
         <legend>Hora de inicio</legend>
         <div class="reloj" id="inicio"></div>
       </fieldset>
-
       <fieldset>
         <legend>Hora de fin</legend>
         <div class="reloj" id="fin"></div>
       </fieldset>
     </div>
-
     <p id="manana" hidden>El servicio termina al día siguiente</p>
   </section>
 
@@ -147,7 +223,7 @@ dialog h2 { padding-right:28px }
   </section>
 
   <section>
-    <label class="field">Observaciones (opcional)
+    <label class="campo">Observaciones (opcional)
       <textarea id="obs" rows="3" maxlength="2000"></textarea>
     </label>
   </section>
@@ -170,26 +246,46 @@ const API_REGISTRO = "";
 
 const $ = id => document.getElementById(id);
 const form = $("viaje");
+const ventana = $("aviso");
 let pendiente = null;
 let intento = null;
 let enviando = false;
 
 function limites() {
-  const lima = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "America/Lima",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
+  const formato = new Intl.DateTimeFormat("sv-SE", {
+    timeZone:"America/Lima",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
   });
-
-  const hoy = Date.now();
-  $("fecha").max = lima.format(hoy);
-  $("fecha").min = lima.format(hoy - 86400000);
+  const ahora = Date.now();
+  $("fecha").max = formato.format(ahora);
+  $("fecha").min = formato.format(ahora - 86400000);
 }
+
+function avisar(titulo, mensaje, campo = null) {
+  const anterior = form.querySelector('[aria-invalid="true"]');
+  if (anterior) anterior.removeAttribute("aria-invalid");
+
+  pendiente = campo;
+  if (campo) campo.setAttribute("aria-invalid","true");
+
+  $("titulo").textContent = titulo;
+  $("mensaje").textContent = mensaje;
+  $("mensaje").hidden = !mensaje;
+
+  if (!ventana.open) ventana.showModal();
+}
+
+$("cerrar").onclick = $("aceptar").onclick = () => ventana.close();
+
+ventana.onclose = () => {
+  if (pendiente) pendiente.focus();
+  pendiente = null;
+};
 
 function modoApoyo() {
   const activo = $("apoyo").checked;
-
   $("conductor").disabled = activo;
   $("conductor").required = !activo;
   $("grupoNombre").hidden = !activo;
@@ -199,42 +295,60 @@ function modoApoyo() {
 
 function completarNumero() {
   const campo = $("conductor");
-
-  if (/^[1-9]$/.test(campo.value)) {
+  if (!campo.disabled && /^[1-9]$/.test(campo.value)) {
     campo.value = "0" + campo.value;
   }
 }
 
-function restringir(campo, patron) {
-  let anterior = campo.value;
+function controlarEntrada(campo, patron, mensaje) {
+  let anterior = "";
 
   campo.addEventListener("focus", () => {
     anterior = campo.value;
   });
 
-  campo.addEventListener("input", () => {
-    const valor = campo.value.normalize("NFC");
+  campo.addEventListener("paste", evento => {
+    const texto = evento.clipboardData.getData("text");
+    const resultado = (
+      campo.value.slice(0,campo.selectionStart) +
+      texto +
+      campo.value.slice(campo.selectionEnd)
+    ).normalize("NFC");
 
-    if (patron.test(valor)) {
-      anterior = valor;
+    if (!patron.test(resultado)) {
+      evento.preventDefault();
+      avisar("Revise este campo",mensaje,campo);
     }
+  });
 
-    campo.value = anterior;
+  campo.addEventListener("input", evento => {
+    if (evento.isComposing) return;
+
+    const valor = campo.value.normalize("NFC");
+    if (patron.test(valor)) anterior = valor;
+    if (campo.value !== anterior) campo.value = anterior;
   });
 }
 
-restringir($("conductor"), /^[0-9]{0,3}$/);
-restringir($("nombre"), /^[\p{L} ]*$/u);
+controlarEntrada(
+  $("conductor"),
+  /^[0-9]{0,3}$/,
+  "Ingrese hasta tres dígitos para el número de conductor."
+);
+
+controlarEntrada(
+  $("nombre"),
+  /^[\p{L} ]{0,150}$/u,
+  "Ingrese el nombre usando letras y espacios."
+);
 
 $("conductor").addEventListener("input", () => {
-  const campo = $("conductor");
-
-  if (Number(campo.value) > 120) {
-    campo.value = "";
+  if (Number($("conductor").value) > 120) {
+    $("conductor").value = "";
     avisar(
       "Revise el número de conductor",
       "El máximo permitido es 120. Ingrese el número nuevamente.",
-      campo
+      $("conductor")
     );
   }
 });
@@ -243,28 +357,29 @@ $("conductor").onblur = completarNumero;
 $("apoyo").onchange = modoApoyo;
 $("fecha").onfocus = limites;
 
-function numeros(inicio, cantidad) {
+function numeros(desde, cantidad) {
   return Array.from(
-    { length: cantidad },
-    (_, i) => String(i + inicio).padStart(2, "0")
+    {length:cantidad},
+    (_,i) => String(desde+i).padStart(2,"0")
   );
 }
 
-for (const tipo of ["inicio", "fin"]) {
+for (const tipo of ["inicio","fin"]) {
   const partes = [
-    ["Hora", numeros(1, 12)],
-    ["Min", numeros(0, 60)],
-    ["AM/PM", ["AM", "PM"]]
+    ["Hora",numeros(1,12),"Seleccione la hora de "],
+    ["Min",numeros(0,60),"Seleccione los minutos de la hora de "],
+    ["AM/PM",["AM","PM"],"Seleccione AM o PM para la hora de "]
   ];
 
-  for (const [etiqueta, valores] of partes) {
+  for (const [etiqueta,valores,mensaje] of partes) {
     const selector = document.createElement("select");
     selector.required = true;
-    selector.setAttribute("aria-label", etiqueta + " de " + tipo);
-    selector.add(new Option(etiqueta, ""));
+    selector.dataset.error = mensaje + tipo + ".";
+    selector.setAttribute("aria-label",etiqueta + " de " + tipo);
+    selector.add(new Option(etiqueta,""));
 
     for (const valor of valores) {
-      selector.add(new Option(valor, valor));
+      selector.add(new Option(valor,valor));
     }
 
     $(tipo).append(selector);
@@ -272,111 +387,108 @@ for (const tipo of ["inicio", "fin"]) {
 }
 
 function hora(tipo) {
-  const [h, m, periodo] = [...$(tipo).children].map(s => s.value);
-
+  const [h,m,periodo] = [...$(tipo).children].map(s => s.value);
   if (!h || !m || !periodo) return "";
-
-  const hora24 = Number(h) % 12 + (periodo === "PM" ? 12 : 0);
-  return String(hora24).padStart(2, "0") + ":" + m;
+  const h24 = Number(h)%12 + (periodo === "PM" ? 12 : 0);
+  return String(h24).padStart(2,"0") + ":" + m;
 }
 
-function horario() {
+function actualizarHorario() {
   const inicio = hora("inicio");
   const fin = hora("fin");
-
   $("manana").hidden = !(inicio && fin && fin < inicio);
 }
 
-$("inicio").onchange = horario;
-$("fin").onchange = horario;
+$("inicio").onchange = actualizarHorario;
+$("fin").onchange = actualizarHorario;
 
-function agregar(enfocar) {
+function agregarPasajero(enfocar) {
   const numero = $("pasajeros").children.length + 1;
   if (numero > 4) return;
 
-  const label = document.createElement("label");
-  label.className = "field pax";
-  label.textContent = "DNI del pasajero " + numero;
+  const fila = document.createElement("div");
+  fila.className = "grid pasajero";
+
+  const etiquetaDni = document.createElement("label");
+  etiquetaDni.className = "campo";
+  etiquetaDni.textContent = "DNI del pasajero " + numero;
 
   const dni = document.createElement("input");
   dni.type = "text";
+  dni.className = "dni";
   dni.inputMode = "numeric";
   dni.autocomplete = "off";
   dni.placeholder = "8 dígitos";
   dni.required = numero === 1;
+  dni.dataset.numero = numero;
 
-  restringir(dni, /^[0-9]{0,8}$/);
+  controlarEntrada(
+    dni,
+    /^[0-9]{0,8}$/,
+    "El DNI del pasajero " + numero + " debe tener exactamente 8 dígitos."
+  );
 
-  label.append(dni);
-  $("pasajeros").append(label);
+  etiquetaDni.append(dni);
+
+  const etiquetaDireccion = document.createElement("label");
+  etiquetaDireccion.className = "campo";
+  etiquetaDireccion.textContent = "Dirección del pasajero " + numero;
+
+  const direccion = document.createElement("input");
+  direccion.type = "text";
+  direccion.className = "direccion";
+  direccion.readOnly = true;
+  direccion.tabIndex = -1;
+  direccion.autocomplete = "off";
+
+  etiquetaDireccion.append(direccion);
+  fila.append(etiquetaDni,etiquetaDireccion);
+  $("pasajeros").append(fila);
+
   $("agregar").disabled = numero === 4;
-
   if (enfocar) dni.focus();
 }
 
-$("agregar").onclick = () => agregar(true);
+$("agregar").onclick = () => agregarPasajero(true);
 
 function errorDe(campo) {
-  if (campo.disabled) return "";
-
+  if (campo.disabled || campo.readOnly) return "";
   const valor = campo.value;
 
-  if (campo === $("empresa") && !valor) {
-    return "Seleccione la empresa.";
-  }
+  if (campo.id === "empresa" && !valor) return "Seleccione la empresa.";
+  if (campo.id === "origen" && !valor) return "Seleccione el lugar de origen.";
 
-  if (campo === $("origen") && !valor) {
-    return "Seleccione el lugar de origen.";
-  }
-
-  if (campo === $("fecha")) {
+  if (campo.id === "fecha") {
     if (!valor) return "Complete la fecha de servicio.";
-
-    if (valor < campo.min || valor > campo.max) {
+    if (valor !== campo.min && valor !== campo.max) {
       return "Seleccione la fecha de hoy o de ayer.";
     }
   }
 
-  if (campo === $("conductor")) {
+  if (campo.id === "conductor") {
     if (!valor) return "Ingrese el número de conductor.";
-
     if (!/^(?:0?[1-9]|[1-9][0-9]|1[01][0-9]|120)$/.test(valor)) {
       return "El número de conductor debe estar entre 01 y 120.";
     }
   }
 
-  if (campo === $("nombre")) {
-    if (!valor.trim()) {
-      return "Ingrese el nombre completo del conductor de apoyo.";
-    }
-
+  if (campo.id === "nombre") {
+    if (!valor.trim()) return "Ingrese el nombre completo del conductor de apoyo.";
     if (!/^\p{L}+(?: +\p{L}+)*$/u.test(valor.trim())) {
-      return "Ingrese el nombre usando únicamente letras y espacios.";
+      return "Ingrese el nombre usando letras y espacios.";
     }
   }
 
-  if (campo === $("dia") && !form.elements.turno.value) {
+  if (campo.id === "dia" && !form.elements.turno.value) {
     return "Seleccione el turno.";
   }
 
-  if (campo.closest(".reloj") && !valor) {
-    const tipo = campo.parentElement.id;
-    const indice = [...campo.parentElement.children].indexOf(campo);
-    const frases = [
-      "Seleccione la hora de ",
-      "Seleccione los minutos de ",
-      "Seleccione AM o PM para la hora de "
-    ];
+  if (campo.dataset.error && !valor) return campo.dataset.error;
 
-    return frases[indice] + tipo + ".";
-  }
-
-  if (campo.closest(".pax") && (campo.required || valor)) {
+  if (campo.classList.contains("dni") && (campo.required || valor)) {
     if (!/^[0-9]{8}$/.test(valor)) {
-      const entradas = [...$("pasajeros").querySelectorAll("input")];
-      const numero = entradas.indexOf(campo) + 1;
-
-      return "El DNI del pasajero " + numero + " debe tener exactamente 8 dígitos.";
+      return "El DNI del pasajero " + campo.dataset.numero +
+        " debe tener exactamente 8 dígitos.";
     }
   }
 
@@ -385,41 +497,43 @@ function errorDe(campo) {
 
 function actualizarMarca() {
   const campo = form.querySelector('[aria-invalid="true"]');
-
-  if (campo && !errorDe(campo)) {
-    campo.removeAttribute("aria-invalid");
-  }
+  if (campo && !errorDe(campo)) campo.removeAttribute("aria-invalid");
 }
 
-form.addEventListener("input", actualizarMarca);
-form.addEventListener("change", actualizarMarca);
-
-function avisar(titulo, mensaje, campo = null) {
-  pendiente = campo;
-
-  if (campo) campo.setAttribute("aria-invalid", "true");
-
-  $("titulo").textContent = titulo;
-  $("mensaje").textContent = mensaje;
-  $("aviso").showModal();
-}
-
-$("cerrar").onclick = $("aceptar").onclick = () => $("aviso").close();
-
-$("aviso").onclose = () => {
-  if (pendiente) pendiente.focus();
-};
+form.addEventListener("input",actualizarMarca);
+form.addEventListener("change",actualizarMarca);
 
 function iniciar() {
   form.reset();
   limites();
   $("fecha").value = $("fecha").max;
-
   modoApoyo();
-  horario();
-
+  actualizarHorario();
   $("pasajeros").replaceChildren();
-  agregar(false);
+  agregarPasajero(false);
+}
+
+function datosDelServicio() {
+  const apoyo = $("apoyo").checked;
+
+  const pasajeros = [...$("pasajeros").children].map(fila => ({
+    dni:fila.querySelector(".dni").value,
+    direccion:fila.querySelector(".direccion").value
+  })).filter(p => p.dni !== "");
+
+  return {
+    empresa:$("empresa").value,
+    origen:$("origen").value,
+    fecha:$("fecha").value,
+    apoyo,
+    conductor:apoyo ? "" : $("conductor").value,
+    nombre:apoyo ? $("nombre").value.trim() : "",
+    turno:form.elements.turno.value,
+    inicio:hora("inicio"),
+    fin:hora("fin"),
+    pasajeros,
+    obs:$("obs").value.trim()
+  };
 }
 
 iniciar();
@@ -431,17 +545,15 @@ form.onsubmit = async evento => {
   limites();
   completarNumero();
 
-  const campos = form.querySelectorAll("input,select,textarea");
+  const viaje = datosDelServicio();
+  const contenido = JSON.stringify(viaje);
+  const reintento = intento && intento.contenido === contenido;
 
-  for (const campo of campos) {
-    campo.removeAttribute("aria-invalid");
-  }
-
-  for (const campo of campos) {
+  for (const campo of form.querySelectorAll("input,select,textarea")) {
+    if (reintento && campo.id === "fecha") continue;
     const error = errorDe(campo);
-
     if (error) {
-      avisar("Revise este campo", error, campo);
+      avisar("Revise este campo",error,campo);
       return;
     }
   }
@@ -454,26 +566,17 @@ form.onsubmit = async evento => {
     return;
   }
 
-  const apoyo = $("apoyo").checked;
+  if (intento && !reintento) {
+    const continuar = window.confirm(
+      "El envío anterior quedó sin confirmar y los datos cambiaron. " +
+      "Verifique con administración si se guardó antes de enviar otro servicio. " +
+      "¿Desea continuar como un servicio nuevo?"
+    );
+    if (!continuar) return;
+  }
 
-  const viaje = {
-    empresa: $("empresa").value,
-    origen: $("origen").value,
-    fecha: $("fecha").value,
-    apoyo,
-    conductor: apoyo ? "" : $("conductor").value,
-    nombre: apoyo ? $("nombre").value.trim() : "",
-    turno: form.elements.turno.value,
-    inicio: hora("inicio"),
-    fin: hora("fin"),
-    dni: [...$("pasajeros").querySelectorAll("input")].map(c => c.value),
-    obs: $("obs").value.trim()
-  };
-
-  const contenido = JSON.stringify(viaje);
-
-  if (intento?.contenido !== contenido) {
-    intento = { contenido, id: crypto.randomUUID() };
+  if (!reintento) {
+    intento = {contenido,id:crypto.randomUUID()};
   }
 
   enviando = true;
@@ -482,22 +585,32 @@ form.onsubmit = async evento => {
   $("guardar").textContent = "Registrando…";
 
   const control = new AbortController();
-  const temporizador = setTimeout(() => control.abort(), 60000);
+  const limite = setTimeout(() => control.abort(),90000);
   let confirmado = false;
+  let mensaje = "Sus datos siguen en el formulario. Puede reintentar sin cambiarlos.";
 
   try {
-    const respuesta = await fetch(API_REGISTRO, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...viaje, id: intento.id }),
-      signal: control.signal
+    const respuesta = await fetch(API_REGISTRO,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({...viaje,id:intento.id}),
+      signal:control.signal
     });
 
-    confirmado = respuesta.ok && (await respuesta.json()).registrado === true;
+    const resultado = await respuesta.json();
+
+    confirmado = respuesta.ok &&
+      resultado.registrado === true &&
+      resultado.id === intento.id &&
+      resultado.filas === viaje.pasajeros.length;
+
+    if (respuesta.status === 400) {
+      mensaje = "Revise la fecha, el conductor y los datos de los pasajeros.";
+    }
   } catch {
     confirmado = false;
   } finally {
-    clearTimeout(temporizador);
+    clearTimeout(limite);
     enviando = false;
     form.inert = false;
     $("guardar").disabled = false;
@@ -507,12 +620,9 @@ form.onsubmit = async evento => {
   if (confirmado) {
     intento = null;
     iniciar();
-    avisar("SERVICIO REGISTRADO", "");
+    avisar("SERVICIO REGISTRADO","");
   } else {
-    avisar(
-      "Registro sin confirmar",
-      "Sus datos siguen en el formulario. Puede volver a intentarlo."
-    );
+    avisar("Registro sin confirmar",mensaje + " ID del servicio: " + intento.id);
   }
 };
 </script>
