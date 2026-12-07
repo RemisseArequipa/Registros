@@ -1,650 +1,120 @@
-<!doctype html>
-<html lang="es-PE">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boleta de servicio · Remisse Arequipa</title>
-  <style>
-    * { box-sizing: border-box }
-    [hidden] { display: none !important }
+<header>
+  <address>
+    <strong>RUC 20602556825</strong>
+    <b>VITESSE LINE PERU S.A.C.</b>
+    Calle Corbacho 205 · Cercado, Arequipa<br>
+    971 191 146 / 927 193 056<br>
+    reservas@remissearequipa.com<br>
+    administracion@remissearequipa.com
+  </address>
 
-    body {
-      margin: 0;
-      background: #fff;
-      color: #202020;
-      font: 16px/1.35 system-ui, sans-serif;
-    }
-
-    main {
-      max-width: 540px;
-      margin: auto;
-      padding: 18px 15px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #292929;
-    }
-
-    header address {
-      flex: 1;
-      font: normal 12px/1.4 system-ui, sans-serif;
-      overflow-wrap: anywhere;
-    }
-
-    header strong, header b { display: block }
-    header strong { font-size: 16px }
-
-    header img, .segundo-logo {
-      width: clamp(32px, 10vw, 58px);
-      object-fit: contain;
-    }
-
-    h1 { font-size: 21px; margin: 10px 0 }
-    h2 { font-size: 16px; margin: 0 }
-
-    section {
-      border-top: 1px solid #bbb;
-      padding: 9px 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px;
-    }
-
-    label, .campo {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    input, select, textarea {
-      display: block;
-      width: 100%;
-      min-width: 0;
-      margin-top: 3px;
-      padding: 7px;
-      border: 1px solid #aaa;
-      border-radius: 4px;
-      background: white;
-      color: #202020;
-      font: 400 16px system-ui, sans-serif;
-    }
-
-    input:disabled { background: #f3f3f3 }
-    textarea { resize: vertical }
-
-    button {
-      cursor: pointer;
-      padding: 9px 12px;
-      border: 1px solid #999;
-      border-radius: 4px;
-      background: white;
-      color: #202020;
-      font: 600 16px system-ui, sans-serif;
-    }
-
-    .principal {
-      background: #922e32;
-      color: white;
-      border-color: #922e32;
-    }
-
-    .check {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 6px 0;
-      font-weight: 400;
-    }
-
-    .check input { width: 18px; height: 18px; margin: 0 }
-    .fila { padding: 6px 0; border-bottom: 1px solid #ddd }
-
-    .fila .grid {
-      grid-template-columns: minmax(6em, 1fr) minmax(0, 2fr);
-    }
-
-    .acciones, .horas, .turnos {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .acciones { justify-content: flex-end; margin-top: 8px }
-    .horas { gap: 2px }
-    .horas select { width: auto; padding: 6px 1px }
-    .turnos label { position: relative; cursor: pointer }
-    .turnos input { position: absolute; opacity: 0; width: 1px }
-
-    .turnos span {
-      display: block;
-      padding: 7px 14px;
-      border: 1px solid #999;
-      border-radius: 4px;
-    }
-
-    .turnos input:checked + span { background: #141414; color: white }
-    .turnos input:focus-visible + span { outline: 2px solid #2671ab }
-    .invalido { outline: 2px solid #ad272e }
-
-    .mas, .quitar {
-      border: 0;
-      color: #185c88;
-      padding: 6px 0;
-    }
-
-    .quitar { font-size: 13px }
-    .pie { font-size: 12px; text-align: center }
-    .emision { font-size: 10px; text-align: right }
-    .impreso { display: none !important }
-    .vista .editar { display: none !important }
-    .vista .impreso { display: block !important }
-
-    .valor {
-      display: block;
-      min-height: 1.25em;
-      border-bottom: 1px dotted #999;
-      font-weight: 400;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    dialog {
-      max-width: min(90vw, 350px);
-      border: 1px solid #aaa;
-      border-radius: 6px;
-    }
-
-    dialog::backdrop { background: #0004 }
-
-    @media (max-width: 410px) {
-      main { padding: 10px }
-      .grid { gap: 6px }
-      header address { font-size: 11px }
-    }
-
-    @page { size: A6 portrait; margin: 5mm }
-
-    @media print {
-      body { font: 8pt/1.12 Arial, sans-serif; color: black }
-      main { max-width: none; padding: 0 }
-      body:not(.vista) main, .acciones, dialog { display: none !important }
-      header { padding-bottom: 1mm }
-      header address { font: 6.5pt/1.15 Arial, sans-serif }
-      header strong { font-size: 9pt }
-      header img, .segundo-logo { width: 12mm }
-      h1 { font-size: 11pt; margin: 1.5mm 0 }
-      h2, label, .campo { font-size: 8pt }
-      section, .fila { padding: 1mm 0; break-inside: avoid }
-      .grid { gap: 1mm 2mm }
-      .pie, .emision { font-size: 6pt; margin: 1mm 0 }
-      .valor { min-height: 2.7mm }
-      .pasajeros { break-inside: auto }
-    }
-  </style>
-</head>
-<body>
-<main>
-  <header>
-    <address>
-      <strong>RUC 20602556825</strong>
-      <b>VITESSE LINE PERU S.A.C.</b>
-      Calle Corbacho 205 · Cercado, Arequipa<br>
-      971 191 146 / 927 193 056<br>
-      reservas@remissearequipa.com<br>
-      administracion@remissearequipa.com
-    </address>
-    <span class="segundo-logo" aria-hidden="true"></span>
+  <div class="marcas">
+    <img class="sgs" src="./sgs.png" alt="SGS"
+         onerror="this.style.visibility='hidden'">
     <img src="./logo" alt="Remisse Arequipa">
-  </header>
+  </div>
+</header>
 
-  <h1>Boleta de servicio</h1>
+<h1>Boleta de servicio</h1>
 
-  <form id="boleta" novalidate>
-    <section class="grid">
-      <label>Empresa
-        <select id="empresa" required></select>
-      </label>
-      <label>Fecha de servicio
-        <input id="fecha" type="date" required>
-      </label>
-      <label>Centro de costos
-        <input id="costos">
-      </label>
-      <div class="campo impreso">
-        N.º de comprobante
-        <div class="valor"></div>
-      </div>
-    </section>
+<form id="boleta" novalidate>
+  <section class="cuadro grid">
+    <label>Empresa
+      <select id="empresa" required></select>
+    </label>
 
-    <section class="pasajeros">
-      <h2>Usuario(s)</h2>
-      <div id="lista"></div>
-      <button class="mas editar" type="button" id="agregar">＋ Agregar pasajero</button>
-    </section>
+    <label>Fecha de servicio
+      <input id="fecha" type="date" required>
+    </label>
 
-    <section class="grid">
-      <label>Lugar de origen
-        <select id="origen" required></select>
-      </label>
+    <label class="ancho">Centro de costos
+      <input id="costos" disabled>
+    </label>
+  </section>
 
-      <div class="campo">
-        Turno
-        <div class="turnos editar">
-          <label>
-            <input type="radio" name="turno" value="Día" required>
-            <span>Día</span>
-          </label>
-          <label>
-            <input type="radio" name="turno" value="Noche">
-            <span>Noche</span>
-          </label>
-        </div>
-        <div class="valor impreso" id="turnoSalida"></div>
-      </div>
+  <section class="cuadro grid">
+    <label>Lugar de origen
+      <select id="origen" required></select>
+    </label>
 
-      <label>Hora pactada o reserva
-        <input type="time" id="reserva">
-      </label>
-      <label>Llegada del móvil
-        <input type="time" id="llegada">
-      </label>
-
-      <div class="campo">
-        Hora de inicio
-        <div id="inicio" class="horas editar"></div>
-        <div class="valor impreso"></div>
-      </div>
-      <div class="campo">
-        Hora de término
-        <div id="fin" class="horas editar"></div>
-        <div class="valor impreso"></div>
-      </div>
-    </section>
-
-    <section class="grid">
-      <div>
-        <label>N.º de conductor
-          <input id="conductor" inputmode="numeric" maxlength="3" required>
+    <div class="campo">
+      Turno
+      <div class="turnos editar">
+        <label>
+          <input type="radio" name="turno" value="Día" required>
+          <span>Día</span>
         </label>
-        <label class="check editar">
-          <input id="apoyo" type="checkbox">Soy apoyo
+        <label>
+          <input type="radio" name="turno" value="Noche">
+          <span>Noche</span>
         </label>
       </div>
-      <label id="nombreCaja" hidden>Nombre del conductor de apoyo
-        <input id="nombre" disabled>
-      </label>
-    </section>
-
-    <section>
-      <label>Observaciones
-        <textarea id="observaciones" rows="2"></textarea>
-      </label>
-    </section>
-
-    <section class="grid" id="importes"></section>
-
-    <section class="grid">
-      <label>Calidad del servicio
-        <select id="calidad"></select>
-      </label>
-      <div class="campo">
-        Firma del usuario
-        <div class="valor"></div>
-      </div>
-    </section>
-
-    <p class="pie">Adjunte documentos probatorios de gastos.</p>
-    <p class="emision impreso" id="emision"></p>
-
-    <div class="acciones">
-      <button class="principal editar" type="submit">Registrar</button>
-      <button class="impreso" type="button" id="volver">Volver a editar</button>
-      <button class="principal impreso" type="button" id="imprimir">Imprimir / Guardar PDF</button>
+      <div class="valor impreso" id="turnoSalida"></div>
     </div>
-  </form>
 
-  <dialog id="aviso" aria-labelledby="mensaje">
-    <form method="dialog">
-      <strong id="mensaje"></strong>
-      <p><button aria-label="Cerrar aviso">Cerrar ×</button></p>
-    </form>
-  </dialog>
-</main>
+    <label id="otroCaja" class="ancho" hidden>Dirección de origen
+      <input id="otro" autocapitalize="sentences" disabled>
+    </label>
 
-<script>
-"use strict";
+    <label>Hora pactada o reserva
+      <input type="time" id="reserva">
+    </label>
 
-const $ = selector => document.querySelector(selector);
-const form = $("#boleta");
-const aviso = $("#aviso");
-let campoError;
+    <label>Llegada del móvil
+      <input type="time" id="llegada">
+    </label>
 
-function opciones(select, valores, vacio = "") {
-  select.add(new Option(vacio, ""));
-  for (const valor of valores) {
-    select.add(new Option(valor, valor));
-  }
-}
-
-opciones($("#empresa"), [
-  "METSO", "BAMBAS", "ALS", "AUNA", "CIFARMA", "CONEXUS",
-  "EY-CONSULTORES", "EY-TANAKA", "EY-ASESORES EMPRESARIALES", "NEUMA"
-]);
-
-opciones($("#origen"), ["METSO SACHACA", "METSO RIO SECO"]);
-opciones($("#calidad"), ["Excelente", "Bueno", "Regular", "Malo"]);
-
-function fechaLima(instante) {
-  const partes = new Intl.DateTimeFormat("es-PE", {
-    timeZone: "America/Lima",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).formatToParts(instante);
-
-  const parte = tipo => partes.find(p => p.type === tipo).value;
-  return [parte("year"), parte("month"), parte("day")].join("-");
-}
-
-function limites() {
-  const ahora = Date.now();
-  $("#fecha").max = fechaLima(ahora);
-  $("#fecha").min = fechaLima(ahora - 86400000);
-}
-
-limites();
-$("#fecha").value = $("#fecha").max;
-
-const dos = numero => String(numero).padStart(2, "0");
-
-for (const id of ["inicio", "fin"]) {
-  const grupo = $("#" + id);
-  const listas = [
-    ["Hora", Array.from({length: 12}, (_, i) => dos(i + 1)), "hh"],
-    ["Minuto", Array.from({length: 60}, (_, i) => dos(i)), "mm"],
-    ["Periodo", ["AM", "PM"], "—"]
-  ];
-
-  for (const [nombre, valores, inicial] of listas) {
-    const select = document.createElement("select");
-    select.required = true;
-    select.setAttribute("aria-label", nombre + " de " + id);
-    opciones(select, valores, inicial);
-    grupo.append(select);
-  }
-}
-
-for (const nombre of [
-  "Tarifa S/", "Tiempo de espera S/", "Peaje o estacionamiento S/",
-  "Total S/", "V.º B.º"
-]) {
-  const label = document.createElement("label");
-  label.textContent = nombre;
-  const input = document.createElement("input");
-  if (nombre.includes("S/")) input.inputMode = "decimal";
-  label.append(input);
-  $("#importes").append(label);
-}
-
-const conductor = $("#conductor");
-
-conductor.oninput = () => {
-  conductor.value = conductor.value.replace(/\D/g, "").slice(0, 3);
-  if (+conductor.value > 120) conductor.value = "";
-};
-
-conductor.onblur = () => {
-  if (+conductor.value > 0) conductor.value = dos(Number(conductor.value));
-};
-
-$("#apoyo").onchange = () => {
-  const activo = $("#apoyo").checked;
-  conductor.disabled = activo;
-  conductor.required = !activo;
-  $("#nombreCaja").hidden = !activo;
-  $("#nombre").required = activo;
-  $("#nombre").disabled = !activo;
-  if (activo) $("#nombre").focus();
-};
-
-function capital(texto) {
-  return texto.trimStart().replace(
-    /^([^\p{L}]*)(\p{L})/u,
-    (_, inicio, letra) => inicio + letra.toLocaleUpperCase("es-PE")
-  );
-}
-
-const directorioPrueba = new Map([
-  ["00000001", "Av. de Prueba 101"],
-  ["00000002", "Calle de Prueba 202"]
-]);
-
-function agregarPasajero() {
-  if ($("#lista").children.length >= 4) return;
-
-  const fila = document.createElement("div");
-  fila.className = "fila";
-  fila.innerHTML = `
-    <div class="grid">
-      <label>DNI
-        <input class="dni" inputmode="numeric" maxlength="8" required>
-      </label>
-      <div class="campo">Dirección
-        <span class="destino valor" aria-live="polite"></span>
-      </div>
+    <div class="campo">
+      Hora de inicio
+      <div id="inicio" class="horas editar"></div>
+      <div class="valor impreso"></div>
     </div>
-    <label class="check editar">
-      <input class="cambiar" type="checkbox">
-      La dirección del usuario no coincide
+
+    <div class="campo">
+      Hora de término
+      <div id="fin" class="horas editar"></div>
+      <div class="valor impreso"></div>
+    </div>
+  </section>
+
+  <section class="cuadro grid">
+    <div>
+      <label>N.º de conductor
+        <input id="conductor" inputmode="numeric" maxlength="3" required>
+      </label>
+      <label class="check editar">
+        <input id="apoyo" type="checkbox">Soy apoyo
+      </label>
+    </div>
+
+    <label id="nombreCaja" hidden>Nombre del conductor de apoyo
+      <input id="nombre" disabled>
     </label>
-    <label class="correccion editar" hidden>Dirección correcta
-      <input class="nueva" placeholder="Ingrese la dirección correcta"
-        autocapitalize="sentences">
+  </section>
+
+  <section class="cuadro pasajeros">
+    <h2>Pasajeros</h2>
+    <div id="lista"></div>
+    <button class="mas editar" type="button" id="agregar">
+      ＋ Agregar pasajero
+    </button>
+  </section>
+
+  <section>
+    <label>Observaciones
+      <textarea id="observaciones" rows="2"></textarea>
     </label>
-    <button class="quitar editar" type="button">Quitar pasajero</button>`;
+  </section>
 
-  const dni = fila.querySelector(".dni");
-  const cambiar = fila.querySelector(".cambiar");
-  const nueva = fila.querySelector(".nueva");
-  const destino = fila.querySelector(".destino");
+  <section class="grid" id="importes"></section>
 
-  function actualizar() {
-    const registrada = directorioPrueba.get(dni.value) || "";
-    destino.textContent = cambiar.checked ? nueva.value : registrada;
+  <section class="grid">
+    <label>Calidad del servicio
+      <input id="calidad" disabled>
+    </label>
 
-    if (!registrada && !cambiar.checked && dni.value.length === 8) {
-      destino.textContent = "Sin dirección en el directorio de prueba";
-    }
-  }
-
-  dni.oninput = () => {
-    dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
-    nueva.value = "";
-    cambiar.checked = false;
-    fila.querySelector(".correccion").hidden = true;
-    actualizar();
-  };
-
-  cambiar.onchange = () => {
-    fila.querySelector(".correccion").hidden = !cambiar.checked;
-    actualizar();
-    if (cambiar.checked) nueva.focus();
-  };
-
-  nueva.oninput = () => {
-    const posicion = nueva.selectionStart;
-    const valor = capital(nueva.value);
-
-    if (valor !== nueva.value) {
-      nueva.value = valor;
-      nueva.setSelectionRange(posicion, posicion);
-    }
-
-    actualizar();
-  };
-
-  fila.querySelector(".quitar").onclick = () => {
-    fila.remove();
-    actualizarBotones();
-  };
-
-  $("#lista").append(fila);
-  actualizarBotones();
-  if ($("#lista").children.length > 1) dni.focus();
-}
-
-function actualizarBotones() {
-  const filas = [...$("#lista").children];
-  $("#agregar").hidden = filas.length >= 4;
-
-  for (const fila of filas) {
-    fila.querySelector(".quitar").hidden = filas.length === 1;
-  }
-}
-
-$("#agregar").onclick = agregarPasajero;
-agregarPasajero();
-
-function error(campo, texto) {
-  campoError = campo;
-  const visible = campo.type === "radio" ? campo.parentElement : campo;
-  visible.classList.add("invalido");
-  campo.setAttribute("aria-invalid", "true");
-  $("#mensaje").textContent = texto;
-  aviso.showModal();
-}
-
-aviso.onclose = () => campoError?.focus();
-
-function limpiarError() {
-  form.querySelector(".invalido")?.classList.remove("invalido");
-  form.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");
-}
-
-form.addEventListener("input", limpiarError);
-
-function mostrarValores() {
-  form.querySelectorAll(".copia").forEach(n => n.remove());
-
-  for (const campo of form.querySelectorAll(
-    "label > select, label > textarea, label > input"
-  )) {
-    if (["radio", "checkbox"].includes(campo.type) || campo.closest(".editar")) {
-      continue;
-    }
-
-    campo.classList.add("editar");
-
-    const salida = document.createElement("span");
-    salida.className = "copia valor impreso";
-
-    let valor = campo.disabled ? "" : campo.value.trim();
-    if (campo.type === "date") valor = valor.split("-").reverse().join("/");
-
-    salida.textContent = valor;
-    campo.after(salida);
-  }
-
-  $("#turnoSalida").textContent = form.elements.turno.value;
-
-  for (const grupo of form.querySelectorAll(".horas")) {
-    const [h, m, p] = [...grupo.children].map(s => s.value);
-    grupo.nextElementSibling.textContent = h + ":" + m + " " + p;
-  }
-}
-
-form.onsubmit = evento => {
-  evento.preventDefault();
-  limpiarError();
-  limites();
-
-  if (!$("#empresa").value) {
-    return error($("#empresa"), "Seleccione la empresa.");
-  }
-
-  if (!$("#fecha").validity.valid) {
-    return error($("#fecha"), "Seleccione la fecha de hoy o de ayer.");
-  }
-
-  for (const [i, fila] of [...$("#lista").children].entries()) {
-    const dni = fila.querySelector(".dni");
-    const cambiar = fila.querySelector(".cambiar");
-    const nueva = fila.querySelector(".nueva");
-    const quien = " del pasajero " + (i + 1);
-
-    if (!/^\d{8}$/.test(dni.value)) {
-      return error(dni, "Ingrese los 8 dígitos del DNI" + quien + ".");
-    }
-
-    if (cambiar.checked && !nueva.value.trim()) {
-      return error(nueva, "Ingrese la dirección correcta" + quien + ".");
-    }
-
-    if (!cambiar.checked && !directorioPrueba.has(dni.value)) {
-      return error(cambiar,
-        "Falta la dirección" + quien +
-        ". Revise el DNI o marque la casilla para ingresarla.");
-    }
-  }
-
-  if (!$("#origen").value) {
-    return error($("#origen"), "Seleccione el lugar de origen.");
-  }
-
-  if (!form.elements.turno.value) {
-    return error(form.elements.turno[0], "Seleccione el turno.");
-  }
-
-  for (const select of form.querySelectorAll(".horas select")) {
-    if (!select.value) {
-      return error(select, "Complete el campo «" +
-        select.getAttribute("aria-label") + "».");
-    }
-  }
-
-  if (!$("#apoyo").checked && !(+conductor.value >= 1 && +conductor.value <= 120)) {
-    return error(conductor, "Ingrese un número de conductor del 01 al 120.");
-  }
-
-  if ($("#apoyo").checked &&
-      !/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test($("#nombre").value.trim())) {
-    return error($("#nombre"),
-      "Ingrese el nombre del conductor de apoyo usando letras y espacios.");
-  }
-
-  mostrarValores();
-
-  $("#emision").textContent = "Emitido el " + new Intl.DateTimeFormat("es-PE", {
-    timeZone: "America/Lima",
-    dateStyle: "short",
-    timeStyle: "short"
-  }).format(new Date());
-
-  document.body.classList.add("vista");
-  window.scrollTo(0, 0);
-  $("#imprimir").focus({preventScroll: true});
-};
-
-$("#volver").onclick = () => {
-  document.body.classList.remove("vista");
-
-  form.querySelectorAll(".copia").forEach(n => {
-    n.previousElementSibling.classList.remove("editar");
-    n.remove();
-  });
-
-  $("#empresa").focus();
-};
-
-$("#imprimir").onclick = () => window.print();
-</script>
-</body>
-</html>
+    <div class="campo">
+      Firma del usuario
+      <div class="valor"></div>
+    </div>
+  </section>
