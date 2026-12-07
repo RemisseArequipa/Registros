@@ -1,630 +1,662 @@
+
 <!doctype html>
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registro de viajes · Remisse Arequipa</title>
+<meta name="theme-color" content="#183247">
+<title>Registro de servicios | Remisse Arequipa</title>
 <style>
-* { box-sizing:border-box }
-body {
-  margin:0;
-  background:#f2f4f6;
-  color:#202731;
-  font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{
+  --navy:#183247;--ink:#26343d;--muted:#697780;
+  --line:#d9e0e3;--canvas:#f4f5f2;--gold:#c4a15a;
+  --red:#8d2634;--soft-blue:#edf4f8;
+  --danger:#a52d38;--danger-bg:#fff0f1;--ok:#26714e;
 }
-header,main { width:min(760px,calc(100% - 32px)); margin:auto }
-header {
-  display:flex;
-  align-items:center;
-  gap:24px;
-  padding:24px 0;
-  border-bottom:3px solid #dfac27;
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top-rule{height:5px;background:var(--gold)}
+.shell{width:min(720px,calc(100% - 28px));margin:0 auto}
+.header{padding:23px 0 19px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:15px}
+.logo{width:92px;height:66px;object-fit:contain;flex:0 0 auto}
+.sgs{
+ width:54px;height:54px;flex:0 0 auto;border:1.5px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;color:#9a7a3d;
+ font:700 17px Georgia,serif;
 }
-header img { width:145px; height:auto }
-h1 { font-size:clamp(27px,5vw,40px); line-height:1.12; margin:0 }
-main { padding:20px 0 42px }
-section {
-  padding:22px;
-  margin-bottom:14px;
-  background:white;
-  border:1px solid #d4dbe0;
-  border-radius:12px;
+.company{min-width:0}
+.company h1{margin:0;color:var(--navy);font-size:clamp(17px,3vw,22px);line-height:1.2}
+.company p{margin:2px 0 0;color:var(--muted);font-size:12px;line-height:1.35}
+.page-heading{padding:22px 0 16px}
+.eyebrow{margin:0 0 4px;color:#92743b;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.page-heading h2{margin:0;color:var(--navy);font-size:clamp(25px,5vw,32px);line-height:1.15}
+.page-heading p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.issue-strip{
+ display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding:12px 14px;margin:0 0 16px;background:#eaece8;
+ border-left:3px solid var(--gold);color:#42515a;font-size:13px;border-radius:3px
 }
-h2 { margin:0 0 14px; font-size:21px }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
+.issue-strip strong{color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;
+ padding:21px 22px;margin:0 0 14px;box-shadow:0 3px 12px #182d3908}
+.section-title{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--navy);font-size:17px;font-weight:750}
+.section-title:before{content:"";width:4px;height:19px;background:var(--gold);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px}
+.field{display:grid;gap:6px;min-width:0;align-content:start}
+.field>span{font-size:13px;font-weight:700;color:#3d4b54}
+input,select,textarea{
+ width:100%;min-width:0;min-height:45px;padding:10px 11px;
+ border:1px solid #b9c3c8;border-radius:6px;background:white;color:var(--ink)
 }
-label,legend { font-weight:600 }
-.campo { display:grid; gap:6px; align-content:start; min-width:0 }
-input,select,textarea,button { font:inherit }
-input,select,textarea {
-  min-width:0;
-  width:100%;
-  padding:10px;
-  min-height:48px;
-  background:white;
-  color:#202731;
-  border:1px solid #939fa9;
-  border-radius:7px;
-  font-weight:400;
+input:focus,select:focus,textarea:focus{outline:3px solid #2a709a26;border-color:#2a709a}
+input[readonly]{background:#f2f4f3;color:#53616a}
+textarea{min-height:76px;resize:vertical}
+.checkline{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px;font-weight:650;color:#3d4b54}
+.checkline input{width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--navy)}
+.support-name{margin-top:14px}
+.turn-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.turn-row>strong{font-size:13px;margin-right:3px}
+.turn-choice{position:relative}
+.turn-choice input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.turn-choice span{
+ display:inline-flex;align-items:center;justify-content:center;min-width:83px;min-height:41px;
+ padding:8px 16px;border:1px solid #273640;border-radius:6px;
+ background:white;color:#26343d;font-weight:700;cursor:pointer
 }
-input:disabled,input[readonly] { background:#edf0f3 }
-textarea { resize:vertical }
-.check,.turnos {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:12px 0 0;
+.turn-choice input:checked+span{background:#1d2d38;color:white}
+.turn-choice input:focus-visible+span{outline:3px solid #2a709a55;outline-offset:2px}
+.time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.time-box{border:0;padding:0;margin:0;min-width:0}
+.time-box legend{padding:0 0 7px;font-size:13px;font-weight:700;color:#3d4b54}
+.clock{display:grid;grid-template-columns:.9fr .9fr 1.15fr;gap:6px}
+.clock select{padding:8px 5px;font-size:14px}
+.next-day{margin:12px 0 0;padding:9px 11px;border-left:3px solid var(--gold);background:#f7f3e9;color:#705b2e;border-radius:3px;font-size:12px}
+.passenger{padding:15px;margin:0 0 12px;border:1px solid var(--line);border-radius:7px;background:#fcfdfc}
+.passenger-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.passenger-head strong{font-size:14px;color:var(--navy)}
+.remove{border:0;background:transparent;color:var(--red);font-size:12px;font-weight:700;padding:5px}
+.passenger-fields{display:grid;grid-template-columns:145px minmax(0,1fr);gap:12px}
+.address-status{min-height:18px;margin:5px 0 0;color:var(--muted);font-size:11px}
+.address-status.ok{color:var(--ok)}
+.address-status.error{color:var(--danger)}
+.print-address{margin-top:9px;padding:9px 10px;border-left:2px solid var(--gold);background:#f5f6f3;border-radius:3px}
+.print-address span{display:block;color:var(--muted);font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.print-address strong{display:block;margin-top:2px;color:var(--navy);font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.manual-address{margin-top:11px}
+.add-button{
+ display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:9px 13px;
+ border:1px solid #cbdce6;border-radius:6px;background:var(--soft-blue);
+ color:#174e73;font-size:14px;font-weight:700
 }
-.check { min-height:40px; cursor:pointer }
-.check input { width:21px; min-height:21px; height:21px; margin:0 }
-.turnos { flex-wrap:wrap }
-.turnos label { position:relative; cursor:pointer }
-.turnos input {
-  position:absolute;
-  opacity:0;
-  width:1px;
-  height:1px;
-  min-height:0;
-  padding:0;
+.plus{color:#0876c7;font-size:23px;line-height:14px;font-weight:900}
+.add-button:disabled{opacity:.5;cursor:not-allowed}
+.note-box{padding:13px 14px;border:1px solid #e2e4df;background:#f8f8f5;border-radius:6px;color:#56636a;font-size:13px}
+.signature-preview{margin-top:12px;padding:12px 14px;background:#f3f5f4;border-radius:6px;border-left:3px solid var(--gold)}
+.signature-preview span{display:block;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.signature-preview strong{display:block;margin-top:3px;color:var(--navy);font-size:14px}
+.primary{
+ width:100%;min-height:49px;padding:12px 18px;border:0;border-radius:6px;
+ background:var(--red);color:white;font-size:15px;font-weight:750
 }
-.turnos span {
-  display:block;
-  padding:10px 18px;
-  border:1px solid black;
-  border-radius:7px;
-  color:black;
-  background:white;
-}
-.turnos input:checked + span { background:black; color:white }
-:focus-visible,.turnos input:focus-visible + span {
-  outline:3px solid #2168a8;
-  outline-offset:2px;
-}
-fieldset { margin:0; padding:0; border:0; min-width:0 }
-legend { padding:0 0 6px }
-.reloj {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);
-  gap:6px;
-}
-.reloj select { padding:9px 3px }
-.pasajero { margin-bottom:16px }
-.pasajero + .pasajero { padding-top:15px; border-top:1px solid #dce2e8 }
-button {
-  min-height:48px;
-  border:0;
-  border-radius:8px;
-  padding:10px 16px;
-  cursor:pointer;
-  font-weight:700;
-}
-#agregar { color:#15538a; background:#eaf2fc }
-#guardar { display:block; margin-left:auto; color:white; background:#932936 }
-button:disabled { opacity:.55; cursor:default }
-[aria-invalid="true"],.turnos input[aria-invalid="true"] + span {
-  border:2px solid #a82c37;
-  background:#fff0f1;
-}
-dialog {
-  width:min(420px,90vw);
-  padding:25px;
-  border:0;
-  border-radius:12px;
-  color:#202731;
-}
-dialog::backdrop { background:#131c29aa }
-dialog h2 { padding-right:30px; overflow-wrap:anywhere }
-#cerrar { position:absolute; right:4px; top:4px; background:white; font-size:25px }
-#aceptar { color:white; background:#243445 }
-#manana { margin-bottom:0; color:#394d61 }
-[hidden] { display:none!important }
-
-@media(max-width:620px) {
-  .grid { grid-template-columns:minmax(0,1fr) }
-  header { gap:14px }
-  header img { width:96px }
-  section { padding:16px }
-  #guardar { width:100% }
+.primary:hover{background:#76202c}
+.primary:disabled{opacity:.6;cursor:not-allowed}
+.footnote{margin:13px 2px 30px;color:var(--muted);font-size:11px;text-align:center}
+.dialog{width:min(420px,calc(100% - 28px));padding:23px;border:0;border-radius:10px;box-shadow:0 16px 55px #10202c55;color:var(--ink)}
+.dialog::backdrop{background:#12202dcc}
+.dialog h2{margin:0 0 8px;color:var(--navy);font-size:19px}
+.dialog p{margin:0 0 18px;color:#56636a;font-size:14px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.dialog button{min-height:40px;padding:8px 15px;border:0;border-radius:5px;background:var(--navy);color:white;font-weight:700}
+.dialog .close{float:right;margin:-7px -7px 0 8px;background:transparent;color:#59656c;font-size:25px;padding:0 6px}
+[aria-invalid="true"]{border:2px solid var(--danger)!important;background:var(--danger-bg)!important}
+.turn-choice input[aria-invalid="true"]+span{border:2px solid var(--danger);background:var(--danger-bg)}
+@media(max-width:560px){
+ .shell{width:min(100% - 22px,500px)}
+ .header{padding:17px 0 15px}
+ .brand{gap:9px}
+ .logo{width:68px;height:53px}
+ .sgs{width:43px;height:43px;font-size:14px}
+ .company h1{font-size:15px}
+ .company p{font-size:10px}
+ .page-heading{padding:19px 0 14px}
+ .panel{padding:16px 14px}
+ .grid,.time-grid{grid-template-columns:1fr;gap:13px}
+ .passenger-fields{grid-template-columns:1fr;gap:11px}
+ .clock{grid-template-columns:1fr 1fr 1.2fr}
+ .clock select{font-size:14px;padding:8px 3px}
+ .issue-strip{font-size:12px}
 }
 </style>
 </head>
 <body>
+<div class="top-rule"></div>
 
-<header>
-  <img src="./logo" alt="Remisse Arequipa · Vitesse Line Perú S.A.C.">
-  <h1>Registro de viajes</h1>
+<header class="header shell">
+ <div class="brand">
+  <img class="logo" src="./logo" alt="Remisse Arequipa" onerror="this.style.display='none'">
+  <div class="sgs" aria-label="SGS">SGS</div>
+  <div class="company">
+   <h1>VITESSE LINE PERÚ S.A.C.</h1>
+   <p><strong>RUC:</strong> 20602556825</p>
+   <p>Calle Corbacho 205, Cerro Colorado · Arequipa</p>
+   <p>971 191 146 · 927 193 056</p>
+  </div>
+ </div>
 </header>
 
-<main>
-<form id="viaje" novalidate>
-  <section>
-    <h2>Datos del servicio</h2>
+<main class="shell">
+ <div class="page-heading">
+  <p class="eyebrow">Remisse Arequipa</p>
+  <h2>Registro de servicio</h2>
+  <p>Complete los datos para emitir el comprobante del viaje.</p>
+ </div>
 
-    <div class="grid">
-      <label class="campo">Empresa
-        <select id="empresa" required>
-          <option value="">Seleccione la empresa</option>
-          <option>METSO</option>
-          <option>BAMBAS</option>
-          <option>ALS</option>
-          <option>AUNA</option>
-          <option>CIFARMA</option>
-          <option>CONEXUS</option>
-          <option>EY-CONSULTORES</option>
-          <option>EY-TANAKA</option>
-          <option>EY- ASESORES EMPRESARIALES</option>
-          <option>NEUMA</option>
-        </select>
-      </label>
+ <div class="issue-strip">
+  <span><strong>Fecha de emisión:</strong> <span id="fechaEmision">—</span></span>
+  <span><strong>Comprobante:</strong> 001 · <span id="numeroComprobante">Se asignará al registrar</span></span>
+ </div>
 
-      <label class="campo">Lugar de origen
-        <select id="origen" required>
-          <option value="">Seleccione el lugar de origen</option>
-          <option>METSO SACHACA</option>
-          <option>METSO RIO SECO</option>
-        </select>
-      </label>
-
-      <label class="campo">Fecha de servicio
-        <input type="date" id="fecha" required>
-      </label>
-
-      <div>
-        <label class="campo">N.º de conductor
-          <input id="conductor" type="text" inputmode="numeric"
-                 maxlength="3" placeholder="01 a 120" autocomplete="off" required>
-        </label>
-        <label class="check">
-          <input type="checkbox" id="apoyo">Soy apoyo
-        </label>
-      </div>
-
-      <label class="campo" id="grupoNombre" hidden>
-        Nombre completo del conductor de apoyo
-        <input id="nombre" type="text" maxlength="150" autocomplete="name">
-      </label>
-    </div>
-
-    <div class="turnos" role="group" aria-labelledby="etTurno">
-      <strong id="etTurno">Turno</strong>
-      <label>
-        <input id="dia" type="radio" name="turno" value="Día" required>
-        <span>Día</span>
-      </label>
-      <label>
-        <input type="radio" name="turno" value="Noche">
-        <span>Noche</span>
-      </label>
-    </div>
-  </section>
-
-  <section>
-    <h2>Horario del servicio</h2>
-    <div class="grid">
-      <fieldset>
-        <legend>Hora de inicio</legend>
-        <div class="reloj" id="inicio"></div>
-      </fieldset>
-      <fieldset>
-        <legend>Hora de fin</legend>
-        <div class="reloj" id="fin"></div>
-      </fieldset>
-    </div>
-    <p id="manana" hidden>El servicio termina al día siguiente</p>
-  </section>
-
-  <section>
-    <h2>Pasajeros</h2>
-    <div id="pasajeros"></div>
-    <button type="button" id="agregar">＋ Agregar pasajero</button>
-  </section>
-
-  <section>
-    <label class="campo">Observaciones (opcional)
-      <textarea id="obs" rows="3" maxlength="2000"></textarea>
+ <form id="serviceForm" novalidate>
+  <section class="panel">
+   <h3 class="section-title">Datos del servicio</h3>
+   <div class="grid">
+    <label class="field"><span>Empresa *</span>
+     <select id="empresa" required>
+      <option value="">Seleccione la empresa</option>
+      <option>METSO</option><option>BAMBAS</option><option>ALS</option><option>AUNA</option>
+      <option>CIFARMA</option><option>CONEXUS</option><option>EY-CONSULTORES</option><option>EY-TANAKA</option>
+      <option>EY- ASESORES EMPRESARIALES</option><option>NEUMA</option>
+     </select>
     </label>
+    <label class="field"><span>Fecha del servicio *</span><input id="fechaServicio" type="date" required></label>
+    <label class="field"><span>Origen *</span>
+     <select id="origen" required>
+      <option value="">Seleccione el origen</option>
+      <option>METSO SACHACA</option><option>METSO RIO SECO</option>
+     </select>
+    </label>
+    <div>
+     <label class="field"><span>N.º de conductor *</span>
+      <input id="conductor" type="text" inputmode="numeric" maxlength="3" placeholder="01 a 120" autocomplete="off">
+     </label>
+     <label class="checkline"><input id="esApoyo" type="checkbox"> Soy apoyo</label>
+    </div>
+   </div>
+
+   <label class="field support-name" id="supportNameWrap" hidden>
+    <span>Nombre completo del conductor de apoyo *</span>
+    <input id="nombreApoyo" type="text" maxlength="120" autocomplete="off" placeholder="Ingrese nombres y apellidos">
+   </label>
+
+   <div class="turn-row" role="group" aria-label="Turno">
+    <strong>Turno *</strong>
+    <label class="turn-choice"><input type="radio" name="turno" value="Día"><span>Día</span></label>
+    <label class="turn-choice"><input type="radio" name="turno" value="Noche"><span>Noche</span></label>
+   </div>
   </section>
 
-  <button id="guardar" type="submit">Registrar servicio</button>
-</form>
+  <section class="panel">
+   <h3 class="section-title">Horario del servicio</h3>
+   <div class="time-grid">
+    <fieldset class="time-box">
+     <legend>Hora de inicio *</legend>
+     <div class="clock" id="horaInicio"></div>
+    </fieldset>
+    <fieldset class="time-box">
+     <legend>Hora de término *</legend>
+     <div class="clock" id="horaFin"></div>
+    </fieldset>
+   </div>
+   <p class="next-day" id="nextDayNotice" hidden>El servicio termina al día siguiente de la fecha indicada.</p>
+  </section>
+
+  <section class="panel">
+   <h3 class="section-title">Pasajeros</h3>
+   <div id="passengers"></div>
+   <button class="add-button" type="button" id="addPassenger"><span class="plus">＋</span> Agregar pasajero</button>
+  </section>
+
+  <section class="panel">
+   <h3 class="section-title">Observaciones</h3>
+   <label class="field">
+    <span>Observaciones (opcional)</span>
+    <textarea id="observaciones" maxlength="1500" placeholder="Escriba alguna observación del servicio"></textarea>
+   </label>
+   <div class="signature-preview" aria-live="polite">
+    <span>Identificación para la firma</span>
+    <strong id="firmaConductor">Firmado digitalmente por: pendiente de consulta del directorio</strong>
+   </div>
+  </section>
+
+  <div class="note-box">Adjunte documentos probatorios de gastos.</div>
+  <button class="primary" id="validateButton" type="submit" style="margin-top:14px">Revisar datos</button>
+  <p class="footnote">La consulta del directorio, el registro en OneDrive y la generación del PDF se habilitarán en las siguientes etapas.</p>
+ </form>
 </main>
 
-<dialog id="aviso" aria-labelledby="titulo" aria-describedby="mensaje">
-  <button type="button" id="cerrar" aria-label="Cerrar">×</button>
-  <h2 id="titulo"></h2>
-  <p id="mensaje"></p>
-  <button type="button" id="aceptar">Entendido</button>
+<dialog class="dialog" id="messageDialog">
+ <button type="button" class="close" id="closeDialog" aria-label="Cerrar">×</button>
+ <h2 id="dialogTitle">Revise los datos</h2>
+ <p id="dialogMessage"></p>
+ <div class="dialog-actions"><button type="button" id="acceptDialog">Entendido</button></div>
 </dialog>
 
 <script>
 "use strict";
 
-const API_REGISTRO = "";
+// Se configurará en la siguiente etapa.
+// No colocar aquí una URL privada de Power Automate.
+const API_DIRECCIONES = "";
 
 const $ = id => document.getElementById(id);
-const form = $("viaje");
-const ventana = $("aviso");
-let pendiente = null;
-let intento = null;
-let enviando = false;
+const form = $("serviceForm");
+let passengerCount = 0;
+let pendingFocus = null;
+const lookupControllers = new Map();
 
-function limites() {
-  const formato = new Intl.DateTimeFormat("sv-SE", {
-    timeZone:"America/Lima",
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit"
-  });
-  const ahora = Date.now();
-  $("fecha").max = formato.format(ahora);
-  $("fecha").min = formato.format(ahora - 86400000);
+function limaDate(offsetDays = 0) {
+ const parts = new Intl.DateTimeFormat("en-CA", {
+  timeZone:"America/Lima",year:"numeric",month:"2-digit",day:"2-digit"
+ }).formatToParts(new Date());
+
+ const values = Object.fromEntries(parts.map(part => [part.type,part.value]));
+ const utc = new Date(Date.UTC(
+  Number(values.year),Number(values.month)-1,Number(values.day)+offsetDays
+ ));
+
+ return `${utc.getUTCFullYear()}-${String(utc.getUTCMonth()+1).padStart(2,"0")}-${String(utc.getUTCDate()).padStart(2,"0")}`;
 }
 
-function avisar(titulo, mensaje, campo = null) {
-  const anterior = form.querySelector('[aria-invalid="true"]');
-  if (anterior) anterior.removeAttribute("aria-invalid");
-
-  pendiente = campo;
-  if (campo) campo.setAttribute("aria-invalid","true");
-
-  $("titulo").textContent = titulo;
-  $("mensaje").textContent = mensaje;
-  $("mensaje").hidden = !mensaje;
-
-  if (!ventana.open) ventana.showModal();
+function displayDate(value) {
+ if(!value)return "—";
+ const [year,month,day]=value.split("-");
+ return `${day}/${month}/${year}`;
 }
 
-$("cerrar").onclick = $("aceptar").onclick = () => ventana.close();
-
-ventana.onclose = () => {
-  if (pendiente) pendiente.focus();
-  pendiente = null;
-};
-
-function modoApoyo() {
-  const activo = $("apoyo").checked;
-  $("conductor").disabled = activo;
-  $("conductor").required = !activo;
-  $("grupoNombre").hidden = !activo;
-  $("nombre").disabled = !activo;
-  $("nombre").required = activo;
+function updateIssueDate() {
+ $("fechaEmision").textContent=displayDate(limaDate());
 }
 
-function completarNumero() {
-  const campo = $("conductor");
-  if (!campo.disabled && /^[1-9]$/.test(campo.value)) {
-    campo.value = "0" + campo.value;
-  }
+function setDateLimits() {
+ $("fechaServicio").min=limaDate(-1);
+ $("fechaServicio").max=limaDate(0);
+ if(!$("fechaServicio").value)$("fechaServicio").value=limaDate(0);
 }
 
-function controlarEntrada(campo, patron, mensaje) {
-  let anterior = "";
+function buildClock(id) {
+ const host=$(id);
+ const configs=[
+  {label:"Hora",values:Array.from({length:12},(_,i)=>String(i+1).padStart(2,"0"))},
+  {label:"Minutos",values:Array.from({length:60},(_,i)=>String(i).padStart(2,"0"))},
+  {label:"AM/PM",values:["AM","PM"]}
+ ];
 
-  campo.addEventListener("focus", () => {
-    anterior = campo.value;
-  });
-
-  campo.addEventListener("paste", evento => {
-    const texto = evento.clipboardData.getData("text");
-    const resultado = (
-      campo.value.slice(0,campo.selectionStart) +
-      texto +
-      campo.value.slice(campo.selectionEnd)
-    ).normalize("NFC");
-
-    if (!patron.test(resultado)) {
-      evento.preventDefault();
-      avisar("Revise este campo",mensaje,campo);
-    }
-  });
-
-  campo.addEventListener("input", evento => {
-    if (evento.isComposing) return;
-
-    const valor = campo.value.normalize("NFC");
-    if (patron.test(valor)) anterior = valor;
-    if (campo.value !== anterior) campo.value = anterior;
-  });
+ configs.forEach((config,index)=>{
+  const select=document.createElement("select");
+  select.dataset.part=String(index);
+  select.setAttribute("aria-label",`${config.label} de ${id==="horaInicio"?"inicio":"término"}`);
+  select.add(new Option(config.label,""));
+  config.values.forEach(value=>select.add(new Option(value,value)));
+  select.addEventListener("change",updateNextDay);
+  host.append(select);
+ });
 }
 
-controlarEntrada(
-  $("conductor"),
-  /^[0-9]{0,3}$/,
-  "Ingrese hasta tres dígitos para el número de conductor."
-);
+function clockMinutes(id) {
+ const [hour,minute,period]=[...$(id).querySelectorAll("select")].map(s=>s.value);
+ if(!hour||!minute||!period)return null;
+ return (Number(hour)%12)*60+Number(minute)+(period==="PM"?720:0);
+}
 
-controlarEntrada(
-  $("nombre"),
-  /^[\p{L} ]{0,150}$/u,
-  "Ingrese el nombre usando letras y espacios."
-);
+function updateNextDay() {
+ const start=clockMinutes("horaInicio");
+ const end=clockMinutes("horaFin");
+ const crosses=start!==null&&end!==null&&end<start;
+ $("nextDayNotice").hidden=!crosses;
+ return crosses;
+}
 
-$("conductor").addEventListener("input", () => {
-  if (Number($("conductor").value) > 120) {
-    $("conductor").value = "";
-    avisar(
-      "Revise el número de conductor",
-      "El máximo permitido es 120. Ingrese el número nuevamente.",
-      $("conductor")
-    );
-  }
+function setSupportMode() {
+ const active=$("esApoyo").checked;
+ $("conductor").disabled=active;
+ $("conductor").required=!active;
+ $("supportNameWrap").hidden=!active;
+ $("nombreApoyo").disabled=!active;
+ $("nombreApoyo").required=active;
+ if(active)$("conductor").value="";
+ updateSignature();
+}
+
+function normalizeDriverNumber() {
+ const field=$("conductor");
+ const value=field.value.trim();
+ if(/^[1-9]$/.test(value))field.value=`0${value}`;
+}
+
+$("conductor").addEventListener("input",()=>{
+ $("conductor").value=$("conductor").value.replace(/[^0-9]/g,"").slice(0,3);
+});
+$("conductor").addEventListener("blur",normalizeDriverNumber);
+$("esApoyo").addEventListener("change",setSupportMode);
+
+$("nombreApoyo").addEventListener("input",()=>{
+ const field=$("nombreApoyo");
+ field.value=field.value.replace(/[^\p{L} ]/gu,"").replace(/\s{2,}/g," ");
+ updateSignature();
 });
 
-$("conductor").onblur = completarNumero;
-$("apoyo").onchange = modoApoyo;
-$("fecha").onfocus = limites;
-
-function numeros(desde, cantidad) {
-  return Array.from(
-    {length:cantidad},
-    (_,i) => String(desde+i).padStart(2,"0")
-  );
+function updateSignature() {
+ const name=$("nombreApoyo").value.trim();
+ $("firmaConductor").textContent=$("esApoyo").checked&&name
+  ?`Firmado digitalmente por: ${name}`
+  :"Firmado digitalmente por: pendiente de consulta del directorio";
 }
 
-for (const tipo of ["inicio","fin"]) {
-  const partes = [
-    ["Hora",numeros(1,12),"Seleccione la hora de "],
-    ["Min",numeros(0,60),"Seleccione los minutos de la hora de "],
-    ["AM/PM",["AM","PM"],"Seleccione AM o PM para la hora de "]
-  ];
-
-  for (const [etiqueta,valores,mensaje] of partes) {
-    const selector = document.createElement("select");
-    selector.required = true;
-    selector.dataset.error = mensaje + tipo + ".";
-    selector.setAttribute("aria-label",etiqueta + " de " + tipo);
-    selector.add(new Option(etiqueta,""));
-
-    for (const valor of valores) {
-      selector.add(new Option(valor,valor));
-    }
-
-    $(tipo).append(selector);
-  }
+function capitalizeInitial(value) {
+ const position=value.search(/\S/);
+ if(position<0)return value;
+ return value.slice(0,position)+value.charAt(position).toLocaleUpperCase("es-PE")+value.slice(position+1);
 }
 
-function hora(tipo) {
-  const [h,m,periodo] = [...$(tipo).children].map(s => s.value);
-  if (!h || !m || !periodo) return "";
-  const h24 = Number(h)%12 + (periodo === "PM" ? 12 : 0);
-  return String(h24).padStart(2,"0") + ":" + m;
+function setAddressStatus(card,message,kind="") {
+ const status=card.querySelector(".address-status");
+ status.textContent=message;
+ status.className=`address-status ${kind}`;
 }
 
-function actualizarHorario() {
-  const inicio = hora("inicio");
-  const fin = hora("fin");
-  $("manana").hidden = !(inicio && fin && fin < inicio);
+function finalPassengerAddress(card) {
+ if(card.querySelector(".address-mismatch").checked) {
+  return card.querySelector(".manual-address-input").value.trim();
+ }
+ return card.querySelector(".registered-address").value.trim();
 }
 
-$("inicio").onchange = actualizarHorario;
-$("fin").onchange = actualizarHorario;
-
-function agregarPasajero(enfocar) {
-  const numero = $("pasajeros").children.length + 1;
-  if (numero > 4) return;
-
-  const fila = document.createElement("div");
-  fila.className = "grid pasajero";
-
-  const etiquetaDni = document.createElement("label");
-  etiquetaDni.className = "campo";
-  etiquetaDni.textContent = "DNI del pasajero " + numero;
-
-  const dni = document.createElement("input");
-  dni.type = "text";
-  dni.className = "dni";
-  dni.inputMode = "numeric";
-  dni.autocomplete = "off";
-  dni.placeholder = "8 dígitos";
-  dni.required = numero === 1;
-  dni.dataset.numero = numero;
-
-  controlarEntrada(
-    dni,
-    /^[0-9]{0,8}$/,
-    "El DNI del pasajero " + numero + " debe tener exactamente 8 dígitos."
-  );
-
-  etiquetaDni.append(dni);
-
-  const etiquetaDireccion = document.createElement("label");
-  etiquetaDireccion.className = "campo";
-  etiquetaDireccion.textContent = "Dirección del pasajero " + numero;
-
-  const direccion = document.createElement("input");
-  direccion.type = "text";
-  direccion.className = "direccion";
-  direccion.readOnly = true;
-  direccion.tabIndex = -1;
-  direccion.autocomplete = "off";
-
-  etiquetaDireccion.append(direccion);
-  fila.append(etiquetaDni,etiquetaDireccion);
-  $("pasajeros").append(fila);
-
-  $("agregar").disabled = numero === 4;
-  if (enfocar) dni.focus();
+function updateFinalAddress(card) {
+ const value=finalPassengerAddress(card);
+ const mismatch=card.querySelector(".address-mismatch").checked;
+ card.querySelector(".final-address-value").textContent=
+  value||(mismatch?"Ingrese la dirección corregida":"Pendiente de consulta en OneDrive");
 }
 
-$("agregar").onclick = () => agregarPasajero(true);
+async function lookupAddress(card,dni) {
+ const address=card.querySelector(".registered-address");
+ const index=card.dataset.index;
 
-function errorDe(campo) {
-  if (campo.disabled || campo.readOnly) return "";
-  const valor = campo.value;
+ if(!/^\d{8}$/.test(dni))return;
+ if(card.dataset.lastLookup===dni)return;
 
-  if (campo.id === "empresa" && !valor) return "Seleccione la empresa.";
-  if (campo.id === "origen" && !valor) return "Seleccione el lugar de origen.";
+ card.dataset.lastLookup=dni;
 
-  if (campo.id === "fecha") {
-    if (!valor) return "Complete la fecha de servicio.";
-    if (valor !== campo.min && valor !== campo.max) {
-      return "Seleccione la fecha de hoy o de ayer.";
-    }
-  }
+ if(!API_DIRECCIONES) {
+  setAddressStatus(card,"Consulta del directorio de OneDrive pendiente de conexión.");
+  return;
+ }
 
-  if (campo.id === "conductor") {
-    if (!valor) return "Ingrese el número de conductor.";
-    if (!/^(?:0?[1-9]|[1-9][0-9]|1[01][0-9]|120)$/.test(valor)) {
-      return "El número de conductor debe estar entre 01 y 120.";
-    }
-  }
+ if(lookupControllers.has(index))lookupControllers.get(index).abort();
 
-  if (campo.id === "nombre") {
-    if (!valor.trim()) return "Ingrese el nombre completo del conductor de apoyo.";
-    if (!/^\p{L}+(?: +\p{L}+)*$/u.test(valor.trim())) {
-      return "Ingrese el nombre usando letras y espacios.";
-    }
-  }
+ const controller=new AbortController();
+ lookupControllers.set(index,controller);
+ setAddressStatus(card,"Consultando dirección…");
 
-  if (campo.id === "dia" && !form.elements.turno.value) {
-    return "Seleccione el turno.";
-  }
+ try {
+  const response=await fetch(API_DIRECCIONES,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({dni}),
+   signal:controller.signal
+  });
 
-  if (campo.dataset.error && !valor) return campo.dataset.error;
+  if(!response.ok)throw new Error("No fue posible consultar el directorio.");
+  const data=await response.json();
 
-  if (campo.classList.contains("dni") && (campo.required || valor)) {
-    if (!/^[0-9]{8}$/.test(valor)) {
-      return "El DNI del pasajero " + campo.dataset.numero +
-        " debe tener exactamente 8 dígitos.";
-    }
-  }
-
-  return "";
-}
-
-function actualizarMarca() {
-  const campo = form.querySelector('[aria-invalid="true"]');
-  if (campo && !errorDe(campo)) campo.removeAttribute("aria-invalid");
-}
-
-form.addEventListener("input",actualizarMarca);
-form.addEventListener("change",actualizarMarca);
-
-function iniciar() {
-  form.reset();
-  limites();
-  $("fecha").value = $("fecha").max;
-  modoApoyo();
-  actualizarHorario();
-  $("pasajeros").replaceChildren();
-  agregarPasajero(false);
-}
-
-function datosDelServicio() {
-  const apoyo = $("apoyo").checked;
-
-  const pasajeros = [...$("pasajeros").children].map(fila => ({
-    dni:fila.querySelector(".dni").value,
-    direccion:fila.querySelector(".direccion").value
-  })).filter(p => p.dni !== "");
-
-  return {
-    empresa:$("empresa").value,
-    origen:$("origen").value,
-    fecha:$("fecha").value,
-    apoyo,
-    conductor:apoyo ? "" : $("conductor").value,
-    nombre:apoyo ? $("nombre").value.trim() : "",
-    turno:form.elements.turno.value,
-    inicio:hora("inicio"),
-    fin:hora("fin"),
-    pasajeros,
-    obs:$("obs").value.trim()
-  };
-}
-
-iniciar();
-
-form.onsubmit = async evento => {
-  evento.preventDefault();
-  if (enviando) return;
-
-  limites();
-  completarNumero();
-
-  const viaje = datosDelServicio();
-  const contenido = JSON.stringify(viaje);
-  const reintento = intento && intento.contenido === contenido;
-
-  for (const campo of form.querySelectorAll("input,select,textarea")) {
-    if (reintento && campo.id === "fecha") continue;
-    const error = errorDe(campo);
-    if (error) {
-      avisar("Revise este campo",error,campo);
-      return;
-    }
-  }
-
-  if (!API_REGISTRO) {
-    avisar(
-      "Conexión pendiente",
-      "Falta configurar la conexión con Excel. Sus datos siguen en el formulario."
-    );
-    return;
-  }
-
-  if (intento && !reintento) {
-    const continuar = window.confirm(
-      "El envío anterior quedó sin confirmar y los datos cambiaron. " +
-      "Verifique con administración si se guardó antes de enviar otro servicio. " +
-      "¿Desea continuar como un servicio nuevo?"
-    );
-    if (!continuar) return;
-  }
-
-  if (!reintento) {
-    intento = {contenido,id:crypto.randomUUID()};
-  }
-
-  enviando = true;
-  form.inert = true;
-  $("guardar").disabled = true;
-  $("guardar").textContent = "Registrando…";
-
-  const control = new AbortController();
-  const limite = setTimeout(() => control.abort(),90000);
-  let confirmado = false;
-  let mensaje = "Sus datos siguen en el formulario. Puede reintentar sin cambiarlos.";
-
-  try {
-    const respuesta = await fetch(API_REGISTRO,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({...viaje,id:intento.id}),
-      signal:control.signal
-    });
-
-    const resultado = await respuesta.json();
-
-    confirmado = respuesta.ok &&
-      resultado.registrado === true &&
-      resultado.id === intento.id &&
-      resultado.filas === viaje.pasajeros.length;
-
-    if (respuesta.status === 400) {
-      mensaje = "Revise la fecha, el conductor y los datos de los pasajeros.";
-    }
-  } catch {
-    confirmado = false;
-  } finally {
-    clearTimeout(limite);
-    enviando = false;
-    form.inert = false;
-    $("guardar").disabled = false;
-    $("guardar").textContent = "Registrar servicio";
-  }
-
-  if (confirmado) {
-    intento = null;
-    iniciar();
-    avisar("SERVICIO REGISTRADO","");
+  if(data.encontrado&&data.direccion) {
+   address.value=data.direccion;
+   setAddressStatus(card,"Dirección encontrada en el directorio.","ok");
   } else {
-    avisar("Registro sin confirmar",mensaje + " ID del servicio: " + intento.id);
+   address.value="";
+   setAddressStatus(card,"No se encontró una dirección para este DNI.","error");
   }
-};
+  updateFinalAddress(card);
+ } catch(error) {
+  if(error.name!=="AbortError") {
+   setAddressStatus(card,"No se pudo consultar el directorio. Intente nuevamente.","error");
+  }
+ }
+}
+
+function addPassenger(focus=true) {
+ if(passengerCount>=4)return;
+
+ passengerCount++;
+ const number=passengerCount;
+ const card=document.createElement("div");
+ card.className="passenger";
+ card.dataset.index=String(number);
+
+ card.innerHTML=`
+  <div class="passenger-head">
+   <strong>DNI y dirección del pasajero ${number}${number===1?" *":""}</strong>
+   ${number>1?'<button type="button" class="remove">Quitar</button>':""}
+  </div>
+  <div class="passenger-fields">
+   <label class="field"><span>DNI *</span>
+    <input class="dni-input" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="8 dígitos" ${number===1?"required":""}>
+   </label>
+   <label class="field"><span>Dirección registrada (OneDrive)</span>
+    <input class="registered-address" type="text" readonly placeholder="Se mostrará al consultar el DNI">
+   </label>
+  </div>
+  <div class="address-status">La dirección se consultará al completar los 8 dígitos.</div>
+  <div class="print-address">
+   <span>Dirección que aparecerá en el comprobante</span>
+   <strong class="final-address-value">Pendiente de consulta</strong>
+  </div>
+  <label class="checkline">
+   <input class="address-mismatch" type="checkbox"> La dirección registrada no coincide
+  </label>
+  <label class="field manual-address" hidden>
+   <span>Ingrese la dirección correcta *</span>
+   <textarea class="manual-address-input" rows="2" placeholder="Escriba la dirección correcta del pasajero"></textarea>
+  </label>
+ `;
+
+ $("passengers").append(card);
+
+ const dni=card.querySelector(".dni-input");
+
+ dni.addEventListener("input",()=>{
+  dni.value=dni.value.replace(/[^0-9]/g,"").slice(0,8);
+  const registered=card.querySelector(".registered-address");
+  card.dataset.lastLookup="";
+  registered.value="";
+
+  if(dni.value.length===8)lookupAddress(card,dni.value);
+  else setAddressStatus(card,dni.value?"El DNI debe contener exactamente 8 dígitos.":"La dirección se consultará al completar los 8 dígitos.");
+
+  updateFinalAddress(card);
+ });
+
+ const mismatch=card.querySelector(".address-mismatch");
+ const manualWrap=card.querySelector(".manual-address");
+ const manualInput=card.querySelector(".manual-address-input");
+
+ mismatch.addEventListener("change",()=>{
+  manualWrap.hidden=!mismatch.checked;
+  manualInput.required=mismatch.checked;
+  updateFinalAddress(card);
+  if(mismatch.checked)manualInput.focus();
+ });
+
+ manualInput.addEventListener("input",()=>{
+  const start=manualInput.selectionStart;
+  const end=manualInput.selectionEnd;
+  const capitalized=capitalizeInitial(manualInput.value);
+
+  if(capitalized!==manualInput.value) {
+   manualInput.value=capitalized;
+   manualInput.setSelectionRange(start,end);
+  }
+  updateFinalAddress(card);
+ });
+
+ manualInput.addEventListener("blur",()=>{
+  manualInput.value=capitalizeInitial(manualInput.value.trim());
+  updateFinalAddress(card);
+ });
+
+ const remove=card.querySelector(".remove");
+
+ if(remove)remove.addEventListener("click",()=>{
+  const controller=lookupControllers.get(card.dataset.index);
+  if(controller)controller.abort();
+  card.remove();
+  renumberPassengers();
+ });
+
+ $("addPassenger").disabled=passengerCount>=4;
+ updateFinalAddress(card);
+ if(focus)dni.focus();
+}
+
+function renumberPassengers() {
+ const cards=[...$("passengers").children];
+ passengerCount=cards.length;
+
+ cards.forEach((card,index)=>{
+  const number=index+1;
+  card.dataset.index=String(number);
+  card.querySelector(".passenger-head strong").textContent=
+   `DNI y dirección del pasajero ${number}${number===1?" *":""}`;
+  card.querySelector(".dni-input").required=number===1;
+ });
+
+ $("addPassenger").disabled=passengerCount>=4;
+}
+
+$("addPassenger").addEventListener("click",()=>addPassenger(true));
+
+function showMessage(title,message,field=null) {
+ pendingFocus=field;
+ if(field)field.setAttribute("aria-invalid","true");
+ $("dialogTitle").textContent=title;
+ $("dialogMessage").textContent=message;
+ $("messageDialog").showModal();
+}
+
+function closeMessage(){$("messageDialog").close()}
+$("closeDialog").addEventListener("click",closeMessage);
+$("acceptDialog").addEventListener("click",closeMessage);
+
+$("messageDialog").addEventListener("close",()=>{
+ if(pendingFocus){pendingFocus.focus();pendingFocus=null;}
+});
+
+function clearInvalid() {
+ form.querySelectorAll('[aria-invalid="true"]').forEach(element=>element.removeAttribute("aria-invalid"));
+}
+
+function firstError() {
+ const company=$("empresa");
+ const date=$("fechaServicio");
+ const origin=$("origen");
+ const driver=$("conductor");
+ const supportName=$("nombreApoyo");
+
+ if(!company.value)return [company,"Seleccione la empresa."];
+ if(!date.value)return [date,"Complete la fecha del servicio."];
+ if(date.value<date.min||date.value>date.max)return [date,"Seleccione la fecha de hoy o de ayer."];
+ if(!origin.value)return [origin,"Seleccione el origen del servicio."];
+
+ if($("esApoyo").checked) {
+  if(!supportName.value.trim())return [supportName,"Ingrese el nombre completo del conductor de apoyo."];
+  if(!/^\p{L}+(?: +\p{L}+)*$/u.test(supportName.value.trim())) {
+   return [supportName,"Ingrese el nombre usando únicamente letras y espacios."];
+  }
+ } else {
+  normalizeDriverNumber();
+  if(!driver.value)return [driver,"Ingrese el número de conductor."];
+  if(!/^(?:0[1-9]|[1-9][0-9]|1[01][0-9]|120)$/.test(driver.value)) {
+   return [driver,"El número de conductor debe estar entre 01 y 120."];
+  }
+ }
+
+ const selectedTurn=form.querySelector('input[name="turno"]:checked');
+ if(!selectedTurn)return [form.querySelector('input[name="turno']'),"Seleccione el turno."];
+
+ for(const id of ["horaInicio","horaFin"]) {
+  const selects=[...$(id).querySelectorAll("select")];
+  const part=selects.findIndex(select=>!select.value);
+
+  if(part>=0) {
+   const partNames=["la hora","los minutos","AM o PM"];
+   return [selects[part],`Seleccione ${partNames[part]} para la hora de ${id==="horaInicio"?"inicio":"fin"}.`];
+  }
+ }
+
+ const cards=[...$("passengers").children];
+ if(!cards.length)return [$("addPassenger"),"Ingrese al menos un pasajero."];
+
+ for(let index=0;index<cards.length;index++) {
+  const card=cards[index];
+  const dni=card.querySelector(".dni-input");
+  const mismatch=card.querySelector(".address-mismatch");
+  const manual=card.querySelector(".manual-address-input");
+
+  if(index===0&&!dni.value)return [dni,"Ingrese el DNI del pasajero 1."];
+  if(dni.value&&!/^\d{8}$/.test(dni.value)) {
+   return [dni,`El DNI del pasajero ${index+1} debe tener exactamente 8 dígitos.`];
+  }
+  if(mismatch.checked&&!manual.value.trim()) {
+   return [manual,`Ingrese la dirección correcta del pasajero ${index+1}.`];
+  }
+  if(API_DIRECCIONES&&dni.value.length===8&&!mismatch.checked&&!card.querySelector(".registered-address").value) {
+   return [dni,`No se ha obtenido la dirección del pasajero ${index+1}. Verifique el DNI o marque si la dirección no coincide.`];
+  }
+ }
+ return null;
+}
+
+form.addEventListener("input",event=>{
+ if(event.target.hasAttribute("aria-invalid"))event.target.removeAttribute("aria-invalid");
+});
+
+form.addEventListener("change",event=>{
+ if(event.target.hasAttribute("aria-invalid"))event.target.removeAttribute("aria-invalid");
+ if(event.target.name==="turno") {
+  form.querySelectorAll('input[name="turno"]').forEach(radio=>radio.removeAttribute("aria-invalid"));
+ }
+});
+
+form.addEventListener("submit",event=>{
+ event.preventDefault();
+ clearInvalid();
+ setDateLimits();
+ normalizeDriverNumber();
+
+ const error=firstError();
+
+ if(error) {
+  showMessage("Revise este dato",error[1],error[0]);
+  return;
+ }
+
+ showMessage(
+  "Datos revisados",
+  "Los datos del formulario cumplen las validaciones de esta etapa. El registro en OneDrive, la asignación del correlativo y la generación del PDF se habilitarán cuando conectemos los servicios empresariales."
+ );
+});
+
+buildClock("horaInicio");
+buildClock("horaFin");
+setDateLimits();
+updateIssueDate();
+addPassenger(false);
+setSupportMode();
 </script>
 </body>
 </html>
