@@ -1,120 +1,1082 @@
-<header>
-  <address>
-    <strong>RUC 20602556825</strong>
-    <b>VITESSE LINE PERU S.A.C.</b>
-    Calle Corbacho 205 · Cercado, Arequipa<br>
-    971 191 146 / 927 193 056<br>
-    reservas@remissearequipa.com<br>
-    administracion@remissearequipa.com
-  </address>
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boleta de servicio · Remisse Arequipa</title>
 
-  <div class="marcas">
-    <img class="sgs" src="./sgs.png" alt="SGS"
-         onerror="this.style.visibility='hidden'">
-    <img src="./logo" alt="Remisse Arequipa">
-  </div>
-</header>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<h1>Boleta de servicio</h1>
+    [hidden] {
+      display: none !important;
+    }
 
-<form id="boleta" novalidate>
-  <section class="cuadro grid">
-    <label>Empresa
-      <select id="empresa" required></select>
-    </label>
+    body {
+      margin: 0;
+      background: #fff;
+      color: #161616;
+      font: 16px/1.35 system-ui, sans-serif;
+    }
 
-    <label>Fecha de servicio
-      <input id="fecha" type="date" required>
-    </label>
+    main {
+      width: min(100%, 580px);
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-    <label class="ancho">Centro de costos
-      <input id="costos" disabled>
-    </label>
-  </section>
+    .cabecera {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 9px;
+      border-bottom: 2px solid #202020;
+    }
 
-  <section class="cuadro grid">
-    <label>Lugar de origen
-      <select id="origen" required></select>
-    </label>
+    address {
+      min-width: 0;
+      font: normal 12px/1.4 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
 
-    <div class="campo">
-      Turno
-      <div class="turnos editar">
-        <label>
-          <input type="radio" name="turno" value="Día" required>
-          <span>Día</span>
+    address strong,
+    address b {
+      display: block;
+    }
+
+    address strong {
+      font-size: 17px;
+    }
+
+    .marcas {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .marca {
+      display: grid;
+      place-items: center;
+      flex: none;
+      overflow: hidden;
+    }
+
+    .marca.remisse {
+      width: 132px;
+      height: 68px;
+    }
+
+    .marca.sgs {
+      width: 70px;
+      height: 60px;
+    }
+
+    .marca img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 11px 0 7px;
+      font-size: 22px;
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 0 0 12px;
+      padding: 9px 12px 12px;
+      border: 1.5px solid #202020;
+      border-radius: 5px;
+    }
+
+    legend {
+      padding: 0 5px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 12px;
+    }
+
+    .ancho {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    .rotulo {
+      display: block;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea,
+    output.direccion {
+      width: 100%;
+      min-width: 0;
+      margin-top: 3px;
+      padding: 7px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      background: #fff;
+      color: #171717;
+      font: 400 16px/1.25 system-ui, sans-serif;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input:disabled {
+      background: #f4f4f4;
+    }
+
+    input:required:enabled,
+    select:required,
+    output.direccion,
+    .turno span {
+      background: #fff2ae;
+    }
+
+    :focus-visible {
+      outline: 2px solid #286697;
+      outline-offset: 1px;
+    }
+
+    .hora,
+    .turno,
+    .botones {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .hora select {
+      width: auto;
+      padding: 7px 2px;
+    }
+
+    .turno label {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .turno input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .turno span {
+      display: block;
+      margin-top: 3px;
+      padding: 7px 12px;
+      border: 1px solid #888;
+      border-radius: 4px;
+    }
+
+    .turno input:checked + span {
+      color: white;
+      background: #191919;
+    }
+
+    .turno input:focus-visible + span {
+      outline: 2px solid #286697;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 7px 0;
+      font-weight: 400;
+    }
+
+    .check input {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .par {
+      display: grid;
+      grid-template-columns: minmax(95px, 1fr) minmax(0, 2fr);
+      gap: 9px;
+    }
+
+    .direccion {
+      display: block;
+      min-height: 36px;
+      overflow-wrap: anywhere;
+    }
+
+    .pasajero + .pasajero {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #aaa;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      background: #fff;
+      color: #174f77;
+      font: 650 16px system-ui, sans-serif;
+    }
+
+    .link {
+      padding: 6px 0;
+      border: 0;
+    }
+
+    .quitar {
+      font-size: 13px;
+    }
+
+    .accion {
+      border-color: #912e36;
+      background: #912e36;
+      color: #fff;
+    }
+
+    .botones {
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .invalido,
+    .turno label.invalido span {
+      outline: 2px solid #b21c2a;
+    }
+
+    .nota {
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .emision {
+      text-align: right;
+      font-size: 10px;
+    }
+
+    dialog {
+      width: min(88%, 350px);
+      border: 1px solid #777;
+      border-radius: 7px;
+    }
+
+    dialog::backdrop {
+      background: #0005;
+    }
+
+    #papel table {
+      width: 100%;
+      margin: 4px 0;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    #papel th,
+    #papel td {
+      padding: 4px;
+      border: 1px solid #555;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    #papel th {
+      font-weight: 650;
+    }
+
+    #papel td {
+      white-space: pre-wrap;
+    }
+
+    @media screen and (max-width: 470px) {
+      main {
+        padding: 11px;
+      }
+
+      .cabecera {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .marca.remisse {
+        width: 118px;
+        height: 61px;
+      }
+
+      .marca.sgs {
+        width: 65px;
+        height: 52px;
+      }
+
+      fieldset {
+        margin-bottom: 15px;
+      }
+    }
+
+    @media screen and (max-width: 370px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @page {
+      size: A6 portrait;
+      margin: 5mm;
+    }
+
+    @media print {
+      body {
+        font: 8pt/1.15 Arial, sans-serif;
+      }
+
+      main {
+        width: 100%;
+        padding: 0;
+      }
+
+      #formulario,
+      .botones,
+      dialog {
+        display: none !important;
+      }
+
+      body:not(.emitida) main {
+        display: none;
+      }
+
+      .cabecera {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2mm;
+        padding-bottom: 1mm;
+      }
+
+      address {
+        font: normal 6.5pt/1.15 Arial, sans-serif;
+      }
+
+      address strong {
+        font-size: 9pt;
+      }
+
+      .marcas {
+        gap: 1mm;
+      }
+
+      .marca.remisse {
+        width: 22mm;
+        height: 11.5mm;
+      }
+
+      .marca.sgs {
+        width: 13mm;
+        height: 11mm;
+      }
+
+      h1 {
+        margin: 1.5mm 0;
+        font-size: 11pt;
+      }
+
+      #papel table {
+        margin: 0.9mm 0;
+      }
+
+      #papel th,
+      #papel td {
+        padding: 0.75mm;
+      }
+
+      #papel tr {
+        break-inside: avoid;
+      }
+
+      .nota,
+      .emision {
+        margin: 1mm 0;
+        font-size: 6pt;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <header class="cabecera">
+    <address>
+      <strong>RUC 20602556825</strong>
+      <b>VITESSE LINE PERU S.A.C.</b>
+      Calle Corbacho 205 · Cercado, Arequipa<br>
+      971 191 146 / 927 193 056<br>
+      reservas@remissearequipa.com<br>
+      administracion@remissearequipa.com
+    </address>
+
+    <div class="marcas">
+      <div class="marca sgs">
+        <img src="./sgs.png" width="70" height="60"
+             alt="SGS" onerror="this.hidden=true">
+      </div>
+      <div class="marca remisse">
+        <img src="./logo" width="132" height="68" alt="Remisse Arequipa">
+      </div>
+    </div>
+  </header>
+
+  <h1>Boleta de servicio</h1>
+
+  <form id="formulario" novalidate>
+    <fieldset>
+      <legend>Datos del servicio</legend>
+      <div class="grid">
+        <label>Empresa
+          <select id="empresa" required></select>
         </label>
-        <label>
-          <input type="radio" name="turno" value="Noche">
-          <span>Noche</span>
+
+        <label>Fecha de servicio
+          <input id="fecha" type="date" required>
+        </label>
+
+        <label class="ancho">Centro de costos
+          <input disabled>
         </label>
       </div>
-      <div class="valor impreso" id="turnoSalida"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Origen y horario</legend>
+      <div class="grid">
+        <label>Lugar de origen
+          <select id="origen" required></select>
+        </label>
+
+        <div class="rotulo">
+          Turno
+          <div class="turno">
+            <label>
+              <input type="radio" name="turno" value="Día" required>
+              <span>Día</span>
+            </label>
+            <label>
+              <input type="radio" name="turno" value="Noche">
+              <span>Noche</span>
+            </label>
+          </div>
+        </div>
+
+        <label id="otroGrupo" class="ancho" hidden>
+          Dirección de origen
+          <input id="otro" disabled>
+        </label>
+
+        <label>Hora pactada o reserva
+          <input id="reserva" type="time">
+        </label>
+
+        <label>Llegada del móvil
+          <input id="llegada" type="time">
+        </label>
+
+        <div class="rotulo">
+          Hora de inicio
+          <div class="hora" id="inicio"></div>
+        </div>
+
+        <div class="rotulo">
+          Hora de término
+          <div class="hora" id="termino"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Conductor</legend>
+      <div class="grid">
+        <label>N.º de conductor
+          <input id="conductor" inputmode="numeric" maxlength="3" required>
+        </label>
+
+        <label class="check">
+          <input id="apoyo" type="checkbox">Soy apoyo
+        </label>
+
+        <label id="grupoNombre" class="ancho" hidden>
+          Nombre del conductor de apoyo
+          <input id="nombre" disabled>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pasajeros</legend>
+      <div id="lista"></div>
+      <button type="button" class="link" id="agregar">＋ Agregar pasajero</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Observaciones</legend>
+      <textarea id="observaciones" aria-label="Observaciones" rows="2"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Detalle del servicio</legend>
+      <div class="grid">
+        <label>Tarifa S/
+          <input disabled>
+        </label>
+
+        <label>Tiempo de espera
+          <input id="espera">
+        </label>
+
+        <label>Peaje o estacionamiento S/
+          <input id="peaje" inputmode="decimal">
+        </label>
+
+        <label>Total S/
+          <input disabled>
+        </label>
+
+        <label>V.º B.º
+          <input id="vb">
+        </label>
+
+        <label>Calidad del servicio
+          <input disabled>
+        </label>
+
+        <label class="ancho">Firma del usuario
+          <input disabled>
+        </label>
+      </div>
+    </fieldset>
+
+    <p class="nota">Adjunte documentos probatorios de gastos.</p>
+
+    <div class="botones">
+      <button class="accion" type="submit">Registrar</button>
     </div>
+  </form>
 
-    <label id="otroCaja" class="ancho" hidden>Dirección de origen
-      <input id="otro" autocapitalize="sentences" disabled>
-    </label>
+  <article id="papel" aria-label="Comprobante del servicio" hidden></article>
 
-    <label>Hora pactada o reserva
-      <input type="time" id="reserva">
-    </label>
+  <div class="botones" id="accionesPapel" hidden>
+    <button id="editar" type="button">Volver a editar</button>
+    <button id="imprimir" class="accion" type="button">Imprimir / Guardar PDF</button>
+  </div>
 
-    <label>Llegada del móvil
-      <input type="time" id="llegada">
-    </label>
+  <dialog id="aviso" aria-labelledby="motivo">
+    <form method="dialog">
+      <p id="motivo"></p>
+      <div class="botones">
+        <button>Cerrar ×</button>
+      </div>
+    </form>
+  </dialog>
 
-    <div class="campo">
-      Hora de inicio
-      <div id="inicio" class="horas editar"></div>
-      <div class="valor impreso"></div>
-    </div>
+  <template id="plantilla">
+    <div class="pasajero">
+      <div class="par">
+        <label>DNI
+          <input class="dni" inputmode="numeric" maxlength="8" required>
+        </label>
 
-    <div class="campo">
-      Hora de término
-      <div id="fin" class="horas editar"></div>
-      <div class="valor impreso"></div>
-    </div>
-  </section>
+        <label>Dirección destino
+          <output class="direccion" aria-live="polite"></output>
+        </label>
+      </div>
 
-  <section class="cuadro grid">
-    <div>
-      <label>N.º de conductor
-        <input id="conductor" inputmode="numeric" maxlength="3" required>
+      <label class="check">
+        <input class="cambio" type="checkbox">
+        La dirección del usuario no coincide
       </label>
-      <label class="check editar">
-        <input id="apoyo" type="checkbox">Soy apoyo
+
+      <label class="correccion" hidden>
+        Dirección destino correcta
+        <input class="nueva" disabled autocapitalize="sentences"
+               placeholder="Ingrese la dirección correcta">
       </label>
+
+      <button class="link quitar" type="button">Quitar pasajero</button>
     </div>
+  </template>
+</main>
 
-    <label id="nombreCaja" hidden>Nombre del conductor de apoyo
-      <input id="nombre" disabled>
-    </label>
-  </section>
+<script>
+"use strict";
 
-  <section class="cuadro pasajeros">
-    <h2>Pasajeros</h2>
-    <div id="lista"></div>
-    <button class="mas editar" type="button" id="agregar">
-      ＋ Agregar pasajero
-    </button>
-  </section>
+const $ = selector => document.querySelector(selector);
+const form = $("#formulario");
+const lista = $("#lista");
+const aviso = $("#aviso");
 
-  <section>
-    <label>Observaciones
-      <textarea id="observaciones" rows="2"></textarea>
-    </label>
-  </section>
+const dos = numero => String(numero).padStart(2, "0");
+const valor = id => document.getElementById(id).value.trim();
 
-  <section class="grid" id="importes"></section>
+const directorio = new Map([
+  ["00000001", "Av. de Prueba 101"],
+  ["00000002", "Calle de Prueba 202"]
+]);
 
-  <section class="grid">
-    <label>Calidad del servicio
-      <input id="calidad" disabled>
-    </label>
+function opciones(select, valores, inicial = "") {
+  select.add(new Option(inicial, ""));
 
-    <div class="campo">
-      Firma del usuario
-      <div class="valor"></div>
-    </div>
-  </section>
+  for (const texto of valores) {
+    select.add(new Option(texto, texto));
+  }
+}
+
+opciones($("#empresa"), [
+  "METSO",
+  "BAMBAS",
+  "ALS",
+  "AUNA",
+  "CIFARMA",
+  "CONEXUS",
+  "EY-CONSULTORES",
+  "EY-TANAKA",
+  "EY-ASESORES EMPRESARIALES",
+  "NEUMA"
+]);
+
+opciones($("#origen"), [
+  "METSO SACHACA",
+  "METSO RIO SECO",
+  "Otros"
+]);
+
+function fechaLima(milisegundos) {
+  const partes = new Intl.DateTimeFormat("es-PE", {
+    timeZone: "America/Lima",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(milisegundos);
+
+  const parte = tipo => partes.find(p => p.type === tipo).value;
+
+  return [parte("year"), parte("month"), parte("day")].join("-");
+}
+
+function actualizarFechas() {
+  const ahora = Date.now();
+
+  $("#fecha").min = fechaLima(ahora - 86400000);
+  $("#fecha").max = fechaLima(ahora);
+}
+
+actualizarFechas();
+$("#fecha").value = $("#fecha").max;
+
+for (const id of ["inicio", "termino"]) {
+  const partes = [
+    ["hora", "hh", Array.from({ length: 12 }, (_, i) => dos(i + 1))],
+    ["minuto", "mm", Array.from({ length: 60 }, (_, i) => dos(i))],
+    ["periodo", "—", ["AM", "PM"]]
+  ];
+
+  for (const [nombre, inicial, valores] of partes) {
+    const campo = document.createElement("select");
+
+    campo.required = true;
+    campo.setAttribute(
+      "aria-label",
+      nombre + " de " + (id === "inicio" ? "inicio" : "término")
+    );
+
+    opciones(campo, valores, inicial);
+    document.getElementById(id).append(campo);
+  }
+}
+
+function condicional(grupo, campo, activo) {
+  grupo.hidden = !activo;
+  campo.disabled = !activo;
+  campo.required = activo;
+
+  if (activo) campo.focus();
+}
+
+$("#origen").onchange = () => {
+  condicional($("#otroGrupo"), $("#otro"), valor("origen") === "Otros");
+};
+
+$("#apoyo").onchange = () => {
+  const activo = $("#apoyo").checked;
+
+  $("#conductor").disabled = activo;
+  $("#conductor").required = !activo;
+
+  condicional($("#grupoNombre"), $("#nombre"), activo);
+};
+
+$("#conductor").oninput = evento => {
+  const campo = evento.target;
+
+  campo.value = campo.value.replace(/\D/g, "").slice(0, 3);
+
+  if (Number(campo.value) > 120) {
+    campo.value = "";
+  }
+};
+
+$("#conductor").onblur = evento => {
+  const campo = evento.target;
+
+  if (Number(campo.value) > 0) {
+    campo.value = dos(Number(campo.value));
+  }
+};
+
+function actualizarBotones() {
+  const filas = [...lista.children];
+
+  $("#agregar").hidden = filas.length >= 4;
+
+  for (const fila of filas) {
+    fila.querySelector(".quitar").hidden = filas.length === 1;
+  }
+}
+
+function agregarPasajero() {
+  if (lista.children.length >= 4) return;
+
+  const fila = $("#plantilla").content.firstElementChild.cloneNode(true);
+  const dni = fila.querySelector(".dni");
+  const cambio = fila.querySelector(".cambio");
+  const nueva = fila.querySelector(".nueva");
+  const destino = fila.querySelector(".direccion");
+  const correccion = fila.querySelector(".correccion");
+
+  function actualizarDireccion() {
+    destino.value = cambio.checked
+      ? nueva.value
+      : directorio.get(dni.value) || "";
+
+    if (!cambio.checked && dni.value.length === 8 && !destino.value) {
+      destino.value = "Sin dirección en el directorio de prueba";
+    }
+  }
+
+  dni.oninput = () => {
+    dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
+
+    cambio.checked = false;
+    nueva.value = "";
+
+    condicional(correccion, nueva, false);
+    actualizarDireccion();
+  };
+
+  cambio.onchange = () => {
+    condicional(correccion, nueva, cambio.checked);
+    actualizarDireccion();
+  };
+
+  nueva.oninput = () => {
+    const texto = nueva.value.replace(
+      /^([^\p{L}]*)(\p{L})/u,
+      (_, prefijo, letra) => prefijo + letra.toLocaleUpperCase("es-PE")
+    );
+
+    if (texto !== nueva.value) {
+      const posicion = nueva.selectionStart;
+      nueva.value = texto;
+      nueva.setSelectionRange(posicion, posicion);
+    }
+
+    actualizarDireccion();
+  };
+
+  fila.querySelector(".quitar").onclick = () => {
+    fila.remove();
+    actualizarBotones();
+  };
+
+  lista.append(fila);
+  actualizarBotones();
+
+  if (lista.children.length > 1) dni.focus();
+}
+
+$("#agregar").onclick = agregarPasajero;
+agregarPasajero();
+
+function horario(id) {
+  const [hora, minuto, periodo] = [
+    ...document.getElementById(id).children
+  ].map(campo => campo.value);
+
+  return hora + ":" + minuto + " " + periodo;
+}
+
+function primerError() {
+  if (!valor("empresa")) {
+    return [$("#empresa"), "Seleccione la empresa."];
+  }
+
+  if (!$("#fecha").validity.valid) {
+    return [$("#fecha"), "Seleccione la fecha de hoy o de ayer."];
+  }
+
+  if (!valor("origen")) {
+    return [$("#origen"), "Seleccione el lugar de origen."];
+  }
+
+  if (valor("origen") === "Otros" && !valor("otro")) {
+    return [$("#otro"), "Ingrese la dirección de origen."];
+  }
+
+  if (!form.elements.turno.value) {
+    return [form.elements.turno[0], "Seleccione el turno."];
+  }
+
+  for (const campo of form.querySelectorAll(".hora select")) {
+    if (!campo.value) {
+      return [
+        campo,
+        "Complete el campo «" + campo.getAttribute("aria-label") + "»."
+      ];
+    }
+  }
+
+  if ($("#apoyo").checked) {
+    const nombreValido = /^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u;
+
+    if (!nombreValido.test(valor("nombre"))) {
+      return [
+        $("#nombre"),
+        "Ingrese el nombre del conductor de apoyo usando letras y espacios."
+      ];
+    }
+  } else {
+    const numero = Number(valor("conductor"));
+
+    if (!(numero >= 1 && numero <= 120)) {
+      return [
+        $("#conductor"),
+        "Ingrese un número de conductor del 01 al 120."
+      ];
+    }
+  }
+
+  for (const [indice, fila] of [...lista.children].entries()) {
+    const dni = fila.querySelector(".dni");
+    const cambio = fila.querySelector(".cambio");
+    const nueva = fila.querySelector(".nueva");
+    const pasajero = " del pasajero " + (indice + 1);
+
+    if (!/^\d{8}$/.test(dni.value)) {
+      return [dni, "Ingrese los 8 dígitos del DNI" + pasajero + "."];
+    }
+
+    if (cambio.checked && !nueva.value.trim()) {
+      return [nueva, "Ingrese la dirección destino correcta" + pasajero + "."];
+    }
+
+    if (!cambio.checked && !directorio.has(dni.value)) {
+      return [
+        cambio,
+        "Revise el DNI" + pasajero +
+        " o marque la casilla para ingresar su dirección."
+      ];
+    }
+  }
+
+  return null;
+}
+
+let campoError;
+
+function limpiarError() {
+  form.querySelector(".invalido")?.classList.remove("invalido");
+  form.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");
+}
+
+form.addEventListener("input", limpiarError);
+
+aviso.onclose = () => {
+  campoError?.focus();
+};
+
+function leerServicio() {
+  const apoyo = $("#apoyo").checked;
+
+  return {
+    empresa: valor("empresa"),
+    fecha: valor("fecha"),
+    conductor: apoyo ? "" : dos(Number(valor("conductor"))),
+    apoyo: apoyo,
+    nombre: apoyo ? valor("nombre") : "",
+    origen: valor("origen") === "Otros" ? valor("otro") : valor("origen"),
+    turno: form.elements.turno.value,
+    horario: horario("inicio") + " – " + horario("termino"),
+
+    pasajeros: [...lista.children].map(fila => ({
+      dni: fila.querySelector(".dni").value,
+      direccion: fila.querySelector(".direccion").value.trim()
+    })),
+
+    reserva: valor("reserva"),
+    llegada: valor("llegada"),
+    observaciones: valor("observaciones"),
+    espera: valor("espera"),
+    peaje: valor("peaje"),
+    vistoBueno: valor("vb"),
+
+    emision: new Intl.DateTimeFormat("es-PE", {
+      timeZone: "America/Lima",
+      dateStyle: "short",
+      timeStyle: "short"
+    }).format(new Date())
+  };
+}
+
+function tabla(titulos, filas) {
+  const elemento = document.createElement("table");
+  const cabecera = elemento.createTHead().insertRow();
+
+  for (const titulo of titulos) {
+    const celda = document.createElement("th");
+    celda.scope = "col";
+    celda.textContent = titulo;
+    cabecera.append(celda);
+  }
+
+  const cuerpo = elemento.createTBody();
+
+  for (const valores of filas) {
+    const fila = cuerpo.insertRow();
+
+    for (const texto of valores) {
+      fila.insertCell().textContent = texto;
+    }
+  }
+
+  return elemento;
+}
+
+function comprobante(servicio) {
+  const papel = $("#papel");
+
+  const nota = document.createElement("p");
+  nota.className = "nota";
+  nota.textContent = "Adjunte documentos probatorios de gastos.";
+
+  const pie = document.createElement("p");
+  pie.className = "emision";
+  pie.textContent = "Emitido el " + servicio.emision;
+
+  const fecha = servicio.fecha.split("-").reverse().join("/");
+
+  papel.replaceChildren(
+    tabla(
+      ["Empresa", "Fecha de servicio", "Centro de costos"],
+      [[servicio.empresa, fecha, ""]]
+    ),
+
+    tabla(
+      ["Lugar de origen", "Turno", "Horario del servicio"],
+      [[servicio.origen, servicio.turno, servicio.horario]]
+    ),
+
+    tabla(
+      ["Hora pactada o reserva", "Llegada del móvil"],
+      [[servicio.reserva, servicio.llegada]]
+    ),
+
+    tabla(
+      ["N.º de conductor", "Conductor de apoyo"],
+      [[servicio.conductor, servicio.nombre]]
+    ),
+
+    tabla(
+      ["DNI", "Dirección destino"],
+      servicio.pasajeros.map(pasajero => [pasajero.dni, pasajero.direccion])
+    ),
+
+    tabla(
+      ["Observaciones"],
+      [[servicio.observaciones]]
+    ),
+
+    tabla(
+      ["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"],
+      [["", servicio.espera, servicio.peaje, ""]]
+    ),
+
+    tabla(
+      ["V.º B.º", "Calidad del servicio", "Firma del usuario"],
+      [[servicio.vistoBueno, "", ""]]
+    ),
+
+    nota,
+    pie
+  );
+}
+
+function verPapel(activo) {
+  form.hidden = activo;
+  $("#papel").hidden = !activo;
+  $("#accionesPapel").hidden = !activo;
+
+  document.body.classList.toggle("emitida", activo);
+  window.scrollTo(0, 0);
+}
+
+form.onsubmit = evento => {
+  evento.preventDefault();
+
+  actualizarFechas();
+  limpiarError();
+
+  const error = primerError();
+
+  if (error) {
+    const [campo, mensaje] = error;
+    campoError = campo;
+
+    const visible = campo.type === "radio" ? campo.parentElement : campo;
+
+    visible.classList.add("invalido");
+    campo.setAttribute("aria-invalid", "true");
+    $("#motivo").textContent = mensaje;
+    aviso.showModal();
+
+    return;
+  }
+
+  comprobante(leerServicio());
+  verPapel(true);
+};
+
+$("#editar").onclick = () => verPapel(false);
+$("#imprimir").onclick = () => window.print();
+</script>
+</body>
+</html>
