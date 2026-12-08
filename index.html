@@ -106,6 +106,38 @@ dialog::backdrop{background:#0007}
   .green-button{width:100%}
 }
 @media(max-width:370px){.par{grid-template-columns:1fr}.ticket-logo-box{width:58px}}
+body{background:#fff;color:#192e3b;font-family:system-ui,sans-serif}
+.site-header{border-bottom:1px solid #d7dfe4}
+.header-inner,.wrap{width:min(740px,calc(100% - 24px))}
+.header-inner{padding:12px 0}.company-copy h1{font-size:17px}.page-title{font-size:21px}
+.wrap{margin:14px auto 32px}.intro,.status:empty{display:none}
+.panel{padding:clamp(10px,2vw,20px);box-shadow:0 5px 24px #18324710}
+fieldset{padding:10px 13px 13px;margin-bottom:11px;border-color:#48535b}.grid{gap:9px 14px}
+input,select,textarea{padding:8px;min-height:40px;margin-top:3px}
+textarea{min-height:54px}.actions{margin-top:9px}
+#formulario fieldset:first-child .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#formulario fieldset:first-child .full{grid-column:auto}
+.optional-times,.service-times{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:auto;align-items:end}
+.optional-times{max-width:330px;gap:12px}.optional-times label{font-size:12px;color:#54636f;text-align:center}
+.optional-times input{height:40px;min-width:0;max-width:100%;text-align:center}
+.service-times{max-width:425px;gap:18px;text-align:center}.hora{gap:3px;grid-template-columns:1fr 1fr 1.15fr;margin:3px 0 0}
+.hora label{color:#586873;font-size:11px;font-weight:500}
+.hora select{appearance:none;width:100%;padding:6px 0;text-align:center;text-align-last:center;min-height:40px}
+.hora select:invalid{color:#72777a}
+#papel td{height:34px}#papel h3{margin:14px 0 3px;font-size:15px}
+#corregir{background:#fae7e8;color:#842c36;border-color:#d79ba2}
+#guardar{background:white;color:#194668}
+#registrar{background:#176039;color:white}
+@media(max-width:650px){
+  .header-inner,.wrap{width:calc(100% - 16px)}.page-title{font-size:19px}
+  .panel{padding:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .full,.grid .full{grid-column:1/-1}
+  #formulario fieldset:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #formulario fieldset:first-child .full{grid-column:1/-1}
+  .turno{gap:4px}.turno span{padding:10px 8px}.service-times{gap:10px}
+  .hora select{font-size:16px}.field-title{font-size:13px}
+  .optional-times{gap:8px}.ticket-logo-box{width:clamp(49px,15vw,75px)}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" defer></script>
 </head>
@@ -113,10 +145,7 @@ dialog::backdrop{background:#0007}
 <header class="site-header">
   <div class="header-inner">
     <div class="company-mark">
-      <div class="logo-box remisse">
-        <img src="./logo" alt="Remisse Arequipa" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-        <span class="logo-fallback" hidden>REMISSE<br>AREQUIPA</span>
-      </div>
+      
       <div class="company-copy">
         <h1>VITESSE LINE PERÚ S.A.C.</h1>
         <p><strong>RUC:</strong> 20602556825</p>
@@ -162,17 +191,21 @@ dialog::backdrop{background:#0007}
         <label class="full" id="cajaOtro" hidden>Dirección de origen
           <input id="otro" disabled>
         </label>
+        <div class="optional-times">
         <label>Hora pactada o reserva
           <input id="reserva" type="time">
         </label>
         <label>Llegada del móvil
           <input id="llegada" type="time">
         </label>
+        </div>
+        <div class="service-times">
         <div class="field-title">Hora de inicio
           <div id="inicio" class="hora"></div>
         </div>
         <div class="field-title">Hora de término
           <div id="fin" class="hora"></div>
+        </div>
         </div>
       </div>
     </fieldset>
@@ -367,7 +400,10 @@ function crearSelectoresHora(id) {
     campo.required = true;
     opciones(campo, valores, etiqueta);
     if (tipo === "minuto") campo.value = "00";
-    contenedor.append(campo);
+    const etiquetaCampo = document.createElement("label");
+    etiquetaCampo.textContent = {hora: "Hora", minuto: "Min", periodo: "AM/PM"}[tipo];
+    etiquetaCampo.append(campo);
+    contenedor.append(etiquetaCampo);
   });
 }
 crearSelectoresHora("inicio");
@@ -391,13 +427,29 @@ $("#apoyo").onchange = () => {
   activar($("#cajaNombre"), $("#nombre"), activo);
 };
 
-$("#conductor").oninput = e => {
-  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
-};
-$("#conductor").onblur = e => {
-  const numero = Number(e.target.value);
-  if (numero >= 1 && numero <= 120) e.target.value = String(numero).padStart(3, "0");
-};
+const conductor = $("#conductor");
+let ultimoConductor = "";
+function admitirConductor(texto) {
+  return /^\d{0,3}$/.test(texto) && Number(texto) <= 120;
+}
+conductor.removeAttribute("maxlength");
+conductor.addEventListener("beforeinput", evento => {
+  if (!evento.inputType.startsWith("insert") || evento.data == null) return;
+  const propuesta = conductor.value.slice(0, conductor.selectionStart) + evento.data +
+    conductor.value.slice(conductor.selectionEnd);
+  if (!admitirConductor(propuesta)) evento.preventDefault();
+});
+conductor.addEventListener("input", () => {
+  if (admitirConductor(conductor.value)) ultimoConductor = conductor.value;
+  else conductor.value = ultimoConductor;
+});
+conductor.addEventListener("focus", () => { ultimoConductor = conductor.value; });
+conductor.addEventListener("blur", () => {
+  if (Number(conductor.value) > 0 && admitirConductor(conductor.value)) {
+    conductor.value = conductor.value.padStart(3, "0");
+  } else conductor.value = "";
+  ultimoConductor = conductor.value;
+});
 
 function pintarPasajeros() {
   const filas = [...$("#lista").children];
@@ -608,7 +660,7 @@ function* errores() {
   for (const campo of document.querySelectorAll(".hora select")) {
     if (!campo.value) yield [campo, "Complete la hora de inicio y término."];
   }
-  if ($("#apoyo").checked) {
+  if ($( "#apoyo" ).checked) {
     if (!/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(valor("nombre"))) {
       yield [$("#nombre"), "Ingrese el nombre completo del conductor de apoyo."];
     }
@@ -663,7 +715,7 @@ form.addEventListener("input", () => { if (validando) marcarErrores(); });
 form.addEventListener("change", () => { if (validando) marcarErrores(); });
 
 function hora(id) {
-  const [h, m, p] = [...document.getElementById(id).children].map(x => x.value);
+  const [h, m, p] = [...document.getElementById(id).querySelectorAll("select")].map(x => x.value);
   return h + ":" + m + " " + p;
 }
 
@@ -723,6 +775,10 @@ function tablaHTML(encabezados, filas) {
   $("#papel").append(tabla);
 }
 
+function firmaMovilidad() {
+  return servicio.esApoyo ? servicio.nombreApoyo : "Firmado por movilidad " + servicio.numeroConductor;
+}
+
 function dibujarBoleta() {
   $("#papel").replaceChildren();
   tablaHTML(["Empresa", "Fecha de servicio", "Centro de costos"], [[
@@ -733,10 +789,13 @@ function dibujarBoleta() {
   ]]);
   tablaHTML(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]]);
   tablaHTML(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]]);
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Pasajeros";
+  $("#papel").append(titulo);
   tablaHTML(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]));
   tablaHTML(["Observaciones"], [[servicio.observaciones]]);
   tablaHTML(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]]);
-  tablaHTML(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", ""]]);
+  tablaHTML(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", firmaMovilidad()]]);
   $("#numeroBoleta").textContent = "N.º " + servicio.numeroBoleta;
 }
 
@@ -758,8 +817,9 @@ async function agregarLogoPDF(doc, selector, x, y, w, h) {
   const img = $(selector);
   if (!img || !img.complete || !img.naturalWidth) return;
   const canvas = document.createElement("canvas");
-  canvas.width = img.naturalWidth * 3;
-  canvas.height = img.naturalHeight * 3;
+  const factor = Math.min(1, 400 / Math.max(img.naturalWidth, img.naturalHeight));
+  canvas.width = Math.max(1, Math.round(img.naturalWidth * factor));
+  canvas.height = Math.max(1, Math.round(img.naturalHeight * factor));
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -795,7 +855,7 @@ async function generarPDF() {
     ["administracion@remissearequipa.com", 5.0, false]
   ];
   cabecera.forEach(([t, tam, negrita]) => { texto(t, margen, y, tam, negrita); y += 2.9; });
-  await agregarLogoPDF(doc, ".ticket-logo-box.sgs img", 66, 4, 15, 17);
+  await agregarLogoPDF(doc, ".ticket-logo-box.sgs img", 63, 4, 18, 17);
   await agregarLogoPDF(doc, ".ticket-logo-box.remisse img", 82, 4, 18, 17);
   y += 1;
   doc.setDrawColor(35); doc.setLineWidth(.45); doc.line(margen, y, ancho - margen, y); y += 5;
@@ -838,10 +898,13 @@ async function generarPDF() {
   ]], [.32, .20, .48]);
   seccion(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]], [.5, .5]);
   seccion(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]], [.38, .62]);
+  paginaSiNecesaria(16);
+  texto("Pasajeros", margen, y + 2.8, 7.2, true);
+  y += 4;
   seccion(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]), [.34, .66], true);
   seccion(["Observaciones"], [[servicio.observaciones]]);
   seccion(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]], [.25, .25, .25, .25]);
-  seccion(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", ""]], [.33, .34, .33]);
+  seccion(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", firmaMovilidad()]], [.33, .34, .33]);
   paginaSiNecesaria(11);
   texto("Adjunte documentos probatorios de gastos cuando corresponda.", margen, y + 3, 5.4);
   texto("Emitido el " + emisionPDF, ancho - margen, y + 7, 4.8, false, "right");
@@ -921,6 +984,8 @@ form.onsubmit = async e => {
 };
 
 $("#corregir").onclick = () => {
+  if (ocupado) return;
+  $("#estado").textContent = "";
   $("#revision").hidden = true;
   form.hidden = false;
   window.scrollTo(0, 0);
@@ -941,6 +1006,8 @@ function nuevoServicio() {
   $("#revision").hidden = true;
   form.hidden = false;
   form.reset();
+  ultimoConductor = "";
+  for (const id of ["registrar", "guardar", "corregir"]) document.getElementById(id).disabled = false;
   servicio = null;
   validando = false;
   $("#lista").replaceChildren();
@@ -957,7 +1024,7 @@ function nuevoServicio() {
   $("#cajaOtro").hidden = true;
   $("#centroCostos").value = "";
   document.querySelectorAll(".hora").forEach(contenedor => {
-    const selects = [...contenedor.children];
+    const selects = [...contenedor.querySelectorAll("select")];
     selects[0].value = "";
     selects[1].value = "00";
     selects[2].value = "";
