@@ -1,707 +1,975 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-PE">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Boleta de servicio · Remisse Arequipa</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183247">
+<title>Registro de servicios | Remisse Arequipa</title>
 <style>
+:root{
+  --ink:#202b34;--muted:#65727d;--line:#d7dee4;--paper:#fff;--bg:#f2f5f7;
+  --navy:#183247;--gold:#c69b3b;--red:#8e2634;--blue:#1765a5;
+  --green:#176039;--bad:#a52d38;--bad-bg:#fff0f1;--soft-yellow:#fff7df;
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:#202020;font:16px/1.4 system-ui,sans-serif}
-main{width:min(100%,580px);margin:auto;padding:14px}
-h1{font-size:24px;margin:8px 0 12px}
-fieldset{min-width:0;margin:0 0 14px;padding:10px 12px 13px;border:1.5px solid #222;border-radius:5px}
-legend{padding:0 5px;font-weight:700}
-.grid,.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.par{grid-template-columns:minmax(95px,1fr) minmax(0,2fr)}
-.todo{grid-column:1/-1}
-label,.campo{display:block;min-width:0;font-size:14px;font-weight:600}
-input,select,textarea,output{display:block;width:100%;min-width:0;margin-top:3px;padding:8px;border:1px solid #999;border-radius:4px;background:white;color:#161616;font:16px system-ui}
-textarea{resize:vertical}
-input:disabled{background:#f4f4f4}
-input:required:enabled,select:required,output,.turno span{background:#fff2ae}
-output{min-height:39px;overflow-wrap:anywhere}
-.hora,.turno,.acciones{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.hora select{width:auto;padding:7px 2px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.site-header{background:var(--paper);border-bottom:4px solid var(--gold)}
+.header-inner{width:min(1120px,calc(100% - 30px));margin:auto;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.company-mark{display:flex;align-items:center;gap:13px;min-width:0}
+.logo-box{width:112px;height:76px;display:flex;align-items:center;justify-content:center;flex:0 0 112px;overflow:hidden}
+.logo-box img{width:100%;height:100%;object-fit:contain;display:block}
+.logo-fallback{font-weight:800;color:var(--navy);font-size:19px;text-align:center}
+.logo-box.sgs .logo-fallback{width:70px;height:70px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#ad8a34;font-family:Georgia,serif;font-size:24px}
+.company-copy{min-width:0}
+.company-copy h1{margin:0 0 3px;font-size:clamp(18px,2.5vw,26px);line-height:1.15;color:var(--navy)}
+.company-copy p{margin:2px 0;color:var(--muted);font-size:12px}
+.page-title{margin:0;text-align:right;font-size:clamp(21px,2.8vw,30px);color:var(--navy)}
+.wrap{width:min(1000px,calc(100% - 28px));margin:22px auto 44px}
+.intro{margin:0 0 16px;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #162b3a0b;padding:21px;min-width:0}
+fieldset{min-width:0;margin:0 0 17px;padding:15px;border:1px solid #aeb9c2;border-radius:9px}
+legend{padding:0 8px;color:var(--navy);font-weight:700;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px}
+.full{grid-column:1/-1}
+label,.field-title{display:block;min-width:0;font-size:14px;font-weight:700;color:#34424d}
+input,select,textarea,output{display:block;width:100%;min-width:0;margin-top:6px;padding:11px 12px;border:1px solid #aeb8c0;border-radius:6px;background:#fff;color:#1c252c;font:16px Arial,sans-serif}
+input,select{min-height:44px}
+textarea{resize:vertical;min-height:76px}
+input:disabled{background:#edf0f2;color:#737d85}
+input:required:enabled,select:required,output.required{background:var(--soft-yellow)}
+input:focus,select:focus,textarea:focus{outline:2px solid #4d87b2;outline-offset:1px}
+output{min-height:44px;overflow-wrap:anywhere;font-weight:400}
+.checkline{display:flex;align-items:center;gap:9px;margin:10px 0 0;font-weight:500}
+.checkline input{width:19px;height:19px;min-height:19px;margin:0;flex:none}
+.turno{display:flex;gap:12px;margin-top:6px}
 .turno label{position:relative;cursor:pointer}
-.turno input{position:absolute;opacity:0;width:1px;height:1px}
-.turno span{display:block;padding:7px 12px;border:1px solid #888;border-radius:4px}
-.turno input:checked+span{background:#171717;color:white}
-.turno input:focus-visible+span{outline:2px solid #286697}
-.check{display:flex;gap:7px;align-items:center;margin:8px 0;font-weight:400}
-.check input{width:18px;height:18px;margin:0}
-.pasajero+.pasajero{margin-top:8px;padding-top:10px;border-top:1px solid #aaa}
-button{padding:9px 13px;border-radius:5px;border:1px solid #888;background:white;color:#174f77;cursor:pointer;font:650 16px system-ui}
-button:disabled{opacity:.55;cursor:default}
-.link{padding:6px 0;border:0}
-.rojo{background:#98363d;color:white;border-color:#98363d}
-.verde{background:#176039;color:white;border-color:#176039;padding:11px 18px;font-size:18px}
-.acciones{justify-content:flex-end;gap:8px}
-.nota,.emision{font-size:12px;text-align:center}
-.emision{text-align:right;font-size:10px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid #222;padding-bottom:8px}
-address{min-width:0;font:normal 12px/1.4 system-ui;overflow-wrap:anywhere}
-address strong,address b{display:block}
-address strong{font-size:17px}
-.marcas{display:flex;align-items:center;gap:7px}
-.marca{display:block;overflow:hidden;flex:none}
-.marca img{display:block;width:100%;height:100%;object-fit:contain}
-.remisse{width:126px;height:65px}
-.sgs{width:65px;height:54px}
-table{border-collapse:collapse;table-layout:fixed;width:100%;margin:5px 0;font-size:14px}
-td,th{border:1px solid #555;padding:5px;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}
-dialog{width:min(90vw,420px);border:1px solid #bbb;border-radius:10px;padding:22px}
-dialog::backdrop{background:#0006}
+.turno input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px}
+.turno span{display:block;padding:11px 24px;border:1px solid #aeb8c0;border-radius:6px;background:#fff;color:#222;font-weight:700}
+.turno input:checked+span{background:#222;color:#fff;border-color:#222}
+.turno input:focus-visible+span{outline:2px solid var(--blue)}
+.hora{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:7px;margin-top:6px}
+.hora select{padding:10px 5px}
+.pasajero{padding:13px 0 11px}
+.pasajero+.pasajero{border-top:1px solid #c6cdd2;margin-top:10px}
+.par{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.5fr);gap:13px}
+button{padding:11px 16px;border:1px solid #aeb8c0;border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;transition:filter .15s,transform .15s}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:disabled{opacity:.55;cursor:wait}
+button.link{border:0;padding:7px 0;background:transparent;color:var(--blue)}
+.actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:11px;margin-top:15px}
+.red-button{background:var(--red);color:#fff;border-color:var(--red)}
+.green-button{background:var(--green);color:#fff;border-color:var(--green);padding:14px 27px;font-size:18px;min-width:170px}
+.primary-button{background:var(--navy);color:#fff;border-color:var(--navy)}
+.add-button{color:var(--blue);font-weight:800}
+.note{font-size:12px;text-align:center;color:var(--muted);margin:12px 0 0}
+.status{font-size:13px;text-align:center;overflow-wrap:anywhere;color:#45535e;margin:12px 0}
+.invalid{background:#ffe0df!important;border:2px solid #bd202b!important;outline:2px solid #bd202b}
+.invalid span{background:#ffe0df!important;border-color:#bd202b!important}
+.invalid{scroll-margin:80px}
+#revision{padding-bottom:24px}
+.ticket-header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #333;padding-bottom:11px}
+.ticket-company{min-width:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.ticket-company strong{display:block;font-size:17px}
+.ticket-logos{display:flex;align-items:center;gap:7px;flex:none}
+.ticket-logo-box{width:104px;height:68px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ticket-logo-box img{width:100%;height:100%;object-fit:contain}
+.ticket-logo-box .logo-fallback{font-size:15px}
+.ticket-logo-box.sgs .logo-fallback{width:62px;height:62px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#ad8a34;font-family:Georgia,serif;font-size:21px}
+#tituloBoleta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;font-size:22px;color:var(--navy)}
+#numeroBoleta{font-size:19px;text-align:right;white-space:nowrap}
+#papel table{width:100%;border-collapse:collapse;table-layout:fixed;margin:9px 0;font-size:13px}
+#papel th,#papel td{border:1px solid #555;padding:8px 7px;text-align:left;vertical-align:middle;overflow-wrap:anywhere;white-space:pre-wrap}
+#papel th{background:#edf0f2;font-weight:700;color:#25323b}
+#papel td{min-height:34px}
+.emision{text-align:right;font-size:10px;color:#555;margin-top:16px}
+dialog{width:min(92vw,460px);border:0;border-radius:12px;padding:24px;box-shadow:0 15px 45px #0003}
+dialog::backdrop{background:#0007}
 #exito{text-align:center}
-#exito h2{font-size:clamp(23px,6vw,32px);color:#185c38;margin:0}
-#exito button{margin:5px}
-.invalido,.invalido span{background:#ffe1df!important;border-color:#b32130!important;outline:2px solid #b32130}
-.invalido{scroll-margin:80px}
-@media(max-width:470px){
-header{flex-wrap:wrap}.marcas{margin-left:auto}.remisse{width:112px;height:58px}
+#exito h2{font-size:27px;color:var(--green);margin:0 0 12px}
+#exito p{font-size:15px}
+#exito button{margin-top:12px}
+@media(max-width:650px){
+  .header-inner{width:calc(100% - 22px);align-items:flex-start;gap:10px;flex-wrap:wrap;padding:13px 0}
+  .company-mark{gap:7px}.logo-box{width:76px;height:58px;flex-basis:76px}.logo-box.sgs .logo-fallback{width:54px;height:54px;font-size:19px}
+  .company-copy h1{font-size:16px}.company-copy p{font-size:10px}.page-title{width:100%;text-align:left;font-size:23px;margin:3px 0 0}
+  .wrap{width:calc(100% - 18px);margin:14px auto 30px}.panel{padding:13px}
+  fieldset{padding:11px;margin-bottom:13px}.grid{grid-template-columns:1fr;gap:12px}.full{grid-column:auto}
+  .par{grid-template-columns:minmax(100px,.8fr) minmax(0,1.5fr);gap:8px}
+  .ticket-header{align-items:flex-start}.ticket-company{font-size:9px}.ticket-company strong{font-size:13px}
+  .ticket-logo-box{width:67px;height:54px}.ticket-logo-box.sgs .logo-fallback{width:48px;height:48px;font-size:17px}
+  #tituloBoleta{font-size:19px}#numeroBoleta{font-size:16px}
+  #papel th,#papel td{padding:7px 5px;font-size:11px}
+  .green-button{width:100%}
 }
-@media(max-width:365px){.grid{grid-template-columns:1fr}}
+@media(max-width:370px){.par{grid-template-columns:1fr}.ticket-logo-box{width:58px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-<main>
-<form id="formulario" novalidate>
-<h1>Boleta de servicio</h1>
-
-<fieldset>
-<legend>Datos del servicio</legend>
-<div class="grid">
-<label>Empresa<select id="empresa" required></select></label>
-<label>Fecha de servicio<input id="fecha" type="date" required></label>
-<label class="todo">Centro de costos<input disabled></label>
-</div>
-</fieldset>
-
-<fieldset>
-<legend>Origen y horario</legend>
-<div class="grid">
-<label>Lugar de origen<select id="origen" required></select></label>
-<div class="campo">Turno
-<div class="turno">
-<label><input name="turno" type="radio" value="Día" required><span>Día</span></label>
-<label><input name="turno" type="radio" value="Noche"><span>Noche</span></label>
-</div>
-</div>
-<label id="cajaOtro" class="todo" hidden>Dirección de origen<input id="otro" disabled></label>
-<label>Hora pactada o reserva<input id="reserva" type="time"></label>
-<label>Llegada del móvil<input id="llegada" type="time"></label>
-<div class="campo">Hora de inicio<div id="inicio" class="hora"></div></div>
-<div class="campo">Hora de término<div id="fin" class="hora"></div></div>
-</div>
-</fieldset>
-
-<fieldset>
-<legend>Conductor</legend>
-<div class="grid">
-<label>N.º de conductor<input id="conductor" maxlength="3" inputmode="numeric" required></label>
-<label class="check"><input id="apoyo" type="checkbox">Soy apoyo</label>
-<label id="cajaNombre" class="todo" hidden>Nombre del conductor de apoyo<input id="nombre" disabled></label>
-</div>
-</fieldset>
-
-<fieldset>
-<legend>Pasajeros</legend>
-<div id="lista"></div>
-<button type="button" class="link" id="agregar">＋ Agregar pasajero</button>
-<div class="acciones">
-<button type="button" id="validarDirecciones">Validar direcciones</button>
-</div>
-<p id="estadoDirecciones" class="nota" role="status"></p>
-</fieldset>
-
-<fieldset>
-<legend>Observaciones</legend>
-<textarea id="observaciones" rows="2" aria-label="Observaciones"></textarea>
-</fieldset>
-
-<fieldset>
-<legend>Detalle del servicio</legend>
-<div class="grid">
-<label>Tarifa S/<input disabled></label>
-<label>Tiempo de espera<input id="espera"></label>
-<label>Peaje o estacionamiento S/<input id="peaje" inputmode="decimal"></label>
-<label>Total S/<input disabled></label>
-<label>V.º B.º<input id="vb"></label>
-<label>Calidad del servicio<input disabled></label>
-<label class="todo">Firma del usuario<input disabled></label>
-</div>
-</fieldset>
-
-<p class="nota">Adjunte documentos probatorios de gastos.</p>
-<div class="acciones"><button class="rojo" type="submit">Revisar</button></div>
-</form>
-
-<section id="revision" hidden>
-<header>
-<address>
-<strong>RUC 20602556825</strong>
-<b>VITESSE LINE PERU S.A.C.</b>
-Calle Corbacho 205 · Cercado, Arequipa<br>
-971 191 146 / 927 193 056<br>
-reservas@remissearequipa.com<br>
-administracion@remissearequipa.com
-</address>
-<div class="marcas">
-<span class="marca sgs"><img src="./sgs" alt="SGS" onerror="this.hidden=true"></span>
-<span class="marca remisse"><img src="./logo" alt="Remisse Arequipa"></span>
-</div>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="company-mark">
+      <div class="logo-box remisse">
+        <img src="./logo" alt="Remisse Arequipa" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <span class="logo-fallback" hidden>REMISSE<br>AREQUIPA</span>
+      </div>
+      <div class="company-copy">
+        <h1>VITESSE LINE PERÚ S.A.C.</h1>
+        <p><strong>RUC:</strong> 20602556825</p>
+        <p>Calle Corbacho 205 · Cercado, Arequipa</p>
+        <p>971 191 146 / 927 193 056</p>
+      </div>
+    </div>
+    <h2 class="page-title">Registro de servicios</h2>
+  </div>
 </header>
-<h1 id="tituloBoleta"></h1>
-<div id="papel"></div>
-<p class="nota">Adjunte documentos probatorios de gastos.</p>
-<p class="nota">Al descargar, el PDF se guarda en el dispositivo del trabajador. La copia automática en OneDrive se configurará en el siguiente paso.</p>
-<p id="emision" class="emision"></p>
-<div class="acciones">
-<button type="button" class="rojo" id="corregir">Corregir</button>
-<button type="button" id="guardar">Descargar PDF</button>
-</div>
-</section>
 
-<p id="estado" role="status"></p>
+<main class="wrap">
+  <p class="intro">Complete los datos del servicio y registre a cada pasajero. La dirección de destino se consulta en el directorio empresarial mediante el DNI.</p>
 
-<dialog id="aviso" aria-labelledby="mensaje">
-<form method="dialog">
-<p id="mensaje"></p>
-<button>Cerrar ×</button>
-</form>
-</dialog>
+  <form id="formulario" class="panel" novalidate>
+    <fieldset>
+      <legend>Datos de la empresa</legend>
+      <div class="grid">
+        <label>Empresa
+          <select id="empresa" required></select>
+        </label>
+        <label>Fecha de servicio
+          <input id="fecha" type="date" required>
+        </label>
+        <label class="full">Centro de costos
+          <input id="centroCostos" disabled>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Origen y horario del servicio</legend>
+      <div class="grid">
+        <label>Lugar de origen
+          <select id="origen" required></select>
+        </label>
+        <div class="field-title">Turno
+          <div class="turno">
+            <label><input name="turno" type="radio" value="Día" required><span>Día</span></label>
+            <label><input name="turno" type="radio" value="Noche"><span>Noche</span></label>
+          </div>
+        </div>
+        <label class="full" id="cajaOtro" hidden>Dirección de origen
+          <input id="otro" disabled>
+        </label>
+        <label>Hora pactada o reserva
+          <input id="reserva" type="time">
+        </label>
+        <label>Llegada del móvil
+          <input id="llegada" type="time">
+        </label>
+        <div class="field-title">Hora de inicio
+          <div id="inicio" class="hora"></div>
+        </div>
+        <div class="field-title">Hora de término
+          <div id="fin" class="hora"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos del conductor</legend>
+      <div class="grid">
+        <label>N.º de conductor
+          <input id="conductor" maxlength="3" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <label class="checkline">
+          <input id="apoyo" type="checkbox">Soy apoyo
+        </label>
+        <label class="full" id="cajaNombre" hidden>Nombre del conductor de apoyo
+          <input id="nombre" disabled>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos de los pasajeros</legend>
+      <div id="lista"></div>
+      <button type="button" class="link add-button" id="agregar">＋ Agregar pasajero</button>
+      <div class="actions">
+        <button type="button" class="primary-button" id="validarDirecciones">Validar DNI y direcciones</button>
+      </div>
+      <p id="estadoDirecciones" class="status" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Observaciones</legend>
+      <textarea id="observaciones" rows="3"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Detalle del servicio</legend>
+      <div class="grid">
+        <label>Tarifa S/
+          <input id="tarifa" disabled>
+        </label>
+        <label>Tiempo de espera
+          <input id="espera">
+        </label>
+        <label>Peaje S/
+          <input id="peaje" inputmode="decimal">
+        </label>
+        <label>Total S/
+          <input id="total" disabled>
+        </label>
+        <label>V.º B.º
+          <input id="vb">
+        </label>
+        <label>Calidad del servicio
+          <input id="calidad" disabled>
+        </label>
+        <label class="full">Firma del usuario
+          <input id="firma" disabled>
+        </label>
+      </div>
+    </fieldset>
+
+    <p class="note">Adjunte documentos probatorios de gastos cuando corresponda.</p>
+    <div class="actions">
+      <button type="submit" class="red-button" id="revisar">Revisar</button>
+    </div>
+  </form>
+
+  <section id="revision" class="panel" hidden>
+    <header class="ticket-header">
+      <div class="ticket-company">
+        <strong>VITESSE LINE PERÚ S.A.C.</strong>
+        RUC 20602556825<br>
+        Calle Corbacho 205 · Cercado, Arequipa<br>
+        971 191 146 / 927 193 056<br>
+        reservas@remissearequipa.com<br>
+        administracion@remissearequipa.com
+      </div>
+      <div class="ticket-logos">
+        <div class="ticket-logo-box sgs">
+          <img src="./sgs" alt="SGS" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>SGS</span>
+        </div>
+        <div class="ticket-logo-box remisse">
+          <img src="./logo" alt="Remisse Arequipa" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden>REMISSE</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="tituloBoleta">
+      <strong>Boleta de servicio</strong>
+      <strong id="numeroBoleta"></strong>
+    </div>
+    <div id="papel"></div>
+    <p class="note">Adjunte documentos probatorios de gastos cuando corresponda.</p>
+    <p id="emision" class="emision" hidden></p>
+    <div class="actions">
+      <button type="button" class="red-button" id="corregir">Corregir</button>
+      <button type="button" id="guardar">Guardar PDF</button>
+      <button type="button" class="green-button" id="registrar">REGISTRAR</button>
+    </div>
+  </section>
+
+  <p id="estado" class="status" role="status" aria-live="polite"></p>
+</main>
 
 <template id="modelo">
-<div class="pasajero">
-<div class="par">
-<label>DNI<input class="dni" maxlength="8" inputmode="numeric" required></label>
-<label>Dirección destino<output class="destino" aria-live="polite"></output></label>
-</div>
-<label class="check">
-<input class="cambiar" type="checkbox">Ingresar dirección manualmente
-</label>
-<label class="personal" hidden>Dirección destino correcta
-<input class="nueva" placeholder="Ingrese la dirección correcta" autocapitalize="sentences" disabled>
-</label>
-<button type="button" class="link quitar">Quitar pasajero</button>
-</div>
+  <div class="pasajero">
+    <div class="par">
+      <label>DNI
+        <input class="dni" maxlength="8" inputmode="numeric" autocomplete="off" required>
+      </label>
+      <label>Dirección destino
+        <output class="destino required"></output>
+      </label>
+    </div>
+    <label class="checkline">
+      <input class="cambiar" type="checkbox">La dirección del directorio no coincide
+    </label>
+    <label class="personal" hidden>Ingrese la dirección de destino correcta
+      <input class="nueva" placeholder="Escriba la dirección correcta" disabled>
+    </label>
+    <button type="button" class="link quitar">Quitar pasajero</button>
+  </div>
 </template>
-</main>
+
+<dialog id="aviso">
+  <p id="mensaje"></p>
+  <button type="button" class="primary-button" id="cerrarAviso">Cerrar</button>
+</dialog>
+
+<dialog id="exito">
+  <div id="exitoContenido">
+    <h2>REGISTRADO EXITOSAMENTE</h2>
+    <p>El servicio fue registrado en Excel y el PDF fue guardado en SharePoint.</p>
+    <p id="numeroExito"></p>
+    <button type="button" class="green-button" id="nuevoServicio">Registrar nuevo servicio</button>
+  </div>
+</dialog>
 
 <script>
 "use strict";
 
-const $ = selector => document.querySelector(selector);
-const valor = id => document.getElementById(id).value.trim();
-const dos = n => String(n).padStart(2, "0");
-const clave = window.crypto?.randomUUID
-? window.crypto.randomUUID()
-: Date.now().toString(36) + Math.random().toString(36).slice(2);
-const numero = "PRE-" + clave.slice(0, 8).toUpperCase();
-const form = $("#formulario");
+const ENDPOINTS = {
+  consultarDirecciones: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/384ffec100324730b746ff7f97c28f1a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AN1Huy1nRDPNTpVtpmvz0BAXaGqg4sVRuv-ukx4UCZw",
+  reservarBoleta: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/f7b0587c8d1644e6a56f0d8437367a22/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=wccZPS05ghsfYz1V8i2fJdR8bpolsqBbviriWDW-OOI",
+  registrarServicio: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/eadc5b374ff14736913cf3c43ccdae45/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4SjVlg6oRUjz6l_NPkRsbNA048EYuCvwSeM7vP9oN2g"
+};
 
-let servicio;
-let documento;
+const $ = selector => document.querySelector(selector);
+const form = $("#formulario");
+const valor = id => document.getElementById(id).value.trim();
+let servicio = null;
 let ocupado = false;
 let validando = false;
-let devolverFoco;
+let devolucion = null;
 
-function opciones(campo, valores, etiqueta = "") {
-campo.add(new Option(etiqueta, ""));
-for (const v of valores) campo.add(new Option(v, v));
+function opciones(campo, valores, etiqueta = "Seleccione") {
+  campo.add(new Option(etiqueta, ""));
+  valores.forEach(v => campo.add(new Option(v, v)));
 }
 
 opciones($("#empresa"), [
-"METSO", "BAMBAS", "ALS", "AUNA", "CIFARMA", "CONEXUS",
-"EY-CONSULTORES", "EY-TANAKA", "EY-ASESORES EMPRESARIALES", "NEUMA"
-]);
+  "METSO", "BAMBAS", "ALS", "AUNA", "CIFARMA", "CONEXUS",
+  "EY-CONSULTORES", "EY-TANAKA", "EY- ASESORES EMPRESARIALES", "NEUMA"
+], "Seleccione la empresa");
+opciones($("#origen"), ["METSO SACHACA", "METSO RIO SECO", "Otros"], "Seleccione el origen");
 
-opciones($("#origen"), ["METSO SACHACA", "METSO RIO SECO", "Otros"]);
-
-function fechaLima(instante) {
-const partes = new Intl.DateTimeFormat("es-PE", {
-timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit"
-}).formatToParts(instante);
-
-return ["year", "month", "day"]
-.map(tipo => partes.find(p => p.type === tipo).value)
-.join("-");
+function fechaLima(fecha) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(fecha);
 }
 
-function limites() {
-const ahora = Date.now();
-$("#fecha").min = fechaLima(ahora - 86400000);
-$("#fecha").max = fechaLima(ahora);
+function limitesFecha() {
+  $("#fecha").min = fechaLima(new Date(Date.now() - 86400000));
+  $("#fecha").max = fechaLima(new Date());
 }
-
-limites();
+limitesFecha();
 $("#fecha").value = $("#fecha").max;
 
-for (const id of ["inicio", "fin"]) {
-const partes = [
-["hora", Array.from({length: 12}, (_, i) => dos(i + 1)), "hh"],
-["minuto", Array.from({length: 60}, (_, i) => dos(i)), "mm"],
-["periodo", ["AM", "PM"], "—"]
-];
-
-for (const [tipo, valores, etiqueta] of partes) {
-const campo = document.createElement("select");
-campo.required = true;
-campo.setAttribute("aria-label", tipo + " de " + (id === "fin" ? "término" : "inicio"));
-opciones(campo, valores, etiqueta);
-if (tipo === "minuto") campo.value = "00";
-document.getElementById(id).append(campo);
+function crearSelectoresHora(id) {
+  const contenedor = document.getElementById(id);
+  const configuracion = [
+    ["hora", Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")), "hh"],
+    ["minuto", Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0")), "mm"],
+    ["periodo", ["AM", "PM"], "AM/PM"]
+  ];
+  configuracion.forEach(([tipo, valores, etiqueta]) => {
+    const campo = document.createElement("select");
+    campo.setAttribute("aria-label", tipo + " de " + id);
+    campo.required = true;
+    opciones(campo, valores, etiqueta);
+    if (tipo === "minuto") campo.value = "00";
+    contenedor.append(campo);
+  });
 }
-}
+crearSelectoresHora("inicio");
+crearSelectoresHora("fin");
 
 function activar(grupo, campo, activo) {
-grupo.hidden = !activo;
-campo.disabled = !activo;
-campo.required = activo;
-if (activo) campo.focus();
+  grupo.hidden = !activo;
+  campo.disabled = !activo;
+  campo.required = activo;
 }
 
 $("#origen").onchange = () => {
-activar($("#cajaOtro"), $("#otro"), valor("origen") === "Otros");
+  activar($("#cajaOtro"), $("#otro"), valor("origen") === "Otros");
 };
 
 $("#apoyo").onchange = () => {
-const activo = $("#apoyo").checked;
-$("#conductor").disabled = activo;
-$("#conductor").required = !activo;
-activar($("#cajaNombre"), $("#nombre"), activo);
+  const activo = $("#apoyo").checked;
+  $("#conductor").disabled = activo;
+  $("#conductor").required = !activo;
+  if (activo) $("#conductor").value = "";
+  activar($("#cajaNombre"), $("#nombre"), activo);
 };
 
-$("#conductor").oninput = evento => {
-const campo = evento.target;
-campo.value = campo.value.replace(/\D/g, "").slice(0, 3);
-if (Number(campo.value) > 120) campo.value = "";
+$("#conductor").oninput = e => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
+};
+$("#conductor").onblur = e => {
+  const numero = Number(e.target.value);
+  if (numero >= 1 && numero <= 120) e.target.value = String(numero).padStart(3, "0");
 };
 
-$("#conductor").onblur = evento => {
-if (Number(evento.target.value) > 0) evento.target.value = dos(Number(evento.target.value));
-};
-
-function botonesPasajero() {
-const filas = [...$("#lista").children];
-$("#agregar").hidden = filas.length >= 4;
-for (const fila of filas) fila.querySelector(".quitar").hidden = filas.length === 1;
+function pintarPasajeros() {
+  const filas = [...$("#lista").children];
+  $("#agregar").hidden = filas.length >= 4;
+  filas.forEach(f => f.querySelector(".quitar").hidden = filas.length === 1);
 }
 
-function agregar() {
-if ($("#lista").children.length >= 4) return;
+function agregarPasajero() {
+  if ($("#lista").children.length >= 4) return;
+  const fila = $("#modelo").content.firstElementChild.cloneNode(true);
+  fila.dataset.direccion = "";
+  fila.dataset.consultada = "false";
+  const dni = fila.querySelector(".dni");
+  const cambiar = fila.querySelector(".cambiar");
+  const nueva = fila.querySelector(".nueva");
+  const personal = fila.querySelector(".personal");
+  const destino = fila.querySelector(".destino");
 
-const fila = $("#modelo").content.firstElementChild.cloneNode(true);
-const dni = fila.querySelector(".dni");
-const salida = fila.querySelector(".destino");
-const cambiar = fila.querySelector(".cambiar");
-const nueva = fila.querySelector(".nueva");
-const personal = fila.querySelector(".personal");
-let mensaje = "";
+  function actualizarDestino() {
+    destino.value = cambiar.checked ? nueva.value : (fila.dataset.direccion || "");
+    if (validando) marcarErrores();
+  }
 
-fila.dataset.direccion = "";
-fila.dataset.consultada = "false";
+  dni.oninput = () => {
+    dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
+    fila.dataset.direccion = "";
+    fila.dataset.consultada = "false";
+    cambiar.checked = false;
+    nueva.value = "";
+    activar(personal, nueva, false);
+    actualizarDestino();
+  };
+  dni.onblur = () => {
+    if (/^\d{1,7}$/.test(dni.value)) dni.value = dni.value.padStart(8, "0");
+  };
+  cambiar.onchange = () => {
+    activar(personal, nueva, cambiar.checked);
+    actualizarDestino();
+  };
+  nueva.oninput = () => {
+    const posicion = nueva.selectionStart;
+    nueva.value = nueva.value.toLocaleUpperCase("es-PE");
+    nueva.setSelectionRange(posicion, posicion);
+    actualizarDestino();
+  };
+  fila.querySelector(".quitar").onclick = () => {
+    fila.remove();
+    pintarPasajeros();
+    if (validando) marcarErrores();
+  };
+  $("#lista").append(fila);
+  pintarPasajeros();
+}
+$("#agregar").onclick = agregarPasajero;
+agregarPasajero();
 
-function pintar() {
-salida.value = cambiar.checked
-? nueva.value
-: (fila.dataset.direccion || (fila.dataset.consultada === "true" ? "Dirección no encontrada" : mensaje));
-if (validando) marcar();
+function desempaquetar(data) {
+  let actual = data;
+  for (let i = 0; i < 8; i++) {
+    if (typeof actual === "string") {
+      try { actual = JSON.parse(actual); continue; }
+      catch { return actual; }
+    }
+    if (actual && typeof actual === "object" && !Array.isArray(actual)) {
+      if (actual.result !== undefined) { actual = actual.result; continue; }
+      if (actual.body !== undefined) { actual = actual.body; continue; }
+      if (actual.outputs?.body !== undefined) { actual = actual.outputs.body; continue; }
+    }
+    break;
+  }
+  return actual;
 }
 
-dni.oninput = () => {
-dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
-fila.dataset.direccion = "";
-fila.dataset.consultada = "false";
-mensaje = "";
-cambiar.checked = false;
-nueva.value = "";
-activar(personal, nueva, false);
-pintar();
-};
-
-dni.onblur = () => {
-if (/^\d{1,7}$/.test(dni.value)) {
-dni.value = dni.value.padStart(8, "0");
-}
-};
-
-cambiar.onchange = () => {
-activar(personal, nueva, cambiar.checked);
-pintar();
-};
-
-nueva.oninput = () => {
-const texto = nueva.value.replace(
- /^([^\p{L}]*)(\p{L})/u,
- (_, prefijo, letra) => prefijo + letra.toLocaleUpperCase("es-PE")
-);
-
-if (texto !== nueva.value) {
-const posicion = nueva.selectionStart;
-nueva.value = texto;
-nueva.setSelectionRange(posicion, posicion);
-}
-pintar();
-};
-
-fila.querySelector(".quitar").onclick = () => {
-fila.remove();
-botonesPasajero();
-if (validando) marcar();
-};
-
-$("#lista").append(fila);
-botonesPasajero();
-if (validando) marcar();
-if ($("#lista").children.length > 1) dni.focus();
+async function leerRespuesta(respuesta) {
+  const texto = await respuesta.text();
+  if (!texto) return null;
+  try { return JSON.parse(texto); }
+  catch { return texto; }
 }
 
-$("#agregar").onclick = agregar;
-agregar();
+const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function solicitar(url, payload, permitirAsincrono = false) {
+  if (!url) throw new Error("No está configurada la dirección del flujo de Power Automate.");
+  const respuesta = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  if (respuesta.status === 202) {
+    if (!permitirAsincrono) {
+      throw new Error("El flujo respondió 202. Revisa que la respuesta asincrónica esté activada únicamente en RA_02_ReservarBoleta.");
+    }
+    const ubicacion = respuesta.headers.get("location") || respuesta.headers.get("Location");
+    if (!ubicacion) {
+      throw new Error("RA_02 aceptó la solicitud, pero el navegador no pudo leer la dirección de seguimiento (Location). Revisa la respuesta asincrónica y sus encabezados.");
+    }
+    const seguimiento = new URL(ubicacion, respuesta.url || url).toString();
+    for (let intento = 0; intento < 60; intento++) {
+      await esperar(2000);
+      const consulta = await fetch(seguimiento, {
+        method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
+      });
+      if (consulta.status === 202) continue;
+      const contenido = desempaquetar(await leerRespuesta(consulta));
+      if (!consulta.ok) {
+        throw new Error("No se pudo consultar el resultado de RA_02. Código HTTP " + consulta.status + ".");
+      }
+      if (contenido?.ok === false || contenido?.success === false) {
+        throw new Error(contenido.error || contenido.mensaje || "RA_02 no pudo reservar el número de boleta.");
+      }
+      return contenido;
+    }
+    throw new Error("RA_02 sigue procesando la reserva después de dos minutos. No vuelvas a pulsar Revisar hasta verificar el resultado del flujo.");
+  }
+
+  const contenido = desempaquetar(await leerRespuesta(respuesta));
+  if (!respuesta.ok) {
+    const detalle = typeof contenido === "string" ? contenido : JSON.stringify(contenido || {});
+    throw new Error("Power Automate respondió HTTP " + respuesta.status + ". " + detalle);
+  }
+  if (contenido?.ok === false || contenido?.success === false) {
+    throw new Error(contenido.error || contenido.mensaje || "El flujo no pudo completar la operación.");
+  }
+  return contenido;
+}
+
+function obtenerResultadosDirecciones(data) {
+  const resultado = desempaquetar(data);
+  if (resultado?.ok === false) throw new Error(resultado.error || "No se pudo consultar el directorio.");
+  const lista = Array.isArray(resultado) ? resultado : (resultado?.resultados || resultado?.direcciones || []);
+  const mapa = {};
+  if (Array.isArray(lista)) {
+    lista.forEach(item => {
+      if (!item || typeof item !== "object") return;
+      const dni = String(item.dni ?? item.DNI ?? "").replace(/\D/g, "").padStart(8, "0");
+      if (dni.length === 8) {
+        mapa[dni] = {
+          direccion: String(item.direccion ?? item.Direccion ?? "").trim(),
+          encontrado: item.encontrado === true,
+          mensaje: String(item.mensaje ?? "").trim()
+        };
+      }
+    });
+  }
+  return mapa;
+}
 
 async function validarDirecciones() {
-if (ocupado) return;
+  if (ocupado) return;
+  const filas = [...$("#lista").children];
+  if (!filas.length) return;
+  const dnis = [];
+  for (let i = 0; i < filas.length; i++) {
+    const campo = filas[i].querySelector(".dni");
+    campo.value = campo.value.replace(/\D/g, "");
+    if (/^\d{1,7}$/.test(campo.value)) campo.value = campo.value.padStart(8, "0");
+    if (!/^\d{8}$/.test(campo.value)) {
+      campo.classList.add("invalid");
+      campo.scrollIntoView({ block: "center" });
+      campo.focus();
+      $("#estadoDirecciones").textContent = "Complete los ocho dígitos del DNI del pasajero " + (i + 1) + ".";
+      return;
+    }
+    dnis.push(campo.value);
+  }
+  if (new Set(dnis).size !== dnis.length) {
+    $("#estadoDirecciones").textContent = "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente.";
+    return;
+  }
 
-const filas = [...$("#lista").children];
-if (!filas.length) {
-$("#estadoDirecciones").textContent = "Agregue al menos un pasajero.";
-return;
+  ocupado = true;
+  $("#validarDirecciones").disabled = true;
+  $("#estadoDirecciones").textContent = "Consultando el directorio de trabajadores...";
+  try {
+    const respuesta = await solicitar(ENDPOINTS.consultarDirecciones, { dnis });
+    const direcciones = obtenerResultadosDirecciones(respuesta);
+    let encontrados = 0;
+    const pendientes = [];
+    filas.forEach((fila, indice) => {
+      const dni = dnis[indice];
+      const dato = direcciones[dni] || { direccion: "", encontrado: false, mensaje: "DNI no encontrado." };
+      fila.dataset.consultada = "true";
+      fila.dataset.direccion = dato.encontrado ? dato.direccion : "";
+      fila.querySelector(".destino").value = dato.encontrado ? dato.direccion : "";
+      if (dato.encontrado && dato.direccion) encontrados++;
+      else pendientes.push("pasajero " + (indice + 1) + ": " + (dato.mensaje || "dirección pendiente"));
+    });
+    $("#estadoDirecciones").textContent = encontrados + " de " + filas.length + " direcciones encontradas." +
+      (pendientes.length ? " Complete manualmente las direcciones pendientes marcando «La dirección del directorio no coincide». " + pendientes.join("; ") : " Puede continuar con Revisar.");
+  } catch (error) {
+    $("#estadoDirecciones").textContent = error.message;
+  } finally {
+    ocupado = false;
+    $("#validarDirecciones").disabled = false;
+    if (validando) marcarErrores();
+  }
 }
-
-for (const [indice, fila] of filas.entries()) {
-const dni = fila.querySelector(".dni");
-dni.value = dni.value.replace(/\D/g, "");
-if (/^\d{1,7}$/.test(dni.value)) dni.value = dni.value.padStart(8, "0");
-
-if (!/^\d{8}$/.test(dni.value)) {
-$("#estadoDirecciones").textContent = "Complete los 8 dígitos del DNI del pasajero " + (indice + 1) + ".";
-dni.classList.add("invalido");
-dni.setAttribute("aria-invalid", "true");
-dni.scrollIntoView({block: "center"});
-dni.focus();
-return;
-}
-}
-
-$("#estadoDirecciones").textContent =
-"La consulta automática del directorio de SharePoint aún no está conectada. " +
-"Por ahora, marque «Ingresar dirección manualmente» en cada pasajero y escriba su dirección para continuar.";
-}
-
 $("#validarDirecciones").onclick = validarDirecciones;
 
 function* errores() {
-if (!valor("empresa")) yield [$("#empresa"), "Seleccione la empresa."];
-
-if (!$("#fecha").validity.valid) {
-yield [$("#fecha"), "Seleccione la fecha de hoy o de ayer."];
+  if (!valor("empresa")) yield [$("#empresa"), "Seleccione la empresa."];
+  if (!$("#fecha").value || !$("#fecha").validity.valid) yield [$("#fecha"), "Seleccione la fecha de hoy o de ayer."];
+  if (!valor("origen")) yield [$("#origen"), "Seleccione el lugar de origen."];
+  if (valor("origen") === "Otros" && !valor("otro")) yield [$("#otro"), "Ingrese la dirección de origen."];
+  if (!document.querySelector('input[name="turno"]:checked')) yield [document.querySelector('input[name="turno"]'), "Seleccione el turno."];
+  for (const campo of document.querySelectorAll(".hora select")) {
+    if (!campo.value) yield [campo, "Complete la hora de inicio y término."];
+  }
+  if ($("#apoyo").checked) {
+    if (!/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(valor("nombre"))) {
+      yield [$("#nombre"), "Ingrese el nombre completo del conductor de apoyo."];
+    }
+  } else {
+    const numero = Number(valor("conductor"));
+    if (!(Number.isInteger(numero) && numero >= 1 && numero <= 120)) {
+      yield [$("#conductor"), "Ingrese un número de conductor entre 001 y 120."];
+    }
+  }
+  const filas = [...$("#lista").children];
+  if (!filas.length) yield [$("#agregar"), "Agregue al menos un pasajero."];
+  const dnis = [];
+  for (let i = 0; i < filas.length; i++) {
+    const fila = filas[i];
+    const dni = fila.querySelector(".dni");
+    const cambiar = fila.querySelector(".cambiar");
+    const nueva = fila.querySelector(".nueva");
+    if (!/^\d{8}$/.test(dni.value)) yield [dni, "El DNI del pasajero " + (i + 1) + " debe tener ocho dígitos."];
+    dnis.push(dni.value);
+    if (cambiar.checked && !nueva.value.trim()) {
+      yield [nueva, "Ingrese la dirección correcta del pasajero " + (i + 1) + "."];
+    } else if (!cambiar.checked && !fila.dataset.direccion) {
+      yield [fila.querySelector(".destino"), "No hay dirección validada para el pasajero " + (i + 1) + ". Consulte el directorio o marque que la dirección no coincide para ingresarla manualmente."];
+    }
+  }
+  if (new Set(dnis).size !== dnis.length) yield [$("#lista"), "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente."];
 }
 
-if (!valor("origen")) yield [$("#origen"), "Seleccione el lugar de origen."];
-
-if (valor("origen") === "Otros" && !valor("otro")) {
-yield [$("#otro"), "Ingrese la dirección de origen."];
+function marcarErrores() {
+  document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+  const pendientes = [...errores()];
+  pendientes.forEach(([campo]) => {
+    let zona = campo;
+    if (campo?.type === "radio") zona = campo.closest(".turno");
+    if (zona?.classList) zona.classList.add("invalid");
+    campo?.setAttribute?.("aria-invalid", "true");
+  });
+  return pendientes[0];
 }
 
-if (!form.elements.turno.value) {
-yield [form.elements.turno[0], "Seleccione el turno."];
+function mostrarAviso(mensaje, campo) {
+  $("#mensaje").textContent = mensaje;
+  devolucion = campo || null;
+  $("#aviso").showModal();
 }
-
-for (const campo of form.querySelectorAll(".hora select")) {
-if (!campo.value) {
-yield [campo, "Complete el campo «" + campo.getAttribute("aria-label") + "»."]; 
-}
-}
-
-if ($("#apoyo").checked) {
-if (!/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(valor("nombre"))) {
-yield [$("#nombre"), "Ingrese el nombre del conductor de apoyo usando letras y espacios."];
-}
-} else {
-const n = Number(valor("conductor"));
-if (!(n >= 1 && n <= 120)) {
-yield [$("#conductor"), "Ingrese un número de conductor del 01 al 120."];
-}
-}
-
-for (const [i, fila] of [...$("#lista").children].entries()) {
-const dni = fila.querySelector(".dni");
-const cambiar = fila.querySelector(".cambiar");
-const nueva = fila.querySelector(".nueva");
-const pasajero = " del pasajero " + (i + 1) + ".";
-
-if (!/^\d{8}$/.test(dni.value)) {
-yield [dni, "Ingrese los ocho dígitos del DNI" + pasajero];
-}
-
-if (cambiar.checked && !nueva.value.trim()) {
-yield [nueva, "Ingrese la dirección destino correcta" + pasajero];
-}
-
-if (!cambiar.checked && !fila.dataset.direccion) {
-const consultada = fila.dataset.consultada === "true";
-yield [cambiar, consultada
-? "No se encontró una dirección. Marque la opción para ingresar la dirección correcta" + pasajero
-: "Marque «Ingresar dirección manualmente» y escriba la dirección" + pasajero];
-}
-}
-}
-
-function marcar() {
-form.querySelectorAll(".invalido").forEach(c => c.classList.remove("invalido"));
-form.querySelectorAll("[aria-invalid]").forEach(c => c.removeAttribute("aria-invalid"));
-
-const pendientes = [...errores()];
-
-for (const [campo] of pendientes) {
-let zona = campo;
-if (campo.type === "radio") zona = campo.closest(".turno");
-if (campo.matches(".cambiar")) zona = campo.closest(".pasajero").querySelector(".destino");
-zona.classList.add("invalido");
-campo.setAttribute("aria-invalid", "true");
-}
-return pendientes[0];
-}
-
-form.addEventListener("input", () => { if (validando) marcar(); });
-form.addEventListener("change", () => { if (validando) marcar(); });
-$("#aviso").onclose = () => devolverFoco?.focus();
+$("#cerrarAviso").onclick = () => {
+  $("#aviso").close();
+  devolucion?.focus?.();
+};
+form.addEventListener("input", () => { if (validando) marcarErrores(); });
+form.addEventListener("change", () => { if (validando) marcarErrores(); });
 
 function hora(id) {
-const [h, m, p] = [...document.getElementById(id).children].map(c => c.value);
-return h + ":" + m + " " + p;
+  const [h, m, p] = [...document.getElementById(id).children].map(x => x.value);
+  return h + ":" + m + " " + p;
 }
 
-function leer() {
-const apoyo = $("#apoyo").checked;
-
-return {
-empresa: valor("empresa"),
-fecha: valor("fecha"),
-apoyo,
-conductor: apoyo ? "" : dos(Number(valor("conductor"))),
-nombre: apoyo ? valor("nombre") : "",
-origen: valor("origen") === "Otros" ? valor("otro") : valor("origen"),
-turno: form.elements.turno.value,
-horario: hora("inicio") + " – " + hora("fin"),
-reserva: valor("reserva"),
-llegada: valor("llegada"),
-
-pasajeros: [...$("#lista").children].map(fila => ({
-dni: fila.querySelector(".dni").value,
-direccion: fila.querySelector(".cambiar").checked
-? fila.querySelector(".nueva").value.trim()
-: fila.dataset.direccion
-})),
-
-observaciones: valor("observaciones"),
-espera: valor("espera"),
-peaje: valor("peaje"),
-vistoBueno: valor("vb"),
-
-emision: new Intl.DateTimeFormat("es-PE", {
-timeZone: "America/Lima", dateStyle: "short", timeStyle: "short"
-}).format(new Date())
-};
+function leerServicio() {
+  const esApoyo = $("#apoyo").checked;
+  return {
+    numeroBoleta: servicio?.numeroBoleta || "",
+    empresa: valor("empresa"),
+    fechaServicio: valor("fecha"),
+    centroCostos: "",
+    numeroConductor: esApoyo ? "" : String(Number(valor("conductor"))).padStart(3, "0"),
+    esApoyo,
+    nombreApoyo: esApoyo ? valor("nombre") : "",
+    lugarOrigen: valor("origen") === "Otros" ? valor("otro") : valor("origen"),
+    turno: document.querySelector('input[name="turno"]:checked').value,
+    horarioServicio: hora("inicio") + " – " + hora("fin"),
+    horaPactada: valor("reserva"),
+    llegadaMovil: valor("llegada"),
+    observaciones: valor("observaciones"),
+    tiempoEspera: valor("espera"),
+    peaje: valor("peaje"),
+    vistoBueno: valor("vb"),
+    pasajeros: [...$("#lista").children].map(f => ({
+      dni: f.querySelector(".dni").value,
+      direccion: f.querySelector(".cambiar").checked ? f.querySelector(".nueva").value.trim() : f.dataset.direccion
+    }))
+  };
 }
 
-function tablas(s) {
-return [
-[["Empresa", "Fecha de servicio", "Centro de costos"],
-[s.empresa, s.fecha.split("-").reverse().join("/"), ""]],
-
-[["Lugar de origen", "Turno", "Horario del servicio"],
-[s.origen, s.turno, s.horario]],
-
-[["Hora pactada o reserva", "Llegada del móvil"], [s.reserva, s.llegada]],
-
-[["N.º de conductor", "Conductor de apoyo"], [s.conductor, s.nombre]],
-
-[["DNI", "Dirección destino"], ...s.pasajeros.map(p => [p.dni, p.direccion])],
-
-[["Observaciones"], [s.observaciones]],
-
-[["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"],
-["", s.espera, s.peaje, ""]],
-
-[["V.º B.º", "Calidad del servicio", "Firma del usuario"],
-[s.vistoBueno, "", ""]]
-];
+async function reservarBoleta() {
+  const respuesta = await solicitar(ENDPOINTS.reservarBoleta, {}, true);
+  const dato = desempaquetar(respuesta);
+  if (dato?.ok === false) throw new Error(dato.error || "No se pudo reservar la boleta.");
+  let numero = dato?.numeroBoleta ?? dato?.numero ?? "";
+  numero = String(numero).replace(/\D/g, "").padStart(6, "0");
+  if (!/^\d{6}$/.test(numero) || Number(numero) < 88000) {
+    throw new Error("RA_02 no devolvió un número de boleta válido. Verifica el resultado del flujo.");
+  }
+  return numero;
 }
 
-function revisarPantalla() {
-$("#papel").replaceChildren();
-
-for (const filas of tablas(servicio)) {
-const tabla = document.createElement("table");
-filas.forEach((valores, indice) => {
-const fila = tabla.insertRow();
-valores.forEach(texto => {
-const celda = document.createElement(indice === 0 ? "th" : "td");
-celda.textContent = texto;
-fila.append(celda);
-});
-});
-$("#papel").append(tabla);
+function tablaHTML(encabezados, filas) {
+  const tabla = document.createElement("table");
+  const head = tabla.insertRow();
+  encabezados.forEach(t => {
+    const celda = document.createElement("th");
+    celda.textContent = t;
+    head.append(celda);
+  });
+  filas.forEach(valores => {
+    const fila = tabla.insertRow();
+    valores.forEach(t => {
+      const celda = fila.insertCell();
+      celda.textContent = t ?? "";
+    });
+  });
+  $("#papel").append(tabla);
 }
 
-$("#tituloBoleta").textContent = "Vista previa · referencia temporal " + numero;
-$("#emision").textContent = "Emitido el " + servicio.emision;
-form.hidden = true;
-$("#revision").hidden = false;
-window.scrollTo(0, 0);
+function dibujarBoleta() {
+  $("#papel").replaceChildren();
+  tablaHTML(["Empresa", "Fecha de servicio", "Centro de costos"], [[
+    servicio.empresa, servicio.fechaServicio.split("-").reverse().join("/"), servicio.centroCostos
+  ]]);
+  tablaHTML(["Lugar de origen", "Turno", "Horario del servicio"], [[
+    servicio.lugarOrigen, servicio.turno, servicio.horarioServicio
+  ]]);
+  tablaHTML(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]]);
+  tablaHTML(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]]);
+  tablaHTML(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]));
+  tablaHTML(["Observaciones"], [[servicio.observaciones]]);
+  tablaHTML(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]]);
+  tablaHTML(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", ""]]);
+  $("#numeroBoleta").textContent = "N.º " + servicio.numeroBoleta;
+}
+
+function cambiarPantallaRevision() {
+  dibujarBoleta();
+  $("#emision").hidden = true;
+  $("#revision").hidden = false;
+  form.hidden = true;
+  window.scrollTo(0, 0);
+}
+
+function fechaHoraLima() {
+  return new Intl.DateTimeFormat("es-PE", {
+    timeZone: "America/Lima", dateStyle: "short", timeStyle: "short"
+  }).format(new Date());
+}
+
+async function agregarLogoPDF(doc, selector, x, y, w, h) {
+  const img = $(selector);
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth * 3;
+  canvas.height = img.naturalHeight * 3;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const escala = Math.min(w / canvas.width, h / canvas.height);
+  const ancho = canvas.width * escala;
+  const alto = canvas.height * escala;
+  doc.addImage(canvas.toDataURL("image/png"), "PNG", x + (w - ancho) / 2, y + (h - alto) / 2, ancho, alto);
 }
 
 async function generarPDF() {
-if (documento) return documento;
-if (!window.jspdf) throw new Error("No se cargó el generador de PDF. Revise la conexión.");
+  if (!window.jspdf) throw new Error("No se pudo cargar el generador de PDF. Comprueba tu conexión a Internet.");
+  const emisionPDF = fechaHoraLima();
+  const doc = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a6", compress: true });
+  const ancho = 105, margen = 5, util = ancho - margen * 2;
+  let y = 5;
 
-const doc = new window.jspdf.jsPDF({unit: "mm", format: "a6", compress: true});
-const ancho = doc.internal.pageSize.getWidth() - 10;
-const limite = doc.internal.pageSize.getHeight() - 5;
-let y = 8;
+  function paginaSiNecesaria(alto) {
+    if (y + alto > 141) { doc.addPage("a6", "portrait"); y = 6; }
+  }
+  function texto(t, x, altura, tamano, negrita = false, alineacion) {
+    doc.setFont("helvetica", negrita ? "bold" : "normal");
+    doc.setFontSize(tamano);
+    doc.text(String(t || ""), x, altura, alineacion ? { align: alineacion } : {});
+  }
 
-function texto(contenido, x, alto, tamano, negrita = false) {
-doc.setFont("helvetica", negrita ? "bold" : "normal");
-doc.setFontSize(tamano);
-doc.text(contenido, x, alto);
+  const cabecera = [
+    ["RUC 20602556825", 7.4, true],
+    ["VITESSE LINE PERU S.A.C.", 7.1, true],
+    ["Calle Corbacho 205 · Cercado, Arequipa", 5.4, false],
+    ["971 191 146 / 927 193 056", 5.4, false],
+    ["reservas@remissearequipa.com", 5.0, false],
+    ["administracion@remissearequipa.com", 5.0, false]
+  ];
+  cabecera.forEach(([t, tam, negrita]) => { texto(t, margen, y, tam, negrita); y += 2.9; });
+  await agregarLogoPDF(doc, ".ticket-logo-box.sgs img", 66, 4, 15, 17);
+  await agregarLogoPDF(doc, ".ticket-logo-box.remisse img", 82, 4, 18, 17);
+  y += 1;
+  doc.setDrawColor(35); doc.setLineWidth(.45); doc.line(margen, y, ancho - margen, y); y += 5;
+  texto("BOLETA DE SERVICIO", margen, y, 9.2, true);
+  texto("N.º " + servicio.numeroBoleta, ancho - margen, y, 8.5, true, "right");
+  y += 4;
+
+  function seccion(encabezados, filas, proporciones, separarFilas = false) {
+    const cantidad = encabezados.length;
+    const anchos = proporciones ? proporciones.map(p => util * p) : Array(cantidad).fill(util / cantidad);
+    function dibujarFila(valores, esTitulo) {
+      doc.setFont("helvetica", esTitulo ? "bold" : "normal");
+      doc.setFontSize(esTitulo ? 5.8 : 6.5);
+      const grupos = valores.map((v, i) => doc.splitTextToSize(String(v ?? ""), anchos[i] - 3));
+      const lineas = Math.max(1, ...grupos.map(g => g.length));
+      const alto = Math.max(esTitulo ? 5.5 : 6.5, lineas * 2.8 + 2.8);
+      paginaSiNecesaria(alto);
+      let x = margen;
+      grupos.forEach((grupo, i) => {
+        if (esTitulo) { doc.setFillColor(237, 240, 242); doc.rect(x, y, anchos[i], alto, "FD"); }
+        else doc.rect(x, y, anchos[i], alto);
+        grupo.forEach((linea, j) => doc.text(linea, x + 1.4, y + 3 + j * 2.8));
+        x += anchos[i];
+      });
+      y += alto;
+    }
+    dibujarFila(encabezados, true);
+    filas.forEach((fila, indice) => {
+      if (separarFilas && indice > 0) y += .8;
+      dibujarFila(fila, false);
+    });
+    y += 1.1;
+  }
+
+  seccion(["Empresa", "Fecha de servicio", "Centro de costos"], [[
+    servicio.empresa, servicio.fechaServicio.split("-").reverse().join("/"), servicio.centroCostos
+  ]], [.34, .34, .32]);
+  seccion(["Lugar de origen", "Turno", "Horario del servicio"], [[
+    servicio.lugarOrigen, servicio.turno, servicio.horarioServicio
+  ]], [.32, .20, .48]);
+  seccion(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]], [.5, .5]);
+  seccion(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]], [.38, .62]);
+  seccion(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]), [.34, .66], true);
+  seccion(["Observaciones"], [[servicio.observaciones]]);
+  seccion(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]], [.25, .25, .25, .25]);
+  seccion(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", ""]], [.33, .34, .33]);
+  paginaSiNecesaria(11);
+  texto("Adjunte documentos probatorios de gastos cuando corresponda.", margen, y + 3, 5.4);
+  texto("Emitido el " + emisionPDF, ancho - margen, y + 7, 4.8, false, "right");
+  return doc;
 }
 
-const lineas = [
-"RUC 20602556825", "VITESSE LINE PERU S.A.C.",
-"Calle Corbacho 205 · Cercado, Arequipa", "971 191 146 / 927 193 056",
-"reservas@remissearequipa.com", "administracion@remissearequipa.com"
-];
-
-lineas.forEach((linea, i) => {
-texto(linea, 5, y, i === 0 ? 9 : 6.4, i < 2);
-y += 3;
-});
-
-for (const [selector, x, w, h] of [
-[".sgs img", 66, 11, 10],
-[".remisse img", 79, 21, 12]
-]) {
-const img = $(selector);
-try { await img.decode(); } catch { continue; }
-
-const escala = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-const iw = escala * img.naturalWidth;
-const ih = escala * img.naturalHeight;
-const canvas = document.createElement("canvas");
-canvas.width = Math.ceil(iw * 8);
-canvas.height = Math.ceil(ih * 8);
-
-const ctx = canvas.getContext("2d");
-ctx.fillStyle = "white";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-doc.addImage(
-canvas.toDataURL("image/jpeg", 0.85), "JPEG",
-x + (w - iw) / 2, 6 + (h - ih) / 2, iw, ih
-);
+async function obtenerPDFBase64(doc) {
+  const uri = doc.output("datauristring");
+  const separador = uri.indexOf(",");
+  if (separador < 0) throw new Error("No se pudo preparar el documento PDF.");
+  return uri.slice(separador + 1);
 }
 
-texto($("#tituloBoleta").textContent, 5, y + 2, 10, true);
-y += 5;
-
-for (const filas of tablas(servicio)) {
-filas.forEach((fila, indice) => {
-doc.setFont("helvetica", indice === 0 ? "bold" : "normal");
-doc.setFontSize(7.4);
-
-const w = ancho / fila.length;
-const grupos = fila.map(t => doc.splitTextToSize(t || " ", w - 2));
-const total = Math.max(1, ...grupos.map(g => g.length));
-let desde = 0;
-
-while (desde < total) {
-if (y + 5 > limite) { doc.addPage(); y = 5; }
-
-const n = Math.min(total - desde, Math.max(1, Math.floor((limite - y - 2) / 3)));
-
-grupos.forEach((grupo, j) => {
-const x = 5 + j * w;
-doc.rect(x, y, w, n * 3 + 2);
-grupo.slice(desde, desde + n).forEach((t, l) => {
-doc.text(t, x + 1, y + 3.3 + l * 3);
-});
-});
-
-y += n * 3 + 2;
-desde += n;
-}
-});
-y += 1;
+async function guardarPDF() {
+  const doc = await generarPDF();
+  doc.save("Boleta_" + servicio.numeroBoleta + ".pdf");
+  $("#estado").textContent = "PDF descargado en el dispositivo.";
 }
 
-if (y + 8 > limite) { doc.addPage(); y = 5; }
-
-texto("Adjunte documentos probatorios de gastos.", 5, y + 3, 6.5);
-texto($("#emision").textContent, 5, y + 7, 6);
-
-documento = doc;
-return doc;
+async function registrarServicio() {
+  if (ocupado) return;
+  ocupado = true;
+  $("#registrar").disabled = true;
+  $("#guardar").disabled = true;
+  $("#corregir").disabled = true;
+  $("#estado").textContent = "Registrando el servicio y guardando el PDF en SharePoint...";
+  try {
+    const doc = await generarPDF();
+    const pdfBase64 = await obtenerPDFBase64(doc);
+    const respuesta = await solicitar(ENDPOINTS.registrarServicio, { ...servicio, pdfBase64 }, false);
+    const resultado = desempaquetar(respuesta);
+    if (resultado?.ok === false || resultado?.success === false) {
+      throw new Error(resultado.error || resultado.mensaje || "No se pudo completar el registro.");
+    }
+    $("#numeroExito").textContent = "Boleta N.º " + servicio.numeroBoleta;
+    $("#estado").textContent = "";
+    $("#exito").showModal();
+  } catch (error) {
+    $("#estado").textContent = "No se completó la operación: " + error.message;
+    $("#registrar").disabled = false;
+    $("#guardar").disabled = false;
+    $("#corregir").disabled = false;
+  } finally {
+    ocupado = false;
+  }
 }
 
-async function tarea(accion) {
-if (ocupado) return;
-ocupado = true;
-form.inert = true;
-
-for (const boton of $("#revision").querySelectorAll("button")) boton.disabled = true;
-
-try {
-await accion();
-} catch (error) {
-$("#estado").textContent = error.message;
-} finally {
-ocupado = false;
-form.inert = false;
-$("#corregir").disabled = false;
-$("#guardar").disabled = false;
-}
-}
-
-form.onsubmit = evento => {
-evento.preventDefault();
-limites();
-validando = true;
-
-const fallo = marcar();
-if (fallo) {
-const [campo, mensaje] = fallo;
-devolverFoco = campo;
-campo.scrollIntoView({block: "center"});
-$("#mensaje").textContent = mensaje;
-$("#aviso").showModal();
-return;
-}
-
-servicio = leer();
-documento = null;
-$("#estado").textContent = "";
-revisarPantalla();
+form.onsubmit = async e => {
+  e.preventDefault();
+  if (ocupado) return;
+  limitesFecha();
+  validando = true;
+  const fallo = marcarErrores();
+  if (fallo) {
+    const [campo, mensaje] = fallo;
+    mostrarAviso(mensaje, campo);
+    campo?.scrollIntoView?.({ block: "center" });
+    return;
+  }
+  ocupado = true;
+  $("#revisar").disabled = true;
+  $("#estado").textContent = servicio?.numeroBoleta ? "Preparando la revisión del servicio..." : "Reservando el número correlativo de boleta...";
+  try {
+    const numeroExistente = servicio?.numeroBoleta || "";
+    const datos = leerServicio();
+    if (numeroExistente) datos.numeroBoleta = numeroExistente;
+    else datos.numeroBoleta = await reservarBoleta();
+    servicio = datos;
+    $("#estado").textContent = "";
+    cambiarPantallaRevision();
+  } catch (error) {
+    $("#estado").textContent = error.message;
+  } finally {
+    ocupado = false;
+    $("#revisar").disabled = false;
+  }
 };
 
 $("#corregir").onclick = () => {
-$("#revision").hidden = true;
-form.hidden = false;
-window.scrollTo(0, 0);
+  $("#revision").hidden = true;
+  form.hidden = false;
+  window.scrollTo(0, 0);
 };
 
-async function descargar() {
-const doc = await generarPDF();
-const nombre = "Servicio-" + numero + ".pdf";
-doc.save(nombre);
-$("#estado").textContent = "Descarga iniciada: " + nombre + ". Revise la carpeta Descargas de su dispositivo.";
-}
+$("#guardar").onclick = async () => {
+  if (ocupado) return;
+  ocupado = true;
+  $("#guardar").disabled = true;
+  try { await guardarPDF(); }
+  catch (error) { $("#estado").textContent = error.message; }
+  finally { ocupado = false; $("#guardar").disabled = false; }
+};
+$("#registrar").onclick = registrarServicio;
 
-$("#guardar").onclick = () => tarea(descargar);
+function nuevoServicio() {
+  $("#exito").close();
+  $("#revision").hidden = true;
+  form.hidden = false;
+  form.reset();
+  servicio = null;
+  validando = false;
+  $("#lista").replaceChildren();
+  agregarPasajero();
+  $("#estado").textContent = "";
+  $("#estadoDirecciones").textContent = "";
+  $("#papel").replaceChildren();
+  $("#emision").hidden = true;
+  $("#conductor").disabled = false;
+  $("#conductor").required = true;
+  $("#nombre").disabled = true;
+  $("#otro").disabled = true;
+  $("#cajaNombre").hidden = true;
+  $("#cajaOtro").hidden = true;
+  $("#centroCostos").value = "";
+  document.querySelectorAll(".hora").forEach(contenedor => {
+    const selects = [...contenedor.children];
+    selects[0].value = "";
+    selects[1].value = "00";
+    selects[2].value = "";
+  });
+  document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+  limitesFecha();
+  $("#fecha").value = $("#fecha").max;
+  $("#numeroBoleta").textContent = "";
+  window.scrollTo(0, 0);
+}
+$("#nuevoServicio").onclick = nuevoServicio;
 </script>
 </body>
 </html>
