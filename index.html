@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="es-PE">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#183649">
+<meta name="theme-color" content="#103957">
+
 <title>Registro de servicios | Remisse Arequipa</title>
 
 <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
 
 <style>
+
 :root {
-    --azul: #183649;
-    --azul-claro: #285478;
-    --verde: #17643e;
-    --amarillo: #fff5d2;
-    --rojo: #b42331;
-    --gris: #637381;
-    --borde: #c5cfd7;
-    --altura: 42px;
+    --azul: #103957;
+    --azul-boton: #12568b;
+    --verde: #078442;
+    --verde-oscuro: #056633;
+    --amarillo: #ffe477;
+    --amarillo-borde: #d5ae32;
+    --rojo: #c62636;
+    --rojo-fondo: #ffc9ce;
+    --gris: #536879;
+    --borde: #b0bec9;
+    --altura: 43px;
 }
 
 * {
@@ -30,34 +37,37 @@
 
 body {
     margin: 0;
-    background: #ffffff;
-    color: #1c3040;
+    background: #fff;
+    color: #172f43;
     font-family: "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
 header.principal {
-    background: #fff;
-    border-bottom: 1px solid #dce3e8;
+    background: white;
+    border-bottom: 2px solid #e1e7ed;
 }
 
 .encabezado {
-    width: min(790px, calc(100% - 28px));
+    width: min(800px, calc(100% - 28px));
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 15px;
-    padding: 16px 0;
+    padding: 17px 0;
 }
 
 .empresa-info h1 {
-    font-size: 17px;
     margin: 0 0 5px;
+    font-size: 18px;
     font-weight: 800;
     color: var(--azul);
 }
@@ -65,51 +75,51 @@ header.principal {
 .empresa-info p {
     margin: 3px 0;
     font-size: 12px;
-    color: #536777;
+    color: #435a6e;
 }
 
 .titulo-principal {
-    text-align: center;
-    font-size: 24px;
-    font-weight: 750;
-    letter-spacing: -.5px;
     margin: 0;
+    font-weight: 800;
+    font-size: 25px;
+    text-align: center;
     color: var(--azul);
+    letter-spacing: -.6px;
 }
 
 main {
-    width: min(790px, calc(100% - 28px));
+    width: min(800px, calc(100% - 28px));
     margin: 18px auto 40px;
 }
 
 .panel {
-    padding: 19px;
-    background: #fff;
-    border: 1px solid #dce3e8;
-    border-radius: 15px;
-    box-shadow: 0 5px 24px #1836490d;
+    background: white;
+    border: 1px solid #d6e0e8;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #15354c12;
+    padding: 20px;
 }
 
 fieldset {
     min-width: 0;
-    margin: 0 0 14px;
+    margin: 0 0 15px;
     padding: 12px 15px 15px;
-    border: 1px solid #71818d;
+    border: 1px solid #637a8b;
     border-radius: 10px;
 }
 
 legend {
-    padding: 0 7px;
-    font-size: 16px;
-    font-weight: 750;
     color: var(--azul);
+    font-size: 16px;
+    font-weight: 800;
+    padding: 0 8px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 15px;
     align-items: end;
+    gap: 12px 16px;
 }
 
 .grid-empresa {
@@ -120,7 +130,7 @@ legend {
     display: flex;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 12px 24px;
+    gap: 12px 25px;
 }
 
 .grid-detalle {
@@ -131,12 +141,13 @@ legend {
     grid-column: 1 / -1;
 }
 
-label, .etiqueta {
+label,
+.etiqueta {
     display: block;
     min-width: 0;
+    color: #203b50;
     font-size: 14px;
-    font-weight: 650;
-    color: #293f50;
+    font-weight: 700;
 }
 
 input:not([type="checkbox"]):not([type="radio"]),
@@ -150,8 +161,8 @@ output {
     padding: 9px 11px;
     border: 1px solid var(--borde);
     border-radius: 8px;
-    background: #fff;
-    color: #172d3d;
+    background: white;
+    color: #122e44;
     font-size: 16px;
     font-weight: 500;
     transition: border-color .15s, box-shadow .15s;
@@ -162,16 +173,18 @@ select {
     height: var(--altura);
 }
 
-input:required:not(:disabled):not([type="radio"]),
+input:required:not(:disabled):not([type="radio"]):not([type="checkbox"]),
 select:required,
 output.destino {
     background: var(--amarillo);
+    border-color: var(--amarillo-borde);
 }
 
 input:disabled,
 select:disabled {
-    background: #eef2f5 !important;
-    color: #76838e !important;
+    background: #e8edf2 !important;
+    color: #71818e !important;
+    border-color: #c3cdd5 !important;
     opacity: 1;
 }
 
@@ -179,13 +192,13 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #397da9;
-    box-shadow: 0 0 0 3px #397da91c;
+    border-color: #1875b8 !important;
+    box-shadow: 0 0 0 3px #1875b825;
 }
 
 textarea {
-    resize: vertical;
     min-height: 65px;
+    resize: vertical;
 }
 
 output {
@@ -195,38 +208,39 @@ output {
 }
 
 #conductor {
-    width: 100px;
-    text-align: center;
-    font-weight: 750;
+    width: 105px;
     font-size: 19px;
+    font-weight: 800;
     letter-spacing: 2px;
+    text-align: center;
 }
 
 #cajaNombre {
     flex: 1 1 230px;
-    max-width: 380px;
+    max-width: 400px;
 }
 
 .check {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    font-weight: 500;
+    gap: 9px;
+    min-height: var(--altura);
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     margin: 0;
     flex-shrink: 0;
-    accent-color: var(--azul);
+    accent-color: var(--azul-boton);
 }
 
 .turno {
     display: flex;
-    gap: 5px;
+    gap: 6px;
     margin-top: 5px;
 }
 
@@ -244,23 +258,25 @@ input[type="checkbox"] {
     display: grid;
     place-items: center;
     height: var(--altura);
-    min-width: 78px;
-    padding: 0 17px;
+    min-width: 80px;
+    padding: 0 18px;
     background: var(--amarillo);
-    border: 1px solid var(--borde);
+    border: 1px solid var(--amarillo-borde);
     border-radius: 8px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 750;
 }
 
 .turno input:checked + span {
-    background: var(--azul);
+    background: var(--azul-boton);
     color: white;
-    border-color: var(--azul);
+    border-color: var(--azul-boton);
+    box-shadow: 0 2px 6px #12568b25;
 }
 
 .turno input:focus-visible + span {
-    outline: 2px solid #397da9;
+    outline: 2px solid var(--azul-boton);
+    outline-offset: 2px;
 }
 
 .horario-general {
@@ -268,7 +284,7 @@ input[type="checkbox"] {
     grid-template-columns: .9fr 1.1fr;
     align-items: end;
     gap: 18px;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .horas-opcionales,
@@ -281,19 +297,20 @@ input[type="checkbox"] {
 
 .horas-opcionales label {
     font-size: 12px;
-    color: #536777;
-    font-weight: 600;
+    font-weight: 650;
+    color: var(--gris);
 }
 
 .horas-opcionales input {
     text-align: center;
     padding: 5px !important;
-    font-size: 14px !important;
+    font-size: 15px !important;
 }
 
 .hora-titulo {
     font-size: 14px;
-    font-weight: 750;
+    font-weight: 800;
+    color: var(--azul);
 }
 
 .hora {
@@ -305,29 +322,29 @@ input[type="checkbox"] {
 
 .hora label {
     font-size: 11px;
-    color: #627482;
-    font-weight: 600;
+    color: #576d7e;
+    font-weight: 650;
 }
 
 .hora select {
     appearance: none;
     -webkit-appearance: none;
-    text-align: center;
-    text-align-last: center;
     padding: 0;
     margin-top: 4px;
-    font-weight: 750;
+    text-align: center;
+    text-align-last: center;
+    font-weight: 800;
     font-size: 17px;
     font-variant-numeric: tabular-nums;
 }
 
 .pasajero {
-    padding: 7px 0;
+    padding: 6px 0;
 }
 
 .pasajero + .pasajero {
-    border-top: 1px solid #c8d3dc;
-    margin-top: 9px;
+    border-top: 1px solid #b3c3ce;
+    margin-top: 10px;
     padding-top: 14px;
 }
 
@@ -339,7 +356,7 @@ input[type="checkbox"] {
 }
 
 .dni {
-    font-weight: 700 !important;
+    font-weight: 750 !important;
     letter-spacing: .5px;
 }
 
@@ -354,89 +371,114 @@ input[type="checkbox"] {
 }
 
 button {
-    border: 1px solid #b8c5cf;
+    border: 1px solid #aabbc7;
     border-radius: 9px;
     background: #fff;
     color: var(--azul);
-    padding: 11px 18px;
-    min-height: 43px;
+    padding: 11px 19px;
+    min-height: 44px;
     cursor: pointer;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 750;
     transition: background .15s, box-shadow .15s;
 }
 
 button:hover:not(:disabled) {
-    box-shadow: 0 3px 9px #18364920;
+    box-shadow: 0 3px 10px #18364925;
 }
 
 button:disabled {
-    opacity: .55;
+    opacity: .6;
     cursor: wait;
 }
 
 .acciones {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-top: 13px;
+    align-items: center;
+    gap: 11px;
+    margin-top: 14px;
 }
 
 .btn-azul {
-    color: #fff;
-    background: var(--azul);
-    border-color: var(--azul);
+    background: var(--azul-boton);
+    color: white;
+    border-color: var(--azul-boton);
+}
+
+.btn-azul:hover:not(:disabled) {
+    background: #0c416c;
 }
 
 .btn-blanco {
-    color: #204f72;
-    background: #fff;
+    background: white;
+    color: var(--azul-boton);
+    border-color: #7e9db4;
 }
 
 .btn-rojo {
-    color: #912c38;
-    background: #fce9ec;
-    border-color: #e3aeb5;
+    background: #fbd0d5;
+    color: #a0182a;
+    border-color: #e08a95;
 }
 
 .btn-verde {
-    color: white;
     background: var(--verde);
     border-color: var(--verde);
-    min-width: 180px;
+    color: white;
     font-size: 18px;
-    padding: 13px 27px;
+    font-weight: 800;
+    min-width: 190px;
+    padding: 14px 27px;
+    box-shadow: 0 3px 9px #07844220;
+}
+
+.btn-verde:hover:not(:disabled) {
+    background: var(--verde-oscuro);
 }
 
 #revisar {
-    min-width: 190px;
+    min-width: 210px;
     font-size: 17px;
+}
+
+.acciones-registro {
+    display: grid;
+    grid-template-columns: .8fr 1.5fr;
+    gap: 12px;
+    max-width: 450px;
+    margin: 20px auto 0;
+}
+
+.acciones-registro button {
+    height: 53px;
+    min-width: 0;
 }
 
 .quitar {
     border: 0;
+    background: transparent;
     color: var(--rojo);
     padding: 5px 0;
-    min-height: 25px;
+    min-height: 26px;
     font-size: 13px;
 }
 
 .nota {
     text-align: center;
-    color: var(--gris);
+    color: #536879;
     font-size: 12px;
-    margin: 10px 0;
+    margin: 12px 0;
 }
 
 .estado {
     text-align: center;
+    color: #254b65;
     font-size: 14px;
-    font-weight: 500;
-    color: #36536a;
+    font-weight: 600;
     overflow-wrap: anywhere;
-    margin: 13px 0;
+    margin: 14px 0;
 }
 
 .estado:empty {
@@ -444,13 +486,14 @@ button:disabled {
 }
 
 .invalido {
-    background: #ffe2e3 !important;
-    border: 2px solid #c62c3b !important;
-    outline: 1px solid #c62c3b !important;
+    background: var(--rojo-fondo) !important;
+    border: 2px solid var(--rojo) !important;
+    outline: 1px solid var(--rojo) !important;
 }
 
 .turno.invalido span {
-    background: #ffe2e3;
+    background: var(--rojo-fondo);
+    border-color: var(--rojo);
 }
 
 #revision {
@@ -481,31 +524,32 @@ button:disabled {
 .logos {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: center;
     gap: 10px;
+    align-items: center;
 }
 
 .logos img {
-    display: block;
     width: 100%;
     height: 85px;
+    display: block;
     object-fit: contain;
 }
 
 .titulo-boleta {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    margin: 13px 0;
-    font-weight: 800;
+    margin: 14px 0;
     font-size: 21px;
+    font-weight: 800;
 }
 
 #numeroBoleta {
     text-align: right;
     font-size: 19px;
     white-space: nowrap;
+    color: var(--azul-boton);
 }
 
 #papel table {
@@ -518,7 +562,7 @@ button:disabled {
 
 #papel th,
 #papel td {
-    border: 1px solid #aebdc7;
+    border: 1px solid #96aab9;
     padding: 6px 8px;
     text-align: left;
     overflow-wrap: anywhere;
@@ -527,9 +571,9 @@ button:disabled {
 }
 
 #papel th {
-    background: #edf2f5;
-    color: #223b4c;
-    font-weight: 700;
+    background: #dce9f2;
+    color: #153b57;
+    font-weight: 750;
 }
 
 #papel td {
@@ -537,36 +581,52 @@ button:disabled {
 }
 
 #papel h3 {
-    margin: 12px 0 5px;
-    font-size: 15px;
+    margin: 13px 0 5px;
+    font-size: 16px;
+    color: var(--azul);
 }
 
 dialog {
     width: min(92vw, 440px);
+    background: white;
     border: 0;
-    border-radius: 16px;
-    padding: 24px;
+    border-radius: 17px;
+    padding: 26px;
     text-align: center;
     color: var(--azul);
-    box-shadow: 0 12px 45px #0003;
+    box-shadow: 0 15px 48px #0003;
 }
 
 dialog::backdrop {
-    background: #10202c75;
+    background: #10253885;
 }
 
 #exito h2 {
     color: var(--verde);
     font-size: 27px;
-    margin: 0 0 15px;
+    margin: 0 0 13px;
+    font-weight: 800;
+}
+
+#numeroExito {
+    font-size: 20px;
+    font-weight: 750;
 }
 
 #exito button {
     margin-top: 10px;
+    width: 100%;
+}
+
+#estadoDescarga {
+    font-size: 14px;
+    color: var(--gris);
+    line-height: 1.5;
 }
 
 @media (max-width: 680px) {
-    .encabezado, main {
+    .encabezado,
+    main {
         width: calc(100% - 18px);
     }
 
@@ -605,7 +665,8 @@ dialog::backdrop {
         font-size: 15px;
     }
 
-    label, .etiqueta {
+    label,
+    .etiqueta {
         font-size: 13px;
     }
 
@@ -636,20 +697,20 @@ dialog::backdrop {
 
     .horas-opcionales {
         width: 100%;
-        max-width: 330px;
+        max-width: 325px;
         margin: auto;
     }
 
     .horas-principales {
         width: 100%;
-        max-width: 380px;
+        max-width: 375px;
         margin: auto;
         gap: 12px;
     }
 
     .hora select {
         font-size: 16px;
-        height: 40px;
+        height: 41px;
     }
 
     .turno span {
@@ -676,8 +737,18 @@ dialog::backdrop {
         padding: 10px 12px;
     }
 
-    .btn-verde {
-        width: 100%;
+    .acciones-registro {
+        grid-template-columns: 1fr 1.5fr;
+        gap: 9px;
+    }
+
+    .acciones-registro button {
+        height: 51px;
+        padding: 10px 8px;
+    }
+
+    #registrar {
+        font-size: 17px;
     }
 
     .datos-boleta {
@@ -704,7 +775,8 @@ dialog::backdrop {
         font-size: 16px;
     }
 
-    #papel th, #papel td {
+    #papel th,
+    #papel td {
         font-size: 11px;
         padding: 5px;
     }
@@ -723,13 +795,17 @@ dialog::backdrop {
         font-size: 13px;
     }
 }
+
 </style>
+
 </head>
 
 <body>
 
 <header class="principal">
+
     <div class="encabezado">
+
         <div class="empresa-info">
             <h1>VITESSE LINE PERÚ S.A.C.</h1>
             <p><strong>RUC:</strong> 20602556825</p>
@@ -740,7 +816,9 @@ dialog::backdrop {
         <h2 class="titulo-principal">
             Registro de servicios
         </h2>
+
     </div>
+
 </header>
 
 <main>
@@ -748,16 +826,18 @@ dialog::backdrop {
 <form id="formulario" class="panel" novalidate>
 
     <fieldset>
+
         <legend>Datos del conductor</legend>
 
         <div class="grid-conductor">
 
             <label>
                 N.º de conductor
-                <input id="conductor"
-                       inputmode="numeric"
-                       autocomplete="off"
-                       required>
+                <input
+                    id="conductor"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required>
             </label>
 
             <label class="check">
@@ -771,9 +851,11 @@ dialog::backdrop {
             </label>
 
         </div>
+
     </fieldset>
 
     <fieldset>
+
         <legend>Datos de la empresa</legend>
 
         <div class="grid grid-empresa">
@@ -794,9 +876,11 @@ dialog::backdrop {
             </label>
 
         </div>
+
     </fieldset>
 
     <fieldset>
+
         <legend>Origen y horario del servicio</legend>
 
         <div class="grid">
@@ -807,22 +891,29 @@ dialog::backdrop {
             </label>
 
             <div class="etiqueta">
+
                 Turno
+
                 <div class="turno" id="turnos">
+
                     <label>
-                        <input type="radio"
-                               name="turno"
-                               value="Día">
+                        <input
+                            type="radio"
+                            name="turno"
+                            value="Día">
                         <span>Día</span>
                     </label>
 
                     <label>
-                        <input type="radio"
-                               name="turno"
-                               value="Noche">
+                        <input
+                            type="radio"
+                            name="turno"
+                            value="Noche">
                         <span>Noche</span>
                     </label>
+
                 </div>
+
             </div>
 
             <label class="full" id="cajaOtro" hidden>
@@ -867,38 +958,47 @@ dialog::backdrop {
     </fieldset>
 
     <fieldset>
+
         <legend>Datos de los pasajeros</legend>
 
         <div id="lista"></div>
 
         <div class="acciones">
 
-            <button type="button"
-                    class="btn-blanco"
-                    id="agregar">
+            <button
+                type="button"
+                class="btn-blanco"
+                id="agregar">
                 ＋ Agregar pasajero
             </button>
 
-            <button type="button"
-                    class="btn-azul"
-                    id="validarDirecciones">
+            <button
+                type="button"
+                class="btn-azul"
+                id="validarDirecciones">
                 Validar DNI y direcciones
             </button>
 
         </div>
 
-        <p class="estado"
-           id="estadoDirecciones"
-           role="status"></p>
+        <p
+            class="estado"
+            id="estadoDirecciones"
+            role="status">
+        </p>
 
     </fieldset>
 
     <fieldset>
+
         <legend>Observaciones</legend>
+
         <textarea id="observaciones" rows="2"></textarea>
+
     </fieldset>
 
     <fieldset>
+
         <legend>Detalle del servicio</legend>
 
         <div class="grid grid-detalle">
@@ -947,11 +1047,14 @@ dialog::backdrop {
     </p>
 
     <div class="acciones">
-        <button type="submit"
-                class="btn-azul"
-                id="revisar">
+
+        <button
+            type="submit"
+            class="btn-azul"
+            id="revisar">
             Revisar
         </button>
+
     </div>
 
 </form>
@@ -961,12 +1064,15 @@ dialog::backdrop {
     <div class="cabecera-boleta">
 
         <div class="datos-boleta">
+
             <strong>VITESSE LINE PERÚ S.A.C.</strong>
+
             RUC 20602556825<br>
             Calle Corbacho 205 · Cercado, Arequipa<br>
             971 191 146 / 927 193 056<br>
             reservas@remissearequipa.com<br>
             administracion@remissearequipa.com
+
         </div>
 
         <div class="logos">
@@ -977,8 +1083,11 @@ dialog::backdrop {
     </div>
 
     <div class="titulo-boleta">
+
         <span>Boleta de servicio</span>
+
         <span id="numeroBoleta"></span>
+
     </div>
 
     <div id="papel"></div>
@@ -987,23 +1096,19 @@ dialog::backdrop {
         Adjunte documentos probatorios de gastos cuando corresponda.
     </p>
 
-    <div class="acciones">
+    <div class="acciones-registro">
 
-        <button type="button"
-                class="btn-rojo"
-                id="corregir">
+        <button
+            type="button"
+            class="btn-rojo"
+            id="corregir">
             Corregir
         </button>
 
-        <button type="button"
-                class="btn-blanco"
-                id="guardar">
-            Guardar PDF
-        </button>
-
-        <button type="button"
-                class="btn-verde"
-                id="registrar">
+        <button
+            type="button"
+            class="btn-verde"
+            id="registrar">
             REGISTRAR
         </button>
 
@@ -1023,11 +1128,12 @@ dialog::backdrop {
 
             <label>
                 DNI
-                <input class="dni"
-                       maxlength="8"
-                       inputmode="numeric"
-                       autocomplete="off"
-                       required>
+                <input
+                    class="dni"
+                    maxlength="8"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    required>
             </label>
 
             <label>
@@ -1038,18 +1144,29 @@ dialog::backdrop {
         </div>
 
         <label class="check">
-            <input type="checkbox" class="cambiar">
+
+            <input
+                type="checkbox"
+                class="cambiar">
+
             La dirección del directorio no coincide
+
         </label>
 
         <label class="personal" hidden>
+
             Dirección de destino correcta
-            <input class="nueva"
-                   placeholder="Ingrese la dirección correcta"
-                   disabled>
+
+            <input
+                class="nueva"
+                placeholder="Ingrese la dirección correcta"
+                disabled>
+
         </label>
 
-        <button class="quitar" type="button">
+        <button
+            class="quitar"
+            type="button">
             Quitar pasajero
         </button>
 
@@ -1058,12 +1175,16 @@ dialog::backdrop {
 </template>
 
 <dialog id="aviso">
+
     <p id="mensaje"></p>
-    <button type="button"
-            class="btn-azul"
-            id="cerrarAviso">
+
+    <button
+        type="button"
+        class="btn-azul"
+        id="cerrarAviso">
         Entendido
     </button>
+
 </dialog>
 
 <dialog id="exito">
@@ -1072,27 +1193,34 @@ dialog::backdrop {
 
     <p id="numeroExito"></p>
 
-    <button type="button"
-            class="btn-blanco"
-            id="guardarExito">
-        Guardar PDF
+    <p id="estadoDescarga"></p>
+
+    <button
+        type="button"
+        class="btn-blanco"
+        id="guardarExito">
+        Volver a descargar PDF
     </button>
 
-    <button type="button"
-            class="btn-verde"
-            id="nuevoServicio">
+    <button
+        type="button"
+        class="btn-verde"
+        id="nuevoServicio">
         Registrar nuevo servicio
     </button>
 
 </dialog>
 
 <script>
+
 "use strict";
 
 const ENDPOINTS = {
-    consultarDirecciones: "PEGAR_URL_RA_01",
-    reservarBoleta: "PEGAR_URL_RA_02",
-    registrarServicio: "PEGAR_URL_RA_03"
+    consultarDirecciones: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/384ffec100324730b746ff7f97c28f1a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AN1Huy1nRDPNTpVtpmvz0BAXaGqg4sVRuv-ukx4UCZw",
+
+    reservarBoleta: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/f7b0587c8d1644e6a56f0d8437367a22/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=wccZPS05ghsfYz1V8i2fJdR8bpolsqBbviriWDW-OOI",
+
+    registrarServicio: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/eadc5b374ff14736913cf3c43ccdae45/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4SjVlg6oRUjz6l_NPkRsbNA048EYuCvwSeM7vP9oN2g"
 };
 
 const $ = selector => document.querySelector(selector);
@@ -1208,6 +1336,7 @@ function crearSelectoresHora(id) {
         }
 
         etiqueta.append(campo);
+
         contenedor.append(etiqueta);
     });
 }
@@ -1326,9 +1455,7 @@ function agregarPasajero() {
     }
 
     dni.oninput = () => {
-        dni.value = dni.value
-            .replace(/\D/g, "")
-            .slice(0, 8);
+        dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
 
         fila.dataset.direccion = "";
         fila.dataset.consultada = "false";
@@ -1442,12 +1569,6 @@ const esperar = ms =>
     new Promise(resolve => setTimeout(resolve, ms));
 
 async function solicitar(url, payload, permitirAsincrono = false) {
-    if (!url || !url.startsWith("https://")) {
-        throw new Error(
-            "Falta configurar el enlace de Power Automate."
-        );
-    }
-
     const respuesta = await fetch(url, {
         method: "POST",
         headers: {
@@ -1460,8 +1581,8 @@ async function solicitar(url, payload, permitirAsincrono = false) {
     if (respuesta.status === 202) {
         if (!permitirAsincrono) {
             throw new Error(
-                "La solicitud fue aceptada y continúa en proceso. " +
-                "Verifique el registro antes de volver a enviarla."
+                "La solicitud continúa en proceso. " +
+                "Verifique el registro antes de repetirla."
             );
         }
 
@@ -1469,8 +1590,7 @@ async function solicitar(url, payload, permitirAsincrono = false) {
 
         if (!ubicacion) {
             throw new Error(
-                "Power Automate aceptó la solicitud, pero no se " +
-                "recibió la dirección de seguimiento."
+                "No se recibió la dirección de seguimiento."
             );
         }
 
@@ -1517,8 +1637,7 @@ async function solicitar(url, payload, permitirAsincrono = false) {
         }
 
         throw new Error(
-            "La reserva sigue en proceso. " +
-            "Verifique el flujo antes de repetirla."
+            "La reserva sigue en proceso. Revise el flujo."
         );
     }
 
@@ -1627,7 +1746,7 @@ async function validarDirecciones() {
 
     if (new Set(dnis).size !== dnis.length) {
         $("#estadoDirecciones").textContent =
-            "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente.";
+            "Hay DNI repetidos en el servicio.";
 
         return;
     }
@@ -1724,7 +1843,6 @@ $("#validarDirecciones").onclick = validarDirecciones;
 
 function* errores() {
     if ($("#apoyo").checked) {
-
         if (
             !/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(
                 valor("nombre")
@@ -2420,7 +2538,6 @@ async function generarPDF() {
                 }
 
                 y += 3.7 * escala;
-
                 continue;
             }
 
@@ -2474,8 +2591,8 @@ async function generarPDF() {
                     lineas.forEach((grupo, i) => {
                         if (titulo) {
                             doc.setFillColor(
-                                236,
-                                241,
+                                224,
+                                235,
                                 244
                             );
                         }
@@ -2562,38 +2679,34 @@ function obtenerPDFBase64(doc) {
     return uri.slice(separador + 1);
 }
 
-async function guardarPDF() {
-    if (ocupado || !servicio) return;
-
-    ocupado = true;
-
-    $("#guardar").disabled = true;
-    $("#registrar").disabled = true;
-    $("#corregir").disabled = true;
+function descargarBoleta() {
+    if (!pdfRegistrado || !servicio) return;
 
     try {
-        const doc = pdfRegistrado || await generarPDF();
+        const enlace = document.createElement("a");
 
-        doc.save(
-            "Boleta_" +
-            servicio.numeroBoleta +
-            ".pdf"
-        );
+        enlace.href = pdfRegistrado.url;
 
-        $("#estado").textContent =
-            "PDF generado correctamente.";
+        enlace.download =
+            "Boleta_" + servicio.numeroBoleta + ".pdf";
 
-    } catch (error) {
-        $("#estado").textContent = error.message;
+        enlace.target = "_blank";
 
-    } finally {
-        ocupado = false;
+        enlace.rel = "noopener";
 
-        if (!pdfRegistrado) {
-            $("#guardar").disabled = false;
-            $("#registrar").disabled = false;
-            $("#corregir").disabled = false;
-        }
+        document.body.appendChild(enlace);
+
+        enlace.click();
+
+        enlace.remove();
+
+        $("#estadoDescarga").textContent =
+            "Descarga solicitada. Si no encuentra el archivo, " +
+            "pulse Volver a descargar PDF.";
+
+    } catch {
+        $("#estadoDescarga").textContent =
+            "Pulse Volver a descargar PDF para obtener su boleta.";
     }
 }
 
@@ -2603,16 +2716,34 @@ async function registrarServicio() {
     ocupado = true;
 
     $("#registrar").disabled = true;
-    $("#guardar").disabled = true;
     $("#corregir").disabled = true;
+
+    $("#registrar").textContent = "REGISTRANDO...";
 
     $("#estado").textContent =
         "Registrando el servicio y guardando el PDF...";
+
+    let urlTemporal = "";
 
     try {
         const doc = await generarPDF();
 
         const pdfBase64 = obtenerPDFBase64(doc);
+
+        const binario = atob(pdfBase64);
+
+        const bytes = new Uint8Array(binario.length);
+
+        for (let i = 0; i < binario.length; i++) {
+            bytes[i] = binario.charCodeAt(i);
+        }
+
+        const archivoPDF = new Blob(
+            [bytes],
+            { type: "application/pdf" }
+        );
+
+        urlTemporal = URL.createObjectURL(archivoPDF);
 
         const respuesta = await solicitar(
             ENDPOINTS.registrarServicio,
@@ -2646,7 +2777,9 @@ async function registrarServicio() {
             );
         }
 
-        pdfRegistrado = doc;
+        pdfRegistrado = {
+            url: urlTemporal
+        };
 
         $("#numeroExito").textContent =
             "Boleta N.º " + servicio.numeroBoleta;
@@ -2655,17 +2788,26 @@ async function registrarServicio() {
 
         $("#exito").showModal();
 
+        descargarBoleta();
+
     } catch (error) {
+        if (urlTemporal && !pdfRegistrado) {
+            URL.revokeObjectURL(urlTemporal);
+        }
+
         $("#estado").textContent =
             "No se completó la operación. " +
             error.message;
 
-        $("#registrar").disabled = false;
-        $("#guardar").disabled = false;
-        $("#corregir").disabled = false;
+        if (!pdfRegistrado) {
+            $("#registrar").disabled = false;
+            $("#corregir").disabled = false;
+        }
 
     } finally {
         ocupado = false;
+
+        $("#registrar").textContent = "REGISTRAR";
     }
 }
 
@@ -2747,11 +2889,9 @@ $("#corregir").onclick = () => {
     window.scrollTo(0, 0);
 };
 
-$("#guardar").onclick = guardarPDF;
-
-$("#guardarExito").onclick = guardarPDF;
-
 $("#registrar").onclick = registrarServicio;
+
+$("#guardarExito").onclick = descargarBoleta;
 
 $("#exito").addEventListener("cancel", evento => {
     evento.preventDefault();
@@ -2761,6 +2901,14 @@ function nuevoServicio() {
     if (ocupado) return;
 
     $("#exito").close();
+
+    if (pdfRegistrado?.url) {
+        const urlAnterior = pdfRegistrado.url;
+
+        setTimeout(() => {
+            URL.revokeObjectURL(urlAnterior);
+        }, 60000);
+    }
 
     $("#revision").hidden = true;
 
@@ -2782,6 +2930,8 @@ function nuevoServicio() {
     $("#estado").textContent = "";
 
     $("#estadoDirecciones").textContent = "";
+
+    $("#estadoDescarga").textContent = "";
 
     $("#papel").replaceChildren();
 
@@ -2816,10 +2966,11 @@ function nuevoServicio() {
         campo.removeAttribute("aria-invalid");
     });
 
-    $("#guardar").disabled = false;
-    $("#corregir").disabled = false;
     $("#registrar").disabled = false;
+    $("#corregir").disabled = false;
     $("#revisar").disabled = false;
+
+    $("#registrar").textContent = "REGISTRAR";
 
     limitesFecha();
 
