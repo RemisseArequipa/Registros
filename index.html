@@ -2,1041 +2,2835 @@
 <html lang="es-PE">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#183247">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183649">
 <title>Registro de servicios | Remisse Arequipa</title>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
+
 <style>
-:root{
-  --ink:#202b34;--muted:#65727d;--line:#d7dee4;--paper:#fff;--bg:#f2f5f7;
-  --navy:#183247;--gold:#c69b3b;--red:#8e2634;--blue:#1765a5;
-  --green:#176039;--bad:#a52d38;--bad-bg:#fff0f1;--soft-yellow:#fff7df;
+:root {
+    --azul: #183649;
+    --azul-claro: #285478;
+    --verde: #17643e;
+    --amarillo: #fff5d2;
+    --rojo: #b42331;
+    --gris: #637381;
+    --borde: #c5cfd7;
+    --altura: 42px;
 }
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.site-header{background:var(--paper);border-bottom:4px solid var(--gold)}
-.header-inner{width:min(1120px,calc(100% - 30px));margin:auto;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.company-mark{display:flex;align-items:center;gap:13px;min-width:0}
-.logo-box{width:112px;height:76px;display:flex;align-items:center;justify-content:center;flex:0 0 112px;overflow:hidden}
-.logo-box img{width:100%;height:100%;object-fit:contain;display:block}
-.logo-fallback{font-weight:800;color:var(--navy);font-size:19px;text-align:center}
-.logo-box.sgs .logo-fallback{width:70px;height:70px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#ad8a34;font-family:Georgia,serif;font-size:24px}
-.company-copy{min-width:0}
-.company-copy h1{margin:0 0 3px;font-size:clamp(18px,2.5vw,26px);line-height:1.15;color:var(--navy)}
-.company-copy p{margin:2px 0;color:var(--muted);font-size:12px}
-.page-title{margin:0;text-align:right;font-size:clamp(21px,2.8vw,30px);color:var(--navy)}
-.wrap{width:min(1000px,calc(100% - 28px));margin:22px auto 44px}
-.intro{margin:0 0 16px;color:var(--muted)}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #162b3a0b;padding:21px;min-width:0}
-fieldset{min-width:0;margin:0 0 17px;padding:15px;border:1px solid #aeb9c2;border-radius:9px}
-legend{padding:0 8px;color:var(--navy);font-weight:700;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px}
-.full{grid-column:1/-1}
-label,.field-title{display:block;min-width:0;font-size:14px;font-weight:700;color:#34424d}
-input,select,textarea,output{display:block;width:100%;min-width:0;margin-top:6px;padding:11px 12px;border:1px solid #aeb8c0;border-radius:6px;background:#fff;color:#1c252c;font:16px Arial,sans-serif}
-input,select{min-height:44px}
-textarea{resize:vertical;min-height:76px}
-input:disabled{background:#edf0f2;color:#737d85}
-input:required:enabled,select:required,output.required{background:var(--soft-yellow)}
-input:focus,select:focus,textarea:focus{outline:2px solid #4d87b2;outline-offset:1px}
-output{min-height:44px;overflow-wrap:anywhere;font-weight:400}
-.checkline{display:flex;align-items:center;gap:9px;margin:10px 0 0;font-weight:500}
-.checkline input{width:19px;height:19px;min-height:19px;margin:0;flex:none}
-.turno{display:flex;gap:12px;margin-top:6px}
-.turno label{position:relative;cursor:pointer}
-.turno input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px}
-.turno span{display:block;padding:11px 24px;border:1px solid #aeb8c0;border-radius:6px;background:#fff;color:#222;font-weight:700}
-.turno input:checked+span{background:#222;color:#fff;border-color:#222}
-.turno input:focus-visible+span{outline:2px solid var(--blue)}
-.hora{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:7px;margin-top:6px}
-.hora select{padding:10px 5px}
-.pasajero{padding:13px 0 11px}
-.pasajero+.pasajero{border-top:1px solid #c6cdd2;margin-top:10px}
-.par{display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.5fr);gap:13px}
-button{padding:11px 16px;border:1px solid #aeb8c0;border-radius:7px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;transition:filter .15s,transform .15s}
-button:hover:not(:disabled){filter:brightness(.96)}
-button:disabled{opacity:.55;cursor:wait}
-button.link{border:0;padding:7px 0;background:transparent;color:var(--blue)}
-.actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:11px;margin-top:15px}
-.red-button{background:var(--red);color:#fff;border-color:var(--red)}
-.green-button{background:var(--green);color:#fff;border-color:var(--green);padding:14px 27px;font-size:18px;min-width:170px}
-.primary-button{background:var(--navy);color:#fff;border-color:var(--navy)}
-.add-button{color:var(--blue);font-weight:800}
-.note{font-size:12px;text-align:center;color:var(--muted);margin:12px 0 0}
-.status{font-size:13px;text-align:center;overflow-wrap:anywhere;color:#45535e;margin:12px 0}
-.invalid{background:#ffe0df!important;border:2px solid #bd202b!important;outline:2px solid #bd202b}
-.invalid span{background:#ffe0df!important;border-color:#bd202b!important}
-.invalid{scroll-margin:80px}
-#revision{padding-bottom:24px}
-.ticket-header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #333;padding-bottom:11px}
-.ticket-company{min-width:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.ticket-company strong{display:block;font-size:17px}
-.ticket-logos{display:flex;align-items:center;gap:7px;flex:none}
-.ticket-logo-box{width:104px;height:68px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ticket-logo-box img{width:100%;height:100%;object-fit:contain}
-.ticket-logo-box .logo-fallback{font-size:15px}
-.ticket-logo-box.sgs .logo-fallback{width:62px;height:62px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#ad8a34;font-family:Georgia,serif;font-size:21px}
-#tituloBoleta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;font-size:22px;color:var(--navy)}
-#numeroBoleta{font-size:19px;text-align:right;white-space:nowrap}
-#papel table{width:100%;border-collapse:collapse;table-layout:fixed;margin:9px 0;font-size:13px}
-#papel th,#papel td{border:1px solid #555;padding:8px 7px;text-align:left;vertical-align:middle;overflow-wrap:anywhere;white-space:pre-wrap}
-#papel th{background:#edf0f2;font-weight:700;color:#25323b}
-#papel td{min-height:34px}
-.emision{text-align:right;font-size:10px;color:#555;margin-top:16px}
-dialog{width:min(92vw,460px);border:0;border-radius:12px;padding:24px;box-shadow:0 15px 45px #0003}
-dialog::backdrop{background:#0007}
-#exito{text-align:center}
-#exito h2{font-size:27px;color:var(--green);margin:0 0 12px}
-#exito p{font-size:15px}
-#exito button{margin-top:12px}
-@media(max-width:650px){
-  .header-inner{width:calc(100% - 22px);align-items:flex-start;gap:10px;flex-wrap:wrap;padding:13px 0}
-  .company-mark{gap:7px}.logo-box{width:76px;height:58px;flex-basis:76px}.logo-box.sgs .logo-fallback{width:54px;height:54px;font-size:19px}
-  .company-copy h1{font-size:16px}.company-copy p{font-size:10px}.page-title{width:100%;text-align:left;font-size:23px;margin:3px 0 0}
-  .wrap{width:calc(100% - 18px);margin:14px auto 30px}.panel{padding:13px}
-  fieldset{padding:11px;margin-bottom:13px}.grid{grid-template-columns:1fr;gap:12px}.full{grid-column:auto}
-  .par{grid-template-columns:minmax(100px,.8fr) minmax(0,1.5fr);gap:8px}
-  .ticket-header{align-items:flex-start}.ticket-company{font-size:9px}.ticket-company strong{font-size:13px}
-  .ticket-logo-box{width:67px;height:54px}.ticket-logo-box.sgs .logo-fallback{width:48px;height:48px;font-size:17px}
-  #tituloBoleta{font-size:19px}#numeroBoleta{font-size:16px}
-  #papel th,#papel td{padding:7px 5px;font-size:11px}
-  .green-button{width:100%}
+
+* {
+    box-sizing: border-box;
 }
-@media(max-width:370px){.par{grid-template-columns:1fr}.ticket-logo-box{width:58px}}
-body{background:#fff;color:#192e3b;font-family:system-ui,sans-serif}
-.site-header{border-bottom:1px solid #d7dfe4}
-.header-inner,.wrap{width:min(740px,calc(100% - 24px))}
-.header-inner{padding:12px 0}.company-copy h1{font-size:17px}.page-title{font-size:21px}
-.wrap{margin:14px auto 32px}.intro,.status:empty{display:none}
-.panel{padding:clamp(10px,2vw,20px);box-shadow:0 5px 24px #18324710}
-fieldset{padding:10px 13px 13px;margin-bottom:11px;border-color:#48535b}.grid{gap:9px 14px}
-input,select,textarea{padding:8px;min-height:40px;margin-top:3px}
-textarea{min-height:54px}.actions{margin-top:9px}
-#formulario fieldset:first-child .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-#formulario fieldset:first-child .full{grid-column:auto}
-.optional-times,.service-times{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:auto;align-items:end}
-.optional-times{max-width:330px;gap:12px}.optional-times label{font-size:12px;color:#54636f;text-align:center}
-.optional-times input{height:40px;min-width:0;max-width:100%;text-align:center}
-.service-times{max-width:425px;gap:18px;text-align:center}.hora{gap:3px;grid-template-columns:1fr 1fr 1.15fr;margin:3px 0 0}
-.hora label{color:#586873;font-size:11px;font-weight:500}
-.hora select{appearance:none;width:100%;padding:6px 0;text-align:center;text-align-last:center;min-height:40px}
-.hora select:invalid{color:#72777a}
-#papel td{height:34px}#papel h3{margin:14px 0 3px;font-size:15px}
-#corregir{background:#fae7e8;color:#842c36;border-color:#d79ba2}
-#guardar{background:white;color:#194668}
-#registrar{background:#176039;color:white}
-@media(max-width:650px){
-  .header-inner,.wrap{width:calc(100% - 16px)}.page-title{font-size:19px}
-  .panel{padding:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .full,.grid .full{grid-column:1/-1}
-  #formulario fieldset:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #formulario fieldset:first-child .full{grid-column:1/-1}
-  .turno{gap:4px}.turno span{padding:10px 8px}.service-times{gap:10px}
-  .hora select{font-size:16px}.field-title{font-size:13px}
-  .optional-times{gap:8px}.ticket-logo-box{width:clamp(49px,15vw,75px)}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #1c3040;
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+header.principal {
+    background: #fff;
+    border-bottom: 1px solid #dce3e8;
+}
+
+.encabezado {
+    width: min(790px, calc(100% - 28px));
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+}
+
+.empresa-info h1 {
+    font-size: 17px;
+    margin: 0 0 5px;
+    font-weight: 800;
+    color: var(--azul);
+}
+
+.empresa-info p {
+    margin: 3px 0;
+    font-size: 12px;
+    color: #536777;
+}
+
+.titulo-principal {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+    margin: 0;
+    color: var(--azul);
+}
+
+main {
+    width: min(790px, calc(100% - 28px));
+    margin: 18px auto 40px;
+}
+
+.panel {
+    padding: 19px;
+    background: #fff;
+    border: 1px solid #dce3e8;
+    border-radius: 15px;
+    box-shadow: 0 5px 24px #1836490d;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 14px;
+    padding: 12px 15px 15px;
+    border: 1px solid #71818d;
+    border-radius: 10px;
+}
+
+legend {
+    padding: 0 7px;
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--azul);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 15px;
+    align-items: end;
+}
+
+.grid-empresa {
+    grid-template-columns: 1.35fr 1fr .85fr;
+}
+
+.grid-conductor {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.grid-detalle {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label, .etiqueta {
+    display: block;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 650;
+    color: #293f50;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+output {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    padding: 9px 11px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #fff;
+    color: #172d3d;
+    font-size: 16px;
+    font-weight: 500;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+    height: var(--altura);
+}
+
+input:required:not(:disabled):not([type="radio"]),
+select:required,
+output.destino {
+    background: var(--amarillo);
+}
+
+input:disabled,
+select:disabled {
+    background: #eef2f5 !important;
+    color: #76838e !important;
+    opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #397da9;
+    box-shadow: 0 0 0 3px #397da91c;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 65px;
+}
+
+output {
+    min-height: var(--altura);
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+#conductor {
+    width: 100px;
+    text-align: center;
+    font-weight: 750;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+#cajaNombre {
+    flex: 1 1 230px;
+    max-width: 380px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--azul);
+}
+
+.turno {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.turno label {
+    cursor: pointer;
+    position: relative;
+}
+
+.turno input {
+    position: absolute;
+    opacity: 0;
+}
+
+.turno span {
+    display: grid;
+    place-items: center;
+    height: var(--altura);
+    min-width: 78px;
+    padding: 0 17px;
+    background: var(--amarillo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.turno input:checked + span {
+    background: var(--azul);
+    color: white;
+    border-color: var(--azul);
+}
+
+.turno input:focus-visible + span {
+    outline: 2px solid #397da9;
+}
+
+.horario-general {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: end;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.horas-opcionales,
+.horas-principales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    text-align: center;
+}
+
+.horas-opcionales label {
+    font-size: 12px;
+    color: #536777;
+    font-weight: 600;
+}
+
+.horas-opcionales input {
+    text-align: center;
+    padding: 5px !important;
+    font-size: 14px !important;
+}
+
+.hora-titulo {
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.hora {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.hora label {
+    font-size: 11px;
+    color: #627482;
+    font-weight: 600;
+}
+
+.hora select {
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: center;
+    text-align-last: center;
+    padding: 0;
+    margin-top: 4px;
+    font-weight: 750;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pasajero {
+    padding: 7px 0;
+}
+
+.pasajero + .pasajero {
+    border-top: 1px solid #c8d3dc;
+    margin-top: 9px;
+    padding-top: 14px;
+}
+
+.pasajero-grid {
+    display: grid;
+    grid-template-columns: 135px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.dni {
+    font-weight: 700 !important;
+    letter-spacing: .5px;
+}
+
+.pasajero .check {
+    min-height: 34px;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.personal {
+    margin-top: 7px;
+}
+
+button {
+    border: 1px solid #b8c5cf;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--azul);
+    padding: 11px 18px;
+    min-height: 43px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background .15s, box-shadow .15s;
+}
+
+button:hover:not(:disabled) {
+    box-shadow: 0 3px 9px #18364920;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.btn-azul {
+    color: #fff;
+    background: var(--azul);
+    border-color: var(--azul);
+}
+
+.btn-blanco {
+    color: #204f72;
+    background: #fff;
+}
+
+.btn-rojo {
+    color: #912c38;
+    background: #fce9ec;
+    border-color: #e3aeb5;
+}
+
+.btn-verde {
+    color: white;
+    background: var(--verde);
+    border-color: var(--verde);
+    min-width: 180px;
+    font-size: 18px;
+    padding: 13px 27px;
+}
+
+#revisar {
+    min-width: 190px;
+    font-size: 17px;
+}
+
+.quitar {
+    border: 0;
+    color: var(--rojo);
+    padding: 5px 0;
+    min-height: 25px;
+    font-size: 13px;
+}
+
+.nota {
+    text-align: center;
+    color: var(--gris);
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.estado {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #36536a;
+    overflow-wrap: anywhere;
+    margin: 13px 0;
+}
+
+.estado:empty {
+    display: none;
+}
+
+.invalido {
+    background: #ffe2e3 !important;
+    border: 2px solid #c62c3b !important;
+    outline: 1px solid #c62c3b !important;
+}
+
+.turno.invalido span {
+    background: #ffe2e3;
+}
+
+#revision {
+    max-width: 710px;
+    margin: auto;
+}
+
+.cabecera-boleta {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--azul);
+}
+
+.datos-boleta {
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.datos-boleta strong {
+    display: block;
+    font-size: 16px;
+}
+
+.logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.logos img {
+    display: block;
+    width: 100%;
+    height: 85px;
+    object-fit: contain;
+}
+
+.titulo-boleta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 13px 0;
+    font-weight: 800;
+    font-size: 21px;
+}
+
+#numeroBoleta {
+    text-align: right;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+#papel table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+#papel th,
+#papel td {
+    border: 1px solid #aebdc7;
+    padding: 6px 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+    white-space: pre-wrap;
+}
+
+#papel th {
+    background: #edf2f5;
+    color: #223b4c;
+    font-weight: 700;
+}
+
+#papel td {
+    height: 27px;
+}
+
+#papel h3 {
+    margin: 12px 0 5px;
+    font-size: 15px;
+}
+
+dialog {
+    width: min(92vw, 440px);
+    border: 0;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    color: var(--azul);
+    box-shadow: 0 12px 45px #0003;
+}
+
+dialog::backdrop {
+    background: #10202c75;
+}
+
+#exito h2 {
+    color: var(--verde);
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+#exito button {
+    margin-top: 10px;
+}
+
+@media (max-width: 680px) {
+    .encabezado, main {
+        width: calc(100% - 18px);
+    }
+
+    .encabezado {
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .empresa-info h1 {
+        font-size: 14px;
+    }
+
+    .empresa-info p {
+        font-size: 10px;
+    }
+
+    .titulo-principal {
+        font-size: 19px;
+    }
+
+    main {
+        margin-top: 10px;
+    }
+
+    .panel {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    fieldset {
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+
+    legend {
+        font-size: 15px;
+    }
+
+    label, .etiqueta {
+        font-size: 13px;
+    }
+
+    .grid {
+        gap: 10px 8px;
+    }
+
+    .grid-empresa {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-empresa label:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .grid-detalle {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-conductor {
+        gap: 12px 20px;
+    }
+
+    .horario-general {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .horas-opcionales {
+        width: 100%;
+        max-width: 330px;
+        margin: auto;
+    }
+
+    .horas-principales {
+        width: 100%;
+        max-width: 380px;
+        margin: auto;
+        gap: 12px;
+    }
+
+    .hora select {
+        font-size: 16px;
+        height: 40px;
+    }
+
+    .turno span {
+        min-width: 0;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .pasajero-grid {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .pasajero-grid input {
+        padding: 8px !important;
+    }
+
+    .acciones {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .btn-verde {
+        width: 100%;
+    }
+
+    .datos-boleta {
+        font-size: 9px;
+    }
+
+    .datos-boleta strong {
+        font-size: 12px;
+    }
+
+    .logos {
+        gap: 5px;
+    }
+
+    .logos img {
+        height: 58px;
+    }
+
+    .titulo-boleta {
+        font-size: 18px;
+    }
+
+    #numeroBoleta {
+        font-size: 16px;
+    }
+
+    #papel th, #papel td {
+        font-size: 11px;
+        padding: 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    .turno span {
+        padding: 0 7px;
+    }
+
+    .hora select {
+        font-size: 15px;
+    }
+
+    .hora-titulo {
+        font-size: 13px;
+    }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js" defer></script>
 </head>
+
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <div class="company-mark">
-      
-      <div class="company-copy">
-        <h1>VITESSE LINE PERÚ S.A.C.</h1>
-        <p><strong>RUC:</strong> 20602556825</p>
-        <p>Calle Corbacho 205 · Cercado, Arequipa</p>
-        <p>971 191 146 / 927 193 056</p>
-      </div>
+
+<header class="principal">
+    <div class="encabezado">
+        <div class="empresa-info">
+            <h1>VITESSE LINE PERÚ S.A.C.</h1>
+            <p><strong>RUC:</strong> 20602556825</p>
+            <p>Calle Corbacho 205 · Cercado, Arequipa</p>
+            <p>971 191 146 / 927 193 056</p>
+        </div>
+
+        <h2 class="titulo-principal">
+            Registro de servicios
+        </h2>
     </div>
-    <h2 class="page-title">Registro de servicios</h2>
-  </div>
 </header>
 
-<main class="wrap">
-  <p class="intro">Complete los datos del servicio y registre a cada pasajero. La dirección de destino se consulta en el directorio empresarial mediante el DNI.</p>
+<main>
 
-  <form id="formulario" class="panel" novalidate>
-    <fieldset>
-      <legend>Datos de la empresa</legend>
-      <div class="grid">
-        <label>Empresa
-          <select id="empresa" required></select>
-        </label>
-        <label>Fecha de servicio
-          <input id="fecha" type="date" required>
-        </label>
-        <label class="full">Centro de costos
-          <input id="centroCostos" disabled>
-        </label>
-      </div>
-    </fieldset>
+<form id="formulario" class="panel" novalidate>
 
     <fieldset>
-      <legend>Origen y horario del servicio</legend>
-      <div class="grid">
-        <label>Lugar de origen
-          <select id="origen" required></select>
-        </label>
-        <div class="field-title">Turno
-          <div class="turno">
-            <label><input name="turno" type="radio" value="Día" required><span>Día</span></label>
-            <label><input name="turno" type="radio" value="Noche"><span>Noche</span></label>
-          </div>
+        <legend>Datos del conductor</legend>
+
+        <div class="grid-conductor">
+
+            <label>
+                N.º de conductor
+                <input id="conductor"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       required>
+            </label>
+
+            <label class="check">
+                <input type="checkbox" id="apoyo">
+                Soy apoyo
+            </label>
+
+            <label id="cajaNombre" hidden>
+                Nombre del conductor de apoyo
+                <input id="nombre" disabled>
+            </label>
+
         </div>
-        <label class="full" id="cajaOtro" hidden>Dirección de origen
-          <input id="otro" disabled>
-        </label>
-        <div class="optional-times">
-        <label>Hora pactada o reserva
-          <input id="reserva" type="time">
-        </label>
-        <label>Llegada del móvil
-          <input id="llegada" type="time">
-        </label>
-        </div>
-        <div class="service-times">
-        <div class="field-title">Hora de inicio
-          <div id="inicio" class="hora"></div>
-        </div>
-        <div class="field-title">Hora de término
-          <div id="fin" class="hora"></div>
-        </div>
-        </div>
-      </div>
     </fieldset>
 
     <fieldset>
-      <legend>Datos del conductor</legend>
-      <div class="grid">
-        <label>N.º de conductor
-          <input id="conductor" maxlength="3" inputmode="numeric" autocomplete="off" required>
-        </label>
-        <label class="checkline">
-          <input id="apoyo" type="checkbox">Soy apoyo
-        </label>
-        <label class="full" id="cajaNombre" hidden>Nombre del conductor de apoyo
-          <input id="nombre" disabled>
-        </label>
-      </div>
+        <legend>Datos de la empresa</legend>
+
+        <div class="grid grid-empresa">
+
+            <label>
+                Empresa
+                <select id="empresa" required></select>
+            </label>
+
+            <label>
+                Fecha de servicio
+                <input type="date" id="fecha" required>
+            </label>
+
+            <label>
+                Centro de costos
+                <input id="centroCostos" disabled>
+            </label>
+
+        </div>
     </fieldset>
 
     <fieldset>
-      <legend>Datos de los pasajeros</legend>
-      <div id="lista"></div>
-      <button type="button" class="link add-button" id="agregar">＋ Agregar pasajero</button>
-      <div class="actions">
-        <button type="button" class="primary-button" id="validarDirecciones">Validar DNI y direcciones</button>
-      </div>
-      <p id="estadoDirecciones" class="status" role="status" aria-live="polite"></p>
+        <legend>Origen y horario del servicio</legend>
+
+        <div class="grid">
+
+            <label>
+                Lugar de origen
+                <select id="origen" required></select>
+            </label>
+
+            <div class="etiqueta">
+                Turno
+                <div class="turno" id="turnos">
+                    <label>
+                        <input type="radio"
+                               name="turno"
+                               value="Día">
+                        <span>Día</span>
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="turno"
+                               value="Noche">
+                        <span>Noche</span>
+                    </label>
+                </div>
+            </div>
+
+            <label class="full" id="cajaOtro" hidden>
+                Dirección de origen
+                <input id="otro" disabled>
+            </label>
+
+        </div>
+
+        <div class="horario-general">
+
+            <div class="horas-opcionales">
+
+                <label>
+                    Hora pactada o reserva
+                    <input type="time" id="reserva">
+                </label>
+
+                <label>
+                    Llegada del móvil
+                    <input type="time" id="llegada">
+                </label>
+
+            </div>
+
+            <div class="horas-principales">
+
+                <div class="hora-titulo">
+                    Hora de inicio
+                    <div class="hora" id="inicio"></div>
+                </div>
+
+                <div class="hora-titulo">
+                    Hora de término
+                    <div class="hora" id="fin"></div>
+                </div>
+
+            </div>
+
+        </div>
+
     </fieldset>
 
     <fieldset>
-      <legend>Observaciones</legend>
-      <textarea id="observaciones" rows="3"></textarea>
+        <legend>Datos de los pasajeros</legend>
+
+        <div id="lista"></div>
+
+        <div class="acciones">
+
+            <button type="button"
+                    class="btn-blanco"
+                    id="agregar">
+                ＋ Agregar pasajero
+            </button>
+
+            <button type="button"
+                    class="btn-azul"
+                    id="validarDirecciones">
+                Validar DNI y direcciones
+            </button>
+
+        </div>
+
+        <p class="estado"
+           id="estadoDirecciones"
+           role="status"></p>
+
     </fieldset>
 
     <fieldset>
-      <legend>Detalle del servicio</legend>
-      <div class="grid">
-        <label>Tarifa S/
-          <input id="tarifa" disabled>
-        </label>
-        <label>Tiempo de espera
-          <input id="espera">
-        </label>
-        <label>Peaje S/
-          <input id="peaje" inputmode="decimal">
-        </label>
-        <label>Total S/
-          <input id="total" disabled>
-        </label>
-        <label>V.º B.º
-          <input id="vb">
-        </label>
-        <label>Calidad del servicio
-          <input id="calidad" disabled>
-        </label>
-        <label class="full">Firma del usuario
-          <input id="firma" disabled>
-        </label>
-      </div>
+        <legend>Observaciones</legend>
+        <textarea id="observaciones" rows="2"></textarea>
     </fieldset>
 
-    <p class="note">Adjunte documentos probatorios de gastos cuando corresponda.</p>
-    <div class="actions">
-      <button type="submit" class="red-button" id="revisar">Revisar</button>
+    <fieldset>
+        <legend>Detalle del servicio</legend>
+
+        <div class="grid grid-detalle">
+
+            <label>
+                Tarifa S/
+                <input id="tarifa" disabled>
+            </label>
+
+            <label>
+                Tiempo de espera
+                <input id="espera">
+            </label>
+
+            <label>
+                Peaje S/
+                <input id="peaje" inputmode="decimal">
+            </label>
+
+            <label>
+                Total S/
+                <input id="total" disabled>
+            </label>
+
+            <label>
+                V.º B.º
+                <input id="vb">
+            </label>
+
+            <label>
+                Calidad del servicio
+                <input id="calidad" disabled>
+            </label>
+
+            <label class="full">
+                Firma del usuario
+                <input id="firma" disabled>
+            </label>
+
+        </div>
+
+    </fieldset>
+
+    <p class="nota">
+        Adjunte documentos probatorios de gastos cuando corresponda.
+    </p>
+
+    <div class="acciones">
+        <button type="submit"
+                class="btn-azul"
+                id="revisar">
+            Revisar
+        </button>
     </div>
-  </form>
 
-  <section id="revision" class="panel" hidden>
-    <header class="ticket-header">
-      <div class="ticket-company">
-        <strong>VITESSE LINE PERÚ S.A.C.</strong>
-        RUC 20602556825<br>
-        Calle Corbacho 205 · Cercado, Arequipa<br>
-        971 191 146 / 927 193 056<br>
-        reservas@remissearequipa.com<br>
-        administracion@remissearequipa.com
-      </div>
-      <div class="ticket-logos">
-        <div class="ticket-logo-box sgs">
-          <img src="./sgs" alt="SGS" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="logo-fallback" hidden>SGS</span>
-        </div>
-        <div class="ticket-logo-box remisse">
-          <img src="./logo" alt="Remisse Arequipa" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="logo-fallback" hidden>REMISSE</span>
-        </div>
-      </div>
-    </header>
+</form>
 
-    <div id="tituloBoleta">
-      <strong>Boleta de servicio</strong>
-      <strong id="numeroBoleta"></strong>
+<section id="revision" class="panel" hidden>
+
+    <div class="cabecera-boleta">
+
+        <div class="datos-boleta">
+            <strong>VITESSE LINE PERÚ S.A.C.</strong>
+            RUC 20602556825<br>
+            Calle Corbacho 205 · Cercado, Arequipa<br>
+            971 191 146 / 927 193 056<br>
+            reservas@remissearequipa.com<br>
+            administracion@remissearequipa.com
+        </div>
+
+        <div class="logos">
+            <img src="./sgs" id="logoSgs" alt="SGS">
+            <img src="./logo" id="logoRemisse" alt="Remisse Arequipa">
+        </div>
+
     </div>
+
+    <div class="titulo-boleta">
+        <span>Boleta de servicio</span>
+        <span id="numeroBoleta"></span>
+    </div>
+
     <div id="papel"></div>
-    <p class="note">Adjunte documentos probatorios de gastos cuando corresponda.</p>
-    <p id="emision" class="emision" hidden></p>
-    <div class="actions">
-      <button type="button" class="red-button" id="corregir">Corregir</button>
-      <button type="button" id="guardar">Guardar PDF</button>
-      <button type="button" class="green-button" id="registrar">REGISTRAR</button>
-    </div>
-  </section>
 
-  <p id="estado" class="status" role="status" aria-live="polite"></p>
+    <p class="nota">
+        Adjunte documentos probatorios de gastos cuando corresponda.
+    </p>
+
+    <div class="acciones">
+
+        <button type="button"
+                class="btn-rojo"
+                id="corregir">
+            Corregir
+        </button>
+
+        <button type="button"
+                class="btn-blanco"
+                id="guardar">
+            Guardar PDF
+        </button>
+
+        <button type="button"
+                class="btn-verde"
+                id="registrar">
+            REGISTRAR
+        </button>
+
+    </div>
+
+</section>
+
+<p class="estado" id="estado" role="status"></p>
+
 </main>
 
 <template id="modelo">
-  <div class="pasajero">
-    <div class="par">
-      <label>DNI
-        <input class="dni" maxlength="8" inputmode="numeric" autocomplete="off" required>
-      </label>
-      <label>Dirección destino
-        <output class="destino required"></output>
-      </label>
+
+    <div class="pasajero">
+
+        <div class="pasajero-grid">
+
+            <label>
+                DNI
+                <input class="dni"
+                       maxlength="8"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       required>
+            </label>
+
+            <label>
+                Dirección destino
+                <output class="destino"></output>
+            </label>
+
+        </div>
+
+        <label class="check">
+            <input type="checkbox" class="cambiar">
+            La dirección del directorio no coincide
+        </label>
+
+        <label class="personal" hidden>
+            Dirección de destino correcta
+            <input class="nueva"
+                   placeholder="Ingrese la dirección correcta"
+                   disabled>
+        </label>
+
+        <button class="quitar" type="button">
+            Quitar pasajero
+        </button>
+
     </div>
-    <label class="checkline">
-      <input class="cambiar" type="checkbox">La dirección del directorio no coincide
-    </label>
-    <label class="personal" hidden>Ingrese la dirección de destino correcta
-      <input class="nueva" placeholder="Escriba la dirección correcta" disabled>
-    </label>
-    <button type="button" class="link quitar">Quitar pasajero</button>
-  </div>
+
 </template>
 
 <dialog id="aviso">
-  <p id="mensaje"></p>
-  <button type="button" class="primary-button" id="cerrarAviso">Cerrar</button>
+    <p id="mensaje"></p>
+    <button type="button"
+            class="btn-azul"
+            id="cerrarAviso">
+        Entendido
+    </button>
 </dialog>
 
 <dialog id="exito">
-  <div id="exitoContenido">
+
     <h2>REGISTRADO EXITOSAMENTE</h2>
-    <p>El servicio fue registrado en Excel y el PDF fue guardado en SharePoint.</p>
+
     <p id="numeroExito"></p>
-    <button type="button" class="green-button" id="nuevoServicio">Registrar nuevo servicio</button>
-  </div>
+
+    <button type="button"
+            class="btn-blanco"
+            id="guardarExito">
+        Guardar PDF
+    </button>
+
+    <button type="button"
+            class="btn-verde"
+            id="nuevoServicio">
+        Registrar nuevo servicio
+    </button>
+
 </dialog>
 
 <script>
 "use strict";
 
 const ENDPOINTS = {
-  consultarDirecciones: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/384ffec100324730b746ff7f97c28f1a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AN1Huy1nRDPNTpVtpmvz0BAXaGqg4sVRuv-ukx4UCZw",
-  reservarBoleta: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/f7b0587c8d1644e6a56f0d8437367a22/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=wccZPS05ghsfYz1V8i2fJdR8bpolsqBbviriWDW-OOI",
-  registrarServicio: "https://defaulta728fadf02eb4833bad7f98d37132d.39.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/eadc5b374ff14736913cf3c43ccdae45/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=4SjVlg6oRUjz6l_NPkRsbNA048EYuCvwSeM7vP9oN2g"
+    consultarDirecciones: "PEGAR_URL_RA_01",
+    reservarBoleta: "PEGAR_URL_RA_02",
+    registrarServicio: "PEGAR_URL_RA_03"
 };
 
 const $ = selector => document.querySelector(selector);
+
 const form = $("#formulario");
-const valor = id => document.getElementById(id).value.trim();
+
+const valor = id =>
+    document.getElementById(id).value.trim();
+
 let servicio = null;
 let ocupado = false;
 let validando = false;
-let devolucion = null;
+let ultimoConductor = "";
+let devolverFoco = null;
+let pdfRegistrado = null;
 
-function opciones(campo, valores, etiqueta = "Seleccione") {
-  campo.add(new Option(etiqueta, ""));
-  valores.forEach(v => campo.add(new Option(v, v)));
+function opciones(campo, valores, etiqueta = "") {
+    campo.add(new Option(etiqueta, ""));
+
+    valores.forEach(valor => {
+        campo.add(new Option(valor, valor));
+    });
 }
 
 opciones($("#empresa"), [
-  "METSO", "BAMBAS", "ALS", "AUNA", "CIFARMA", "CONEXUS",
-  "EY-CONSULTORES", "EY-TANAKA", "EY- ASESORES EMPRESARIALES", "NEUMA"
+    "METSO",
+    "BAMBAS",
+    "ALS",
+    "AUNA",
+    "CIFARMA",
+    "CONEXUS",
+    "EY-CONSULTORES",
+    "EY-TANAKA",
+    "EY- ASESORES EMPRESARIALES",
+    "NEUMA"
 ], "Seleccione la empresa");
-opciones($("#origen"), ["METSO SACHACA", "METSO RIO SECO", "Otros"], "Seleccione el origen");
+
+opciones($("#origen"), [
+    "METSO SACHACA",
+    "METSO RIO SECO",
+    "Otros"
+], "Seleccione el origen");
 
 function fechaLima(fecha) {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Lima", year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(fecha);
+    const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Lima",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(fecha);
+
+    const extraer = tipo =>
+        partes.find(p => p.type === tipo).value;
+
+    return [
+        extraer("year"),
+        extraer("month"),
+        extraer("day")
+    ].join("-");
 }
 
 function limitesFecha() {
-  $("#fecha").min = fechaLima(new Date(Date.now() - 86400000));
-  $("#fecha").max = fechaLima(new Date());
+    $("#fecha").min = fechaLima(
+        new Date(Date.now() - 86400000)
+    );
+
+    $("#fecha").max = fechaLima(new Date());
 }
+
 limitesFecha();
+
 $("#fecha").value = $("#fecha").max;
 
 function crearSelectoresHora(id) {
-  const contenedor = document.getElementById(id);
-  const configuracion = [
-    ["hora", Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")), "hh"],
-    ["minuto", Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0")), "mm"],
-    ["periodo", ["AM", "PM"], "AM/PM"]
-  ];
-  configuracion.forEach(([tipo, valores, etiqueta]) => {
-    const campo = document.createElement("select");
-    campo.setAttribute("aria-label", tipo + " de " + id);
-    campo.required = true;
-    opciones(campo, valores, etiqueta);
-    if (tipo === "minuto") campo.value = "00";
-    const etiquetaCampo = document.createElement("label");
-    etiquetaCampo.textContent = {hora: "Hora", minuto: "Min", periodo: "AM/PM"}[tipo];
-    etiquetaCampo.append(campo);
-    contenedor.append(etiquetaCampo);
-  });
+    const contenedor = document.getElementById(id);
+
+    const configuracion = [
+        [
+            "Hora",
+            Array.from(
+                { length: 12 },
+                (_, i) => String(i + 1).padStart(2, "0")
+            )
+        ],
+        [
+            "Min",
+            Array.from(
+                { length: 60 },
+                (_, i) => String(i).padStart(2, "0")
+            )
+        ],
+        ["AM/PM", ["AM", "PM"]]
+    ];
+
+    configuracion.forEach(([titulo, valores], indice) => {
+        const etiqueta = document.createElement("label");
+
+        etiqueta.textContent = titulo;
+
+        const campo = document.createElement("select");
+
+        campo.required = true;
+
+        campo.setAttribute(
+            "aria-label",
+            titulo + " de " + id
+        );
+
+        opciones(campo, valores);
+
+        if (indice === 1) {
+            campo.value = "00";
+        }
+
+        etiqueta.append(campo);
+        contenedor.append(etiqueta);
+    });
 }
+
 crearSelectoresHora("inicio");
 crearSelectoresHora("fin");
 
 function activar(grupo, campo, activo) {
-  grupo.hidden = !activo;
-  campo.disabled = !activo;
-  campo.required = activo;
+    grupo.hidden = !activo;
+    campo.disabled = !activo;
+    campo.required = activo;
 }
 
 $("#origen").onchange = () => {
-  activar($("#cajaOtro"), $("#otro"), valor("origen") === "Otros");
+    activar(
+        $("#cajaOtro"),
+        $("#otro"),
+        valor("origen") === "Otros"
+    );
 };
 
 $("#apoyo").onchange = () => {
-  const activo = $("#apoyo").checked;
-  $("#conductor").disabled = activo;
-  $("#conductor").required = !activo;
-  if (activo) $("#conductor").value = "";
-  activar($("#cajaNombre"), $("#nombre"), activo);
+    const activo = $("#apoyo").checked;
+
+    $("#conductor").disabled = activo;
+    $("#conductor").required = !activo;
+
+    if (activo) {
+        $("#conductor").value = "";
+        ultimoConductor = "";
+    }
+
+    activar($("#cajaNombre"), $("#nombre"), activo);
 };
 
 const conductor = $("#conductor");
-let ultimoConductor = "";
+
 function admitirConductor(texto) {
-  return /^\d{0,3}$/.test(texto) && Number(texto) <= 120;
+    return /^\d{0,3}$/.test(texto) &&
+           Number(texto) <= 120;
 }
-conductor.removeAttribute("maxlength");
+
 conductor.addEventListener("beforeinput", evento => {
-  if (!evento.inputType.startsWith("insert") || evento.data == null) return;
-  const propuesta = conductor.value.slice(0, conductor.selectionStart) + evento.data +
-    conductor.value.slice(conductor.selectionEnd);
-  if (!admitirConductor(propuesta)) evento.preventDefault();
-});
-conductor.addEventListener("input", () => {
-  if (admitirConductor(conductor.value)) ultimoConductor = conductor.value;
-  else conductor.value = ultimoConductor;
-});
-conductor.addEventListener("focus", () => { ultimoConductor = conductor.value; });
-conductor.addEventListener("blur", () => {
-  if (Number(conductor.value) > 0 && admitirConductor(conductor.value)) {
-    conductor.value = conductor.value.padStart(3, "0");
-  } else conductor.value = "";
-  ultimoConductor = conductor.value;
+    if (!evento.inputType.startsWith("insert")) return;
+
+    if (evento.data === null) return;
+
+    const propuesta =
+        conductor.value.slice(0, conductor.selectionStart) +
+        evento.data +
+        conductor.value.slice(conductor.selectionEnd);
+
+    if (!admitirConductor(propuesta)) {
+        evento.preventDefault();
+    }
 });
 
-function pintarPasajeros() {
-  const filas = [...$("#lista").children];
-  $("#agregar").hidden = filas.length >= 4;
-  filas.forEach(f => f.querySelector(".quitar").hidden = filas.length === 1);
+conductor.addEventListener("input", () => {
+    if (admitirConductor(conductor.value)) {
+        ultimoConductor = conductor.value;
+    } else {
+        conductor.value = ultimoConductor;
+    }
+});
+
+conductor.addEventListener("focus", () => {
+    ultimoConductor = conductor.value;
+});
+
+conductor.addEventListener("blur", () => {
+    const numero = Number(conductor.value);
+
+    if (numero >= 1 && numero <= 120) {
+        conductor.value = String(numero).padStart(3, "0");
+    } else {
+        conductor.value = "";
+    }
+
+    ultimoConductor = conductor.value;
+});
+
+function actualizarPasajeros() {
+    const filas = [...$("#lista").children];
+
+    $("#agregar").hidden = filas.length >= 4;
+
+    filas.forEach(fila => {
+        fila.querySelector(".quitar").hidden =
+            filas.length === 1;
+    });
 }
 
 function agregarPasajero() {
-  if ($("#lista").children.length >= 4) return;
-  const fila = $("#modelo").content.firstElementChild.cloneNode(true);
-  fila.dataset.direccion = "";
-  fila.dataset.consultada = "false";
-  const dni = fila.querySelector(".dni");
-  const cambiar = fila.querySelector(".cambiar");
-  const nueva = fila.querySelector(".nueva");
-  const personal = fila.querySelector(".personal");
-  const destino = fila.querySelector(".destino");
+    if (ocupado || $("#lista").children.length >= 4) return;
 
-  function actualizarDestino() {
-    destino.value = cambiar.checked ? nueva.value : (fila.dataset.direccion || "");
-    if (validando) marcarErrores();
-  }
+    const fila = $("#modelo")
+        .content
+        .firstElementChild
+        .cloneNode(true);
 
-  dni.oninput = () => {
-    dni.value = dni.value.replace(/\D/g, "").slice(0, 8);
-    fila.dataset.direccion = "";
-    fila.dataset.consultada = "false";
-    cambiar.checked = false;
-    nueva.value = "";
-    activar(personal, nueva, false);
-    actualizarDestino();
-  };
-  dni.onblur = () => {
-    if (/^\d{1,7}$/.test(dni.value)) dni.value = dni.value.padStart(8, "0");
-  };
-  cambiar.onchange = () => {
-    activar(personal, nueva, cambiar.checked);
-    actualizarDestino();
-  };
-  nueva.oninput = () => {
-    const posicion = nueva.selectionStart;
-    nueva.value = nueva.value.toLocaleUpperCase("es-PE");
-    nueva.setSelectionRange(posicion, posicion);
-    actualizarDestino();
-  };
-  fila.querySelector(".quitar").onclick = () => {
-    fila.remove();
-    pintarPasajeros();
-    if (validando) marcarErrores();
-  };
-  $("#lista").append(fila);
-  pintarPasajeros();
-}
-$("#agregar").onclick = agregarPasajero;
-agregarPasajero();
-
-function desempaquetar(data) {
-  let actual = data;
-  for (let i = 0; i < 8; i++) {
-    if (typeof actual === "string") {
-      try { actual = JSON.parse(actual); continue; }
-      catch { return actual; }
-    }
-    if (actual && typeof actual === "object" && !Array.isArray(actual)) {
-      if (actual.result !== undefined) { actual = actual.result; continue; }
-      if (actual.body !== undefined) { actual = actual.body; continue; }
-      if (actual.outputs?.body !== undefined) { actual = actual.outputs.body; continue; }
-    }
-    break;
-  }
-  return actual;
-}
-
-async function leerRespuesta(respuesta) {
-  const texto = await respuesta.text();
-  if (!texto) return null;
-  try { return JSON.parse(texto); }
-  catch { return texto; }
-}
-
-const esperar = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-async function solicitar(url, payload, permitirAsincrono = false) {
-  if (!url) throw new Error("No está configurada la dirección del flujo de Power Automate.");
-  const respuesta = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify(payload)
-  });
-
-  if (respuesta.status === 202) {
-    if (!permitirAsincrono) {
-      throw new Error("El flujo respondió 202. Revisa que la respuesta asincrónica esté activada únicamente en RA_02_ReservarBoleta.");
-    }
-    const ubicacion = respuesta.headers.get("location") || respuesta.headers.get("Location");
-    if (!ubicacion) {
-      throw new Error("RA_02 aceptó la solicitud, pero el navegador no pudo leer la dirección de seguimiento (Location). Revisa la respuesta asincrónica y sus encabezados.");
-    }
-    const seguimiento = new URL(ubicacion, respuesta.url || url).toString();
-    for (let intento = 0; intento < 60; intento++) {
-      await esperar(2000);
-      const consulta = await fetch(seguimiento, {
-        method: "GET", headers: { "Accept": "application/json" }, cache: "no-store"
-      });
-      if (consulta.status === 202) continue;
-      const contenido = desempaquetar(await leerRespuesta(consulta));
-      if (!consulta.ok) {
-        throw new Error("No se pudo consultar el resultado de RA_02. Código HTTP " + consulta.status + ".");
-      }
-      if (contenido?.ok === false || contenido?.success === false) {
-        throw new Error(contenido.error || contenido.mensaje || "RA_02 no pudo reservar el número de boleta.");
-      }
-      return contenido;
-    }
-    throw new Error("RA_02 sigue procesando la reserva después de dos minutos. No vuelvas a pulsar Revisar hasta verificar el resultado del flujo.");
-  }
-
-  const contenido = desempaquetar(await leerRespuesta(respuesta));
-  if (!respuesta.ok) {
-    const detalle = typeof contenido === "string" ? contenido : JSON.stringify(contenido || {});
-    throw new Error("Power Automate respondió HTTP " + respuesta.status + ". " + detalle);
-  }
-  if (contenido?.ok === false || contenido?.success === false) {
-    throw new Error(contenido.error || contenido.mensaje || "El flujo no pudo completar la operación.");
-  }
-  return contenido;
-}
-
-function obtenerResultadosDirecciones(data) {
-  const resultado = desempaquetar(data);
-  if (resultado?.ok === false) throw new Error(resultado.error || "No se pudo consultar el directorio.");
-  const lista = Array.isArray(resultado) ? resultado : (resultado?.resultados || resultado?.direcciones || []);
-  const mapa = {};
-  if (Array.isArray(lista)) {
-    lista.forEach(item => {
-      if (!item || typeof item !== "object") return;
-      const dni = String(item.dni ?? item.DNI ?? "").replace(/\D/g, "").padStart(8, "0");
-      if (dni.length === 8) {
-        mapa[dni] = {
-          direccion: String(item.direccion ?? item.Direccion ?? "").trim(),
-          encontrado: item.encontrado === true,
-          mensaje: String(item.mensaje ?? "").trim()
-        };
-      }
-    });
-  }
-  return mapa;
-}
-
-async function validarDirecciones() {
-  if (ocupado) return;
-  const filas = [...$("#lista").children];
-  if (!filas.length) return;
-  const dnis = [];
-  for (let i = 0; i < filas.length; i++) {
-    const campo = filas[i].querySelector(".dni");
-    campo.value = campo.value.replace(/\D/g, "");
-    if (/^\d{1,7}$/.test(campo.value)) campo.value = campo.value.padStart(8, "0");
-    if (!/^\d{8}$/.test(campo.value)) {
-      campo.classList.add("invalid");
-      campo.scrollIntoView({ block: "center" });
-      campo.focus();
-      $("#estadoDirecciones").textContent = "Complete los ocho dígitos del DNI del pasajero " + (i + 1) + ".";
-      return;
-    }
-    dnis.push(campo.value);
-  }
-  if (new Set(dnis).size !== dnis.length) {
-    $("#estadoDirecciones").textContent = "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente.";
-    return;
-  }
-
-  ocupado = true;
-  $("#validarDirecciones").disabled = true;
-  $("#estadoDirecciones").textContent = "Consultando el directorio de trabajadores...";
-  try {
-    const respuesta = await solicitar(ENDPOINTS.consultarDirecciones, { dnis });
-    const direcciones = obtenerResultadosDirecciones(respuesta);
-    let encontrados = 0;
-    const pendientes = [];
-    filas.forEach((fila, indice) => {
-      const dni = dnis[indice];
-      const dato = direcciones[dni] || { direccion: "", encontrado: false, mensaje: "DNI no encontrado." };
-      fila.dataset.consultada = "true";
-      fila.dataset.direccion = dato.encontrado ? dato.direccion : "";
-      fila.querySelector(".destino").value = dato.encontrado ? dato.direccion : "";
-      if (dato.encontrado && dato.direccion) encontrados++;
-      else pendientes.push("pasajero " + (indice + 1) + ": " + (dato.mensaje || "dirección pendiente"));
-    });
-    $("#estadoDirecciones").textContent = encontrados + " de " + filas.length + " direcciones encontradas." +
-      (pendientes.length ? " Complete manualmente las direcciones pendientes marcando «La dirección del directorio no coincide». " + pendientes.join("; ") : " Puede continuar con Revisar.");
-  } catch (error) {
-    $("#estadoDirecciones").textContent = error.message;
-  } finally {
-    ocupado = false;
-    $("#validarDirecciones").disabled = false;
-    if (validando) marcarErrores();
-  }
-}
-$("#validarDirecciones").onclick = validarDirecciones;
-
-function* errores() {
-  if (!valor("empresa")) yield [$("#empresa"), "Seleccione la empresa."];
-  if (!$("#fecha").value || !$("#fecha").validity.valid) yield [$("#fecha"), "Seleccione la fecha de hoy o de ayer."];
-  if (!valor("origen")) yield [$("#origen"), "Seleccione el lugar de origen."];
-  if (valor("origen") === "Otros" && !valor("otro")) yield [$("#otro"), "Ingrese la dirección de origen."];
-  if (!document.querySelector('input[name="turno"]:checked')) yield [document.querySelector('input[name="turno"]'), "Seleccione el turno."];
-  for (const campo of document.querySelectorAll(".hora select")) {
-    if (!campo.value) yield [campo, "Complete la hora de inicio y término."];
-  }
-  if ($( "#apoyo" ).checked) {
-    if (!/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(valor("nombre"))) {
-      yield [$("#nombre"), "Ingrese el nombre completo del conductor de apoyo."];
-    }
-  } else {
-    const numero = Number(valor("conductor"));
-    if (!(Number.isInteger(numero) && numero >= 1 && numero <= 120)) {
-      yield [$("#conductor"), "Ingrese un número de conductor entre 001 y 120."];
-    }
-  }
-  const filas = [...$("#lista").children];
-  if (!filas.length) yield [$("#agregar"), "Agregue al menos un pasajero."];
-  const dnis = [];
-  for (let i = 0; i < filas.length; i++) {
-    const fila = filas[i];
     const dni = fila.querySelector(".dni");
     const cambiar = fila.querySelector(".cambiar");
     const nueva = fila.querySelector(".nueva");
-    if (!/^\d{8}$/.test(dni.value)) yield [dni, "El DNI del pasajero " + (i + 1) + " debe tener ocho dígitos."];
-    dnis.push(dni.value);
-    if (cambiar.checked && !nueva.value.trim()) {
-      yield [nueva, "Ingrese la dirección correcta del pasajero " + (i + 1) + "."];
-    } else if (!cambiar.checked && !fila.dataset.direccion) {
-      yield [fila.querySelector(".destino"), "No hay dirección validada para el pasajero " + (i + 1) + ". Consulte el directorio o marque que la dirección no coincide para ingresarla manualmente."];
+    const personal = fila.querySelector(".personal");
+    const destino = fila.querySelector(".destino");
+
+    fila.dataset.direccion = "";
+    fila.dataset.consultada = "false";
+
+    function actualizarDestino() {
+        destino.value = cambiar.checked
+            ? nueva.value
+            : fila.dataset.direccion;
+
+        if (validando) marcarErrores();
     }
-  }
-  if (new Set(dnis).size !== dnis.length) yield [$("#lista"), "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente."];
+
+    dni.oninput = () => {
+        dni.value = dni.value
+            .replace(/\D/g, "")
+            .slice(0, 8);
+
+        fila.dataset.direccion = "";
+        fila.dataset.consultada = "false";
+
+        cambiar.checked = false;
+        nueva.value = "";
+
+        activar(personal, nueva, false);
+
+        actualizarDestino();
+
+        $("#estadoDirecciones").textContent = "";
+    };
+
+    dni.onblur = () => {
+        if (/^\d{1,7}$/.test(dni.value)) {
+            dni.value = dni.value.padStart(8, "0");
+        }
+    };
+
+    cambiar.onchange = () => {
+        activar(personal, nueva, cambiar.checked);
+
+        actualizarDestino();
+    };
+
+    nueva.oninput = () => {
+        const posicion = nueva.selectionStart;
+
+        nueva.value = nueva.value.toLocaleUpperCase("es-PE");
+
+        nueva.setSelectionRange(posicion, posicion);
+
+        actualizarDestino();
+    };
+
+    fila.querySelector(".quitar").onclick = () => {
+        if (ocupado) return;
+
+        fila.remove();
+
+        actualizarPasajeros();
+
+        $("#estadoDirecciones").textContent = "";
+
+        if (validando) marcarErrores();
+    };
+
+    $("#lista").append(fila);
+
+    actualizarPasajeros();
+}
+
+$("#agregar").onclick = agregarPasajero;
+
+agregarPasajero();
+
+function desempaquetar(data) {
+    let actual = data;
+
+    for (let i = 0; i < 8; i++) {
+        if (typeof actual === "string") {
+            try {
+                actual = JSON.parse(actual);
+                continue;
+            } catch {
+                return actual;
+            }
+        }
+
+        if (
+            actual &&
+            typeof actual === "object" &&
+            !Array.isArray(actual)
+        ) {
+            if (actual.result !== undefined) {
+                actual = actual.result;
+                continue;
+            }
+
+            if (actual.body !== undefined) {
+                actual = actual.body;
+                continue;
+            }
+
+            if (actual.outputs?.body !== undefined) {
+                actual = actual.outputs.body;
+                continue;
+            }
+        }
+
+        break;
+    }
+
+    return actual;
+}
+
+async function leerRespuesta(respuesta) {
+    const texto = await respuesta.text();
+
+    if (!texto) return null;
+
+    try {
+        return JSON.parse(texto);
+    } catch {
+        return texto;
+    }
+}
+
+const esperar = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
+
+async function solicitar(url, payload, permitirAsincrono = false) {
+    if (!url || !url.startsWith("https://")) {
+        throw new Error(
+            "Falta configurar el enlace de Power Automate."
+        );
+    }
+
+    const respuesta = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (respuesta.status === 202) {
+        if (!permitirAsincrono) {
+            throw new Error(
+                "La solicitud fue aceptada y continúa en proceso. " +
+                "Verifique el registro antes de volver a enviarla."
+            );
+        }
+
+        const ubicacion = respuesta.headers.get("Location");
+
+        if (!ubicacion) {
+            throw new Error(
+                "Power Automate aceptó la solicitud, pero no se " +
+                "recibió la dirección de seguimiento."
+            );
+        }
+
+        const seguimiento = new URL(
+            ubicacion,
+            respuesta.url || url
+        ).toString();
+
+        for (let intento = 0; intento < 60; intento++) {
+            await esperar(2000);
+
+            const consulta = await fetch(seguimiento, {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                cache: "no-store"
+            });
+
+            if (consulta.status === 202) continue;
+
+            const contenido = desempaquetar(
+                await leerRespuesta(consulta)
+            );
+
+            if (!consulta.ok) {
+                throw new Error(
+                    "Error de seguimiento HTTP " + consulta.status
+                );
+            }
+
+            if (
+                contenido?.ok === false ||
+                contenido?.success === false
+            ) {
+                throw new Error(
+                    contenido.error ||
+                    contenido.mensaje ||
+                    "No se completó la operación."
+                );
+            }
+
+            return contenido;
+        }
+
+        throw new Error(
+            "La reserva sigue en proceso. " +
+            "Verifique el flujo antes de repetirla."
+        );
+    }
+
+    const contenido = desempaquetar(
+        await leerRespuesta(respuesta)
+    );
+
+    if (!respuesta.ok) {
+        throw new Error(
+            "Power Automate respondió HTTP " +
+            respuesta.status +
+            ". " +
+            (
+                contenido?.error?.message ||
+                contenido?.mensaje ||
+                ""
+            )
+        );
+    }
+
+    if (
+        contenido?.ok === false ||
+        contenido?.success === false
+    ) {
+        throw new Error(
+            contenido.error ||
+            contenido.mensaje ||
+            "No se pudo completar la operación."
+        );
+    }
+
+    return contenido;
+}
+
+function obtenerResultadosDirecciones(data) {
+    const resultado = desempaquetar(data);
+
+    const lista = Array.isArray(resultado)
+        ? resultado
+        : resultado?.resultados ||
+          resultado?.direcciones ||
+          [];
+
+    const mapa = {};
+
+    if (Array.isArray(lista)) {
+        lista.forEach(item => {
+            if (!item || typeof item !== "object") return;
+
+            const dni = String(item.dni ?? item.DNI ?? "")
+                .replace(/\D/g, "")
+                .padStart(8, "0");
+
+            if (dni.length === 8) {
+                mapa[dni] = {
+                    direccion: String(
+                        item.direccion ?? item.Direccion ?? ""
+                    ).trim(),
+
+                    encontrado: item.encontrado === true,
+
+                    mensaje: String(
+                        item.mensaje ?? ""
+                    ).trim()
+                };
+            }
+        });
+    }
+
+    return mapa;
+}
+
+async function validarDirecciones() {
+    if (ocupado) return;
+
+    const filas = [...$("#lista").children];
+
+    const dnis = [];
+
+    for (let i = 0; i < filas.length; i++) {
+        const campo = filas[i].querySelector(".dni");
+
+        campo.value = campo.value.replace(/\D/g, "");
+
+        if (/^\d{1,7}$/.test(campo.value)) {
+            campo.value = campo.value.padStart(8, "0");
+        }
+
+        if (!/^\d{8}$/.test(campo.value)) {
+            campo.classList.add("invalido");
+
+            campo.scrollIntoView({
+                block: "center"
+            });
+
+            campo.focus();
+
+            $("#estadoDirecciones").textContent =
+                "Complete el DNI del pasajero " + (i + 1) + ".";
+
+            return;
+        }
+
+        dnis.push(campo.value);
+    }
+
+    if (new Set(dnis).size !== dnis.length) {
+        $("#estadoDirecciones").textContent =
+            "Hay DNI repetidos. Cada pasajero debe tener un DNI diferente.";
+
+        return;
+    }
+
+    ocupado = true;
+
+    $("#validarDirecciones").disabled = true;
+
+    $("#estadoDirecciones").textContent =
+        "Consultando el directorio...";
+
+    try {
+        const respuesta = await solicitar(
+            ENDPOINTS.consultarDirecciones,
+            { dnis }
+        );
+
+        const direcciones =
+            obtenerResultadosDirecciones(respuesta);
+
+        let encontrados = 0;
+
+        const pendientes = [];
+
+        filas.forEach((fila, indice) => {
+            const dni = dnis[indice];
+
+            if (fila.querySelector(".dni").value !== dni) {
+                pendientes.push(
+                    "Vuelva a validar al pasajero " + (indice + 1)
+                );
+
+                return;
+            }
+
+            const dato = direcciones[dni] || {
+                direccion: "",
+                encontrado: false,
+                mensaje: "DNI no encontrado."
+            };
+
+            fila.dataset.consultada = "true";
+
+            fila.dataset.direccion = dato.encontrado
+                ? dato.direccion
+                : "";
+
+            const cambiar = fila.querySelector(".cambiar");
+
+            fila.querySelector(".destino").value =
+                cambiar.checked
+                    ? fila.querySelector(".nueva").value
+                    : fila.dataset.direccion;
+
+            fila.querySelector(".dni")
+                .classList.remove("invalido");
+
+            if (dato.encontrado && dato.direccion) {
+                encontrados++;
+            } else {
+                pendientes.push(
+                    "Pasajero " +
+                    (indice + 1) +
+                    ": " +
+                    (dato.mensaje || "Dirección pendiente.")
+                );
+            }
+        });
+
+        $("#estadoDirecciones").textContent =
+            encontrados +
+            " de " +
+            filas.length +
+            " direcciones encontradas. " +
+            (
+                pendientes.length
+                    ? pendientes.join(" ")
+                    : "Puede continuar con Revisar."
+            );
+
+    } catch (error) {
+        $("#estadoDirecciones").textContent = error.message;
+
+    } finally {
+        ocupado = false;
+
+        $("#validarDirecciones").disabled = false;
+
+        if (validando) marcarErrores();
+    }
+}
+
+$("#validarDirecciones").onclick = validarDirecciones;
+
+function* errores() {
+    if ($("#apoyo").checked) {
+
+        if (
+            !/^[\p{L}\p{M}]+(?: +[\p{L}\p{M}]+)*$/u.test(
+                valor("nombre")
+            )
+        ) {
+            yield [
+                $("#nombre"),
+                "Ingrese el nombre completo del conductor de apoyo."
+            ];
+        }
+
+    } else {
+        const numero = Number(valor("conductor"));
+
+        if (
+            !Number.isInteger(numero) ||
+            numero < 1 ||
+            numero > 120
+        ) {
+            yield [
+                $("#conductor"),
+                "Ingrese un número de conductor entre 001 y 120."
+            ];
+        }
+    }
+
+    if (!valor("empresa")) {
+        yield [
+            $("#empresa"),
+            "Seleccione la empresa."
+        ];
+    }
+
+    if (!valor("fecha") || !$("#fecha").validity.valid) {
+        yield [
+            $("#fecha"),
+            "Seleccione la fecha de hoy o de ayer."
+        ];
+    }
+
+    if (!valor("origen")) {
+        yield [
+            $("#origen"),
+            "Seleccione el lugar de origen."
+        ];
+    }
+
+    if (valor("origen") === "Otros" && !valor("otro")) {
+        yield [
+            $("#otro"),
+            "Ingrese la dirección de origen."
+        ];
+    }
+
+    if (!$('input[name="turno"]:checked')) {
+        yield [
+            $("#turnos"),
+            "Seleccione el turno."
+        ];
+    }
+
+    for (const campo of document.querySelectorAll(".hora select")) {
+        if (!campo.value) {
+            yield [
+                campo,
+                "Complete la hora de inicio y término."
+            ];
+        }
+    }
+
+    const filas = [...$("#lista").children];
+
+    const dnis = new Set();
+
+    for (let i = 0; i < filas.length; i++) {
+        const fila = filas[i];
+
+        const dni = fila.querySelector(".dni");
+        const cambiar = fila.querySelector(".cambiar");
+        const nueva = fila.querySelector(".nueva");
+
+        if (!/^\d{8}$/.test(dni.value)) {
+            yield [
+                dni,
+                "Complete el DNI del pasajero " + (i + 1) + "."
+            ];
+        }
+
+        if (dnis.has(dni.value)) {
+            yield [
+                dni,
+                "Existen DNI repetidos en el servicio."
+            ];
+        }
+
+        dnis.add(dni.value);
+
+        if (cambiar.checked && !nueva.value.trim()) {
+            yield [
+                nueva,
+                "Ingrese la dirección correcta del pasajero " +
+                (i + 1) + "."
+            ];
+        }
+
+        if (!cambiar.checked && !fila.dataset.direccion) {
+            yield [
+                fila.querySelector(".destino"),
+                "Valide la dirección del pasajero " +
+                (i + 1) +
+                " o ingrese la dirección correcta."
+            ];
+        }
+    }
 }
 
 function marcarErrores() {
-  document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
-  document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
-  const pendientes = [...errores()];
-  pendientes.forEach(([campo]) => {
-    let zona = campo;
-    if (campo?.type === "radio") zona = campo.closest(".turno");
-    if (zona?.classList) zona.classList.add("invalid");
-    campo?.setAttribute?.("aria-invalid", "true");
-  });
-  return pendientes[0];
+    document.querySelectorAll(".invalido").forEach(campo => {
+        campo.classList.remove("invalido");
+        campo.removeAttribute("aria-invalid");
+    });
+
+    const pendientes = [...errores()];
+
+    pendientes.forEach(([campo]) => {
+        campo.classList.add("invalido");
+        campo.setAttribute("aria-invalid", "true");
+    });
+
+    return pendientes[0];
 }
 
 function mostrarAviso(mensaje, campo) {
-  $("#mensaje").textContent = mensaje;
-  devolucion = campo || null;
-  $("#aviso").showModal();
+    $("#mensaje").textContent = mensaje;
+
+    devolverFoco = campo;
+
+    $("#aviso").showModal();
 }
+
 $("#cerrarAviso").onclick = () => {
-  $("#aviso").close();
-  devolucion?.focus?.();
+    $("#aviso").close();
+
+    devolverFoco?.focus?.();
 };
-form.addEventListener("input", () => { if (validando) marcarErrores(); });
-form.addEventListener("change", () => { if (validando) marcarErrores(); });
+
+form.addEventListener("input", () => {
+    if (validando) marcarErrores();
+});
+
+form.addEventListener("change", () => {
+    if (validando) marcarErrores();
+});
 
 function hora(id) {
-  const [h, m, p] = [...document.getElementById(id).querySelectorAll("select")].map(x => x.value);
-  return h + ":" + m + " " + p;
+    const campos = document
+        .getElementById(id)
+        .querySelectorAll("select");
+
+    return campos[0].value +
+        ":" +
+        campos[1].value +
+        " " +
+        campos[2].value;
 }
 
 function leerServicio() {
-  const esApoyo = $("#apoyo").checked;
-  return {
-    numeroBoleta: servicio?.numeroBoleta || "",
-    empresa: valor("empresa"),
-    fechaServicio: valor("fecha"),
-    centroCostos: "",
-    numeroConductor: esApoyo ? "" : String(Number(valor("conductor"))).padStart(3, "0"),
-    esApoyo,
-    nombreApoyo: esApoyo ? valor("nombre") : "",
-    lugarOrigen: valor("origen") === "Otros" ? valor("otro") : valor("origen"),
-    turno: document.querySelector('input[name="turno"]:checked').value,
-    horarioServicio: hora("inicio") + " – " + hora("fin"),
-    horaPactada: valor("reserva"),
-    llegadaMovil: valor("llegada"),
-    observaciones: valor("observaciones"),
-    tiempoEspera: valor("espera"),
-    peaje: valor("peaje"),
-    vistoBueno: valor("vb"),
-    pasajeros: [...$("#lista").children].map(f => ({
-      dni: f.querySelector(".dni").value,
-      direccion: f.querySelector(".cambiar").checked ? f.querySelector(".nueva").value.trim() : f.dataset.direccion
-    }))
-  };
+    const esApoyo = $("#apoyo").checked;
+
+    return {
+        numeroBoleta: servicio?.numeroBoleta || "",
+
+        empresa: valor("empresa"),
+
+        fechaServicio: valor("fecha"),
+
+        centroCostos: "",
+
+        numeroConductor: esApoyo
+            ? ""
+            : String(
+                Number(valor("conductor"))
+            ).padStart(3, "0"),
+
+        esApoyo,
+
+        nombreApoyo: esApoyo
+            ? valor("nombre")
+            : "",
+
+        lugarOrigen: valor("origen") === "Otros"
+            ? valor("otro")
+            : valor("origen"),
+
+        turno: $('input[name="turno"]:checked').value,
+
+        horarioServicio:
+            hora("inicio") + " – " + hora("fin"),
+
+        horaPactada: valor("reserva"),
+
+        llegadaMovil: valor("llegada"),
+
+        observaciones: valor("observaciones"),
+
+        tiempoEspera: valor("espera"),
+
+        peaje: valor("peaje"),
+
+        vistoBueno: valor("vb"),
+
+        pasajeros: [...$("#lista").children].map(fila => ({
+            dni: fila.querySelector(".dni").value,
+
+            direccion: fila.querySelector(".cambiar").checked
+                ? fila.querySelector(".nueva").value.trim()
+                : fila.dataset.direccion
+        }))
+    };
 }
 
 async function reservarBoleta() {
-  const respuesta = await solicitar(ENDPOINTS.reservarBoleta, {}, true);
-  const dato = desempaquetar(respuesta);
-  if (dato?.ok === false) throw new Error(dato.error || "No se pudo reservar la boleta.");
-  let numero = dato?.numeroBoleta ?? dato?.numero ?? "";
-  numero = String(numero).replace(/\D/g, "").padStart(6, "0");
-  if (!/^\d{6}$/.test(numero) || Number(numero) < 88000) {
-    throw new Error("RA_02 no devolvió un número de boleta válido. Verifica el resultado del flujo.");
-  }
-  return numero;
-}
+    const respuesta = await solicitar(
+        ENDPOINTS.reservarBoleta,
+        {},
+        true
+    );
 
-function tablaHTML(encabezados, filas) {
-  const tabla = document.createElement("table");
-  const head = tabla.insertRow();
-  encabezados.forEach(t => {
-    const celda = document.createElement("th");
-    celda.textContent = t;
-    head.append(celda);
-  });
-  filas.forEach(valores => {
-    const fila = tabla.insertRow();
-    valores.forEach(t => {
-      const celda = fila.insertCell();
-      celda.textContent = t ?? "";
-    });
-  });
-  $("#papel").append(tabla);
+    const dato = desempaquetar(respuesta);
+
+    let numero = dato?.numeroBoleta ?? dato?.numero ?? "";
+
+    numero = String(numero)
+        .replace(/\D/g, "")
+        .padStart(6, "0");
+
+    if (!/^\d{6}$/.test(numero) || Number(numero) < 88000) {
+        throw new Error(
+            "No se recibió un número de boleta válido."
+        );
+    }
+
+    return numero;
 }
 
 function firmaMovilidad() {
-  return servicio.esApoyo ? servicio.nombreApoyo : "Firmado por movilidad " + servicio.numeroConductor;
+    return servicio.esApoyo
+        ? servicio.nombreApoyo
+        : "Firmado por movilidad " + servicio.numeroConductor;
+}
+
+function bloquesBoleta() {
+    return [
+        {
+            encabezados: [
+                "Empresa",
+                "Fecha de servicio",
+                "Centro de costos"
+            ],
+            filas: [[
+                servicio.empresa,
+                servicio.fechaServicio.split("-").reverse().join("/"),
+                servicio.centroCostos
+            ]],
+            anchos: [.37, .33, .30]
+        },
+        {
+            encabezados: [
+                "Lugar de origen",
+                "Turno",
+                "Horario del servicio"
+            ],
+            filas: [[
+                servicio.lugarOrigen,
+                servicio.turno,
+                servicio.horarioServicio
+            ]],
+            anchos: [.36, .18, .46]
+        },
+        {
+            encabezados: [
+                "Hora pactada o reserva",
+                "Llegada del móvil"
+            ],
+            filas: [[
+                servicio.horaPactada,
+                servicio.llegadaMovil
+            ]],
+            anchos: [.5, .5]
+        },
+        {
+            encabezados: [
+                "N.º de conductor",
+                "Nombre del conductor de apoyo"
+            ],
+            filas: [[
+                servicio.numeroConductor,
+                servicio.nombreApoyo
+            ]],
+            anchos: [.33, .67]
+        },
+        {
+            titulo: "Pasajeros"
+        },
+        {
+            encabezados: [
+                "DNI",
+                "Dirección destino"
+            ],
+            filas: servicio.pasajeros.map(p => [
+                p.dni,
+                p.direccion
+            ]),
+            anchos: [.24, .76]
+        },
+        {
+            encabezados: ["Observaciones"],
+            filas: [[servicio.observaciones]],
+            anchos: [1]
+        },
+        {
+            encabezados: [
+                "Tarifa S/",
+                "Tiempo de espera",
+                "Peaje S/",
+                "Total S/"
+            ],
+            filas: [[
+                "",
+                servicio.tiempoEspera,
+                servicio.peaje,
+                ""
+            ]],
+            anchos: [.23, .31, .23, .23]
+        },
+        {
+            encabezados: [
+                "V.º B.º",
+                "Calidad del servicio",
+                "Firma del usuario"
+            ],
+            filas: [[
+                servicio.vistoBueno,
+                "",
+                firmaMovilidad()
+            ]],
+            anchos: [.24, .34, .42]
+        }
+    ];
 }
 
 function dibujarBoleta() {
-  $("#papel").replaceChildren();
-  tablaHTML(["Empresa", "Fecha de servicio", "Centro de costos"], [[
-    servicio.empresa, servicio.fechaServicio.split("-").reverse().join("/"), servicio.centroCostos
-  ]]);
-  tablaHTML(["Lugar de origen", "Turno", "Horario del servicio"], [[
-    servicio.lugarOrigen, servicio.turno, servicio.horarioServicio
-  ]]);
-  tablaHTML(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]]);
-  tablaHTML(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]]);
-  const titulo = document.createElement("h3");
-  titulo.textContent = "Pasajeros";
-  $("#papel").append(titulo);
-  tablaHTML(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]));
-  tablaHTML(["Observaciones"], [[servicio.observaciones]]);
-  tablaHTML(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]]);
-  tablaHTML(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", firmaMovilidad()]]);
-  $("#numeroBoleta").textContent = "N.º " + servicio.numeroBoleta;
-}
+    const papel = $("#papel");
 
-function cambiarPantallaRevision() {
-  dibujarBoleta();
-  $("#emision").hidden = true;
-  $("#revision").hidden = false;
-  form.hidden = true;
-  window.scrollTo(0, 0);
+    papel.replaceChildren();
+
+    for (const bloque of bloquesBoleta()) {
+        if (bloque.titulo) {
+            const titulo = document.createElement("h3");
+
+            titulo.textContent = bloque.titulo;
+
+            papel.append(titulo);
+
+            continue;
+        }
+
+        const tabla = document.createElement("table");
+
+        const columnas = document.createElement("colgroup");
+
+        bloque.anchos.forEach(ancho => {
+            const columna = document.createElement("col");
+
+            columna.style.width = (ancho * 100) + "%";
+
+            columnas.append(columna);
+        });
+
+        tabla.append(columnas);
+
+        const cabecera = tabla.insertRow();
+
+        bloque.encabezados.forEach(texto => {
+            const celda = document.createElement("th");
+
+            celda.textContent = texto;
+
+            cabecera.append(celda);
+        });
+
+        bloque.filas.forEach(valores => {
+            const fila = tabla.insertRow();
+
+            valores.forEach(texto => {
+                const celda = fila.insertCell();
+
+                celda.textContent = texto ?? "";
+            });
+        });
+
+        papel.append(tabla);
+    }
+
+    $("#numeroBoleta").textContent =
+        "N.º " + servicio.numeroBoleta;
 }
 
 function fechaHoraLima() {
-  return new Intl.DateTimeFormat("es-PE", {
-    timeZone: "America/Lima", dateStyle: "short", timeStyle: "short"
-  }).format(new Date());
+    return new Intl.DateTimeFormat("es-PE", {
+        timeZone: "America/Lima",
+        dateStyle: "short",
+        timeStyle: "short"
+    }).format(new Date());
 }
 
+const logosPreparados = new Map();
+
+function prepararLogo(img) {
+    if (logosPreparados.has(img)) {
+        return logosPreparados.get(img);
+    }
+
+    const tarea = (async () => {
+        if (!img.complete || !img.naturalWidth) {
+            await img.decode();
+        }
+
+        if (!img.naturalWidth) {
+            throw new Error("Logo no disponible.");
+        }
+
+        const factor = Math.min(
+            1,
+            700 / Math.max(
+                img.naturalWidth,
+                img.naturalHeight
+            )
+        );
+
+        const lienzo = document.createElement("canvas");
+
+        lienzo.width = Math.max(
+            1,
+            Math.round(img.naturalWidth * factor)
+        );
+
+        lienzo.height = Math.max(
+            1,
+            Math.round(img.naturalHeight * factor)
+        );
+
+        const ctx = lienzo.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillRect(
+            0,
+            0,
+            lienzo.width,
+            lienzo.height
+        );
+
+        ctx.drawImage(
+            img,
+            0,
+            0,
+            lienzo.width,
+            lienzo.height
+        );
+
+        const pixeles = ctx.getImageData(
+            0,
+            0,
+            lienzo.width,
+            lienzo.height
+        ).data;
+
+        let izquierda = lienzo.width;
+        let derecha = -1;
+        let arriba = lienzo.height;
+        let abajo = -1;
+
+        for (let y = 0; y < lienzo.height; y++) {
+            for (let x = 0; x < lienzo.width; x++) {
+                const i = 4 * (y * lienzo.width + x);
+
+                if (
+                    Math.min(
+                        pixeles[i],
+                        pixeles[i + 1],
+                        pixeles[i + 2]
+                    ) < 237
+                ) {
+                    izquierda = Math.min(izquierda, x);
+                    derecha = Math.max(derecha, x);
+                    arriba = Math.min(arriba, y);
+                    abajo = Math.max(abajo, y);
+                }
+            }
+        }
+
+        if (derecha < izquierda) return lienzo;
+
+        const recorte = document.createElement("canvas");
+
+        recorte.width = derecha - izquierda + 1;
+        recorte.height = abajo - arriba + 1;
+
+        recorte.getContext("2d").drawImage(
+            lienzo,
+            izquierda,
+            arriba,
+            recorte.width,
+            recorte.height,
+            0,
+            0,
+            recorte.width,
+            recorte.height
+        );
+
+        img.src = recorte.toDataURL("image/png");
+
+        return recorte;
+    })();
+
+    logosPreparados.set(img, tarea);
+
+    return tarea;
+}
+
+document.querySelectorAll(".logos img").forEach(img => {
+    prepararLogo(img).catch(() => {});
+});
+
 async function agregarLogoPDF(doc, selector, x, y, w, h) {
-  const img = $(selector);
-  if (!img || !img.complete || !img.naturalWidth) return;
-  const canvas = document.createElement("canvas");
-  const factor = Math.min(1, 400 / Math.max(img.naturalWidth, img.naturalHeight));
-  canvas.width = Math.max(1, Math.round(img.naturalWidth * factor));
-  canvas.height = Math.max(1, Math.round(img.naturalHeight * factor));
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const escala = Math.min(w / canvas.width, h / canvas.height);
-  const ancho = canvas.width * escala;
-  const alto = canvas.height * escala;
-  doc.addImage(canvas.toDataURL("image/png"), "PNG", x + (w - ancho) / 2, y + (h - alto) / 2, ancho, alto);
+    const img = $(selector);
+
+    if (!img) return;
+
+    let lienzo;
+
+    try {
+        lienzo = await prepararLogo(img);
+    } catch {
+        return;
+    }
+
+    const escala = Math.min(
+        w / lienzo.width,
+        h / lienzo.height
+    );
+
+    const ancho = lienzo.width * escala;
+    const alto = lienzo.height * escala;
+
+    doc.addImage(
+        lienzo,
+        "PNG",
+        x + (w - ancho) / 2,
+        y + (h - alto) / 2,
+        ancho,
+        alto
+    );
 }
 
 async function generarPDF() {
-  if (!window.jspdf) throw new Error("No se pudo cargar el generador de PDF. Comprueba tu conexión a Internet.");
-  const emisionPDF = fechaHoraLima();
-  const doc = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a6", compress: true });
-  const ancho = 105, margen = 5, util = ancho - margen * 2;
-  let y = 5;
-
-  function paginaSiNecesaria(alto) {
-    if (y + alto > 141) { doc.addPage("a6", "portrait"); y = 6; }
-  }
-  function texto(t, x, altura, tamano, negrita = false, alineacion) {
-    doc.setFont("helvetica", negrita ? "bold" : "normal");
-    doc.setFontSize(tamano);
-    doc.text(String(t || ""), x, altura, alineacion ? { align: alineacion } : {});
-  }
-
-  const cabecera = [
-    ["RUC 20602556825", 7.4, true],
-    ["VITESSE LINE PERU S.A.C.", 7.1, true],
-    ["Calle Corbacho 205 · Cercado, Arequipa", 5.4, false],
-    ["971 191 146 / 927 193 056", 5.4, false],
-    ["reservas@remissearequipa.com", 5.0, false],
-    ["administracion@remissearequipa.com", 5.0, false]
-  ];
-  cabecera.forEach(([t, tam, negrita]) => { texto(t, margen, y, tam, negrita); y += 2.9; });
-  await agregarLogoPDF(doc, ".ticket-logo-box.sgs img", 63, 4, 18, 17);
-  await agregarLogoPDF(doc, ".ticket-logo-box.remisse img", 82, 4, 18, 17);
-  y += 1;
-  doc.setDrawColor(35); doc.setLineWidth(.45); doc.line(margen, y, ancho - margen, y); y += 5;
-  texto("BOLETA DE SERVICIO", margen, y, 9.2, true);
-  texto("N.º " + servicio.numeroBoleta, ancho - margen, y, 8.5, true, "right");
-  y += 4;
-
-  function seccion(encabezados, filas, proporciones, separarFilas = false) {
-    const cantidad = encabezados.length;
-    const anchos = proporciones ? proporciones.map(p => util * p) : Array(cantidad).fill(util / cantidad);
-    function dibujarFila(valores, esTitulo) {
-      doc.setFont("helvetica", esTitulo ? "bold" : "normal");
-      doc.setFontSize(esTitulo ? 5.8 : 6.5);
-      const grupos = valores.map((v, i) => doc.splitTextToSize(String(v ?? ""), anchos[i] - 3));
-      const lineas = Math.max(1, ...grupos.map(g => g.length));
-      const alto = Math.max(esTitulo ? 5.5 : 6.5, lineas * 2.8 + 2.8);
-      paginaSiNecesaria(alto);
-      let x = margen;
-      grupos.forEach((grupo, i) => {
-        if (esTitulo) { doc.setFillColor(237, 240, 242); doc.rect(x, y, anchos[i], alto, "FD"); }
-        else doc.rect(x, y, anchos[i], alto);
-        grupo.forEach((linea, j) => doc.text(linea, x + 1.4, y + 3 + j * 2.8));
-        x += anchos[i];
-      });
-      y += alto;
+    if (!window.jspdf) {
+        throw new Error(
+            "No se pudo cargar el generador de PDF."
+        );
     }
-    dibujarFila(encabezados, true);
-    filas.forEach((fila, indice) => {
-      if (separarFilas && indice > 0) y += .8;
-      dibujarFila(fila, false);
-    });
-    y += 1.1;
-  }
 
-  seccion(["Empresa", "Fecha de servicio", "Centro de costos"], [[
-    servicio.empresa, servicio.fechaServicio.split("-").reverse().join("/"), servicio.centroCostos
-  ]], [.34, .34, .32]);
-  seccion(["Lugar de origen", "Turno", "Horario del servicio"], [[
-    servicio.lugarOrigen, servicio.turno, servicio.horarioServicio
-  ]], [.32, .20, .48]);
-  seccion(["Hora pactada o reserva", "Llegada del móvil"], [[servicio.horaPactada, servicio.llegadaMovil]], [.5, .5]);
-  seccion(["N.º de conductor", "Nombre del conductor de apoyo"], [[servicio.numeroConductor, servicio.nombreApoyo]], [.38, .62]);
-  paginaSiNecesaria(16);
-  texto("Pasajeros", margen, y + 2.8, 7.2, true);
-  y += 4;
-  seccion(["DNI", "Dirección destino"], servicio.pasajeros.map(p => [p.dni, p.direccion]), [.34, .66], true);
-  seccion(["Observaciones"], [[servicio.observaciones]]);
-  seccion(["Tarifa S/", "Tiempo de espera", "Peaje S/", "Total S/"], [["", servicio.tiempoEspera, servicio.peaje, ""]], [.25, .25, .25, .25]);
-  seccion(["V.º B.º", "Calidad del servicio", "Firma del usuario"], [[servicio.vistoBueno || "", "", firmaMovilidad()]], [.33, .34, .33]);
-  paginaSiNecesaria(11);
-  texto("Adjunte documentos probatorios de gastos cuando corresponda.", margen, y + 3, 5.4);
-  texto("Emitido el " + emisionPDF, ancho - margen, y + 7, 4.8, false, "right");
-  return doc;
+    const doc = new window.jspdf.jsPDF({
+        orientation: "portrait",
+        unit: "mm",
+        format: "a6",
+        compress: true
+    });
+
+    const ancho = doc.internal.pageSize.getWidth();
+    const alto = doc.internal.pageSize.getHeight();
+
+    const margen = 4;
+    const util = ancho - margen * 2;
+
+    const bloques = bloquesBoleta();
+
+    function escribir(
+        texto,
+        x,
+        y,
+        puntos,
+        negrita = false,
+        derecha = false
+    ) {
+        doc.setFont(
+            "helvetica",
+            negrita ? "bold" : "normal"
+        );
+
+        doc.setFontSize(puntos);
+
+        doc.text(
+            String(texto),
+            x,
+            y,
+            {
+                align: derecha ? "right" : "left"
+            }
+        );
+    }
+
+    const cabecera = [
+        "VITESSE LINE PERÚ S.A.C.",
+        "RUC 20602556825",
+        "Calle Corbacho 205 · Cercado, Arequipa",
+        "971 191 146 / 927 193 056",
+        "reservas@remissearequipa.com",
+        "administracion@remissearequipa.com"
+    ];
+
+    doc.setTextColor(24, 45, 60);
+
+    cabecera.forEach((texto, indice) => {
+        escribir(
+            texto,
+            margen,
+            6 + indice * 2.65,
+            indice === 0 ? 7.1 : 5.2,
+            indice < 2
+        );
+    });
+
+    await agregarLogoPDF(
+        doc,
+        "#logoSgs",
+        46,
+        3,
+        26,
+        17
+    );
+
+    await agregarLogoPDF(
+        doc,
+        "#logoRemisse",
+        74,
+        3,
+        27,
+        17
+    );
+
+    doc.setDrawColor(49, 73, 87);
+    doc.setLineWidth(.3);
+
+    doc.line(
+        margen,
+        21,
+        ancho - margen,
+        21
+    );
+
+    escribir(
+        "Boleta de servicio",
+        margen,
+        26,
+        11,
+        true
+    );
+
+    escribir(
+        "N.º " + servicio.numeroBoleta,
+        ancho - margen,
+        26,
+        10,
+        true,
+        true
+    );
+
+    function componer(escala, dibujar) {
+        let y = 29;
+
+        for (const bloque of bloques) {
+            if (bloque.titulo) {
+                if (dibujar) {
+                    escribir(
+                        bloque.titulo,
+                        margen,
+                        y + 2.7 * escala,
+                        7.4 * escala,
+                        true
+                    );
+                }
+
+                y += 3.7 * escala;
+
+                continue;
+            }
+
+            const anchos = bloque.anchos.map(
+                proporcion => util * proporcion
+            );
+
+            const filas = [
+                bloque.encabezados,
+                ...bloque.filas
+            ];
+
+            filas.forEach((fila, indice) => {
+                const titulo = indice === 0;
+
+                const puntos =
+                    (titulo ? 6 : 7.4) * escala;
+
+                const paso =
+                    puntos * 25.4 / 72 * 1.18;
+
+                doc.setFont(
+                    "helvetica",
+                    titulo ? "bold" : "normal"
+                );
+
+                doc.setFontSize(puntos);
+
+                const lineas = fila.map((texto, i) =>
+                    doc.splitTextToSize(
+                        String(texto ?? ""),
+                        anchos[i] - 2.4 * escala
+                    )
+                );
+
+                const cantidadLineas = Math.max(
+                    1,
+                    ...lineas.map(grupo => grupo.length)
+                );
+
+                const altoFila =
+                    cantidadLineas * paso +
+                    1.35 * escala;
+
+                if (dibujar) {
+                    let x = margen;
+
+                    doc.setDrawColor(145, 160, 169);
+                    doc.setLineWidth(.14);
+
+                    lineas.forEach((grupo, i) => {
+                        if (titulo) {
+                            doc.setFillColor(
+                                236,
+                                241,
+                                244
+                            );
+                        }
+
+                        doc.rect(
+                            x,
+                            y,
+                            anchos[i],
+                            altoFila,
+                            titulo ? "FD" : "S"
+                        );
+
+                        grupo.forEach((texto, j) => {
+                            doc.text(
+                                texto,
+                                x + 1.2 * escala,
+                                y + .6 * escala +
+                                paso * (j + .8)
+                            );
+                        });
+
+                        x += anchos[i];
+                    });
+                }
+
+                y += altoFila;
+            });
+
+            y += 1.05 * escala;
+        }
+
+        return y;
+    }
+
+    const finDisponible = alto - 12;
+
+    let escala = 1;
+
+    while (
+        componer(escala, false) > finDisponible &&
+        escala > .05
+    ) {
+        escala *= .95;
+    }
+
+    if (componer(escala, false) > finDisponible) {
+        throw new Error(
+            "El contenido supera la capacidad de una hoja A6."
+        );
+    }
+
+    const finContenido = componer(escala, true);
+
+    escribir(
+        "Adjunte documentos probatorios de gastos cuando corresponda.",
+        margen,
+        finContenido + 2.3,
+        5.3
+    );
+
+    escribir(
+        "Emitido el " + fechaHoraLima(),
+        ancho - margen,
+        finContenido + 5.7,
+        5,
+        false,
+        true
+    );
+
+    return doc;
 }
 
-async function obtenerPDFBase64(doc) {
-  const uri = doc.output("datauristring");
-  const separador = uri.indexOf(",");
-  if (separador < 0) throw new Error("No se pudo preparar el documento PDF.");
-  return uri.slice(separador + 1);
+function obtenerPDFBase64(doc) {
+    const uri = doc.output("datauristring");
+
+    const separador = uri.indexOf(",");
+
+    if (separador < 0) {
+        throw new Error(
+            "No se pudo preparar el documento PDF."
+        );
+    }
+
+    return uri.slice(separador + 1);
 }
 
 async function guardarPDF() {
-  const doc = await generarPDF();
-  doc.save("Boleta_" + servicio.numeroBoleta + ".pdf");
-  $("#estado").textContent = "PDF descargado en el dispositivo.";
+    if (ocupado || !servicio) return;
+
+    ocupado = true;
+
+    $("#guardar").disabled = true;
+    $("#registrar").disabled = true;
+    $("#corregir").disabled = true;
+
+    try {
+        const doc = pdfRegistrado || await generarPDF();
+
+        doc.save(
+            "Boleta_" +
+            servicio.numeroBoleta +
+            ".pdf"
+        );
+
+        $("#estado").textContent =
+            "PDF generado correctamente.";
+
+    } catch (error) {
+        $("#estado").textContent = error.message;
+
+    } finally {
+        ocupado = false;
+
+        if (!pdfRegistrado) {
+            $("#guardar").disabled = false;
+            $("#registrar").disabled = false;
+            $("#corregir").disabled = false;
+        }
+    }
 }
 
 async function registrarServicio() {
-  if (ocupado) return;
-  ocupado = true;
-  $("#registrar").disabled = true;
-  $("#guardar").disabled = true;
-  $("#corregir").disabled = true;
-  $("#estado").textContent = "Registrando el servicio y guardando el PDF en SharePoint...";
-  try {
-    const doc = await generarPDF();
-    const pdfBase64 = await obtenerPDFBase64(doc);
-    const respuesta = await solicitar(ENDPOINTS.registrarServicio, { ...servicio, pdfBase64 }, false);
-    const resultado = desempaquetar(respuesta);
-    if (resultado?.ok === false || resultado?.success === false) {
-      throw new Error(resultado.error || resultado.mensaje || "No se pudo completar el registro.");
+    if (ocupado || !servicio || pdfRegistrado) return;
+
+    ocupado = true;
+
+    $("#registrar").disabled = true;
+    $("#guardar").disabled = true;
+    $("#corregir").disabled = true;
+
+    $("#estado").textContent =
+        "Registrando el servicio y guardando el PDF...";
+
+    try {
+        const doc = await generarPDF();
+
+        const pdfBase64 = obtenerPDFBase64(doc);
+
+        const respuesta = await solicitar(
+            ENDPOINTS.registrarServicio,
+            {
+                ...servicio,
+                pdfBase64
+            },
+            false
+        );
+
+        const resultado = desempaquetar(respuesta);
+
+        if (
+            resultado?.ok === false ||
+            resultado?.success === false
+        ) {
+            throw new Error(
+                resultado.error ||
+                resultado.mensaje ||
+                "No se pudo completar el registro."
+            );
+        }
+
+        if (
+            resultado?.ok !== true &&
+            resultado?.success !== true
+        ) {
+            throw new Error(
+                "No se recibió la confirmación del registro. " +
+                "Verifique la boleta en Excel antes de repetir."
+            );
+        }
+
+        pdfRegistrado = doc;
+
+        $("#numeroExito").textContent =
+            "Boleta N.º " + servicio.numeroBoleta;
+
+        $("#estado").textContent = "";
+
+        $("#exito").showModal();
+
+    } catch (error) {
+        $("#estado").textContent =
+            "No se completó la operación. " +
+            error.message;
+
+        $("#registrar").disabled = false;
+        $("#guardar").disabled = false;
+        $("#corregir").disabled = false;
+
+    } finally {
+        ocupado = false;
     }
-    $("#numeroExito").textContent = "Boleta N.º " + servicio.numeroBoleta;
-    $("#estado").textContent = "";
-    $("#exito").showModal();
-  } catch (error) {
-    $("#estado").textContent = "No se completó la operación: " + error.message;
-    $("#registrar").disabled = false;
-    $("#guardar").disabled = false;
-    $("#corregir").disabled = false;
-  } finally {
-    ocupado = false;
-  }
 }
 
-form.onsubmit = async e => {
-  e.preventDefault();
-  if (ocupado) return;
-  limitesFecha();
-  validando = true;
-  const fallo = marcarErrores();
-  if (fallo) {
-    const [campo, mensaje] = fallo;
-    mostrarAviso(mensaje, campo);
-    campo?.scrollIntoView?.({ block: "center" });
-    return;
-  }
-  ocupado = true;
-  $("#revisar").disabled = true;
-  $("#estado").textContent = servicio?.numeroBoleta ? "Preparando la revisión del servicio..." : "Reservando el número correlativo de boleta...";
-  try {
-    const numeroExistente = servicio?.numeroBoleta || "";
-    const datos = leerServicio();
-    if (numeroExistente) datos.numeroBoleta = numeroExistente;
-    else datos.numeroBoleta = await reservarBoleta();
-    servicio = datos;
-    $("#estado").textContent = "";
-    cambiarPantallaRevision();
-  } catch (error) {
-    $("#estado").textContent = error.message;
-  } finally {
-    ocupado = false;
-    $("#revisar").disabled = false;
-  }
+form.onsubmit = async evento => {
+    evento.preventDefault();
+
+    if (ocupado) return;
+
+    limitesFecha();
+
+    validando = true;
+
+    const fallo = marcarErrores();
+
+    if (fallo) {
+        const [campo, mensaje] = fallo;
+
+        campo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        mostrarAviso(mensaje, campo);
+
+        return;
+    }
+
+    ocupado = true;
+
+    $("#revisar").disabled = true;
+
+    $("#estado").textContent = servicio?.numeroBoleta
+        ? "Preparando la boleta..."
+        : "Reservando el número de boleta...";
+
+    try {
+        const numeroExistente =
+            servicio?.numeroBoleta || "";
+
+        const datos = leerServicio();
+
+        if (numeroExistente) {
+            datos.numeroBoleta = numeroExistente;
+        } else {
+            datos.numeroBoleta = await reservarBoleta();
+        }
+
+        servicio = datos;
+
+        dibujarBoleta();
+
+        $("#estado").textContent = "";
+
+        form.hidden = true;
+
+        $("#revision").hidden = false;
+
+        window.scrollTo(0, 0);
+
+    } catch (error) {
+        $("#estado").textContent = error.message;
+
+    } finally {
+        ocupado = false;
+
+        $("#revisar").disabled = false;
+    }
 };
 
 $("#corregir").onclick = () => {
-  if (ocupado) return;
-  $("#estado").textContent = "";
-  $("#revision").hidden = true;
-  form.hidden = false;
-  window.scrollTo(0, 0);
+    if (ocupado || pdfRegistrado) return;
+
+    $("#estado").textContent = "";
+
+    $("#revision").hidden = true;
+
+    form.hidden = false;
+
+    window.scrollTo(0, 0);
 };
 
-$("#guardar").onclick = async () => {
-  if (ocupado) return;
-  ocupado = true;
-  $("#guardar").disabled = true;
-  try { await guardarPDF(); }
-  catch (error) { $("#estado").textContent = error.message; }
-  finally { ocupado = false; $("#guardar").disabled = false; }
-};
+$("#guardar").onclick = guardarPDF;
+
+$("#guardarExito").onclick = guardarPDF;
+
 $("#registrar").onclick = registrarServicio;
 
+$("#exito").addEventListener("cancel", evento => {
+    evento.preventDefault();
+});
+
 function nuevoServicio() {
-  $("#exito").close();
-  $("#revision").hidden = true;
-  form.hidden = false;
-  form.reset();
-  ultimoConductor = "";
-  for (const id of ["registrar", "guardar", "corregir"]) document.getElementById(id).disabled = false;
-  servicio = null;
-  validando = false;
-  $("#lista").replaceChildren();
-  agregarPasajero();
-  $("#estado").textContent = "";
-  $("#estadoDirecciones").textContent = "";
-  $("#papel").replaceChildren();
-  $("#emision").hidden = true;
-  $("#conductor").disabled = false;
-  $("#conductor").required = true;
-  $("#nombre").disabled = true;
-  $("#otro").disabled = true;
-  $("#cajaNombre").hidden = true;
-  $("#cajaOtro").hidden = true;
-  $("#centroCostos").value = "";
-  document.querySelectorAll(".hora").forEach(contenedor => {
-    const selects = [...contenedor.querySelectorAll("select")];
-    selects[0].value = "";
-    selects[1].value = "00";
-    selects[2].value = "";
-  });
-  document.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
-  document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
-  limitesFecha();
-  $("#fecha").value = $("#fecha").max;
-  $("#numeroBoleta").textContent = "";
-  window.scrollTo(0, 0);
+    if (ocupado) return;
+
+    $("#exito").close();
+
+    $("#revision").hidden = true;
+
+    form.hidden = false;
+
+    form.reset();
+
+    servicio = null;
+    pdfRegistrado = null;
+
+    ocupado = false;
+    validando = false;
+    ultimoConductor = "";
+
+    $("#lista").replaceChildren();
+
+    agregarPasajero();
+
+    $("#estado").textContent = "";
+
+    $("#estadoDirecciones").textContent = "";
+
+    $("#papel").replaceChildren();
+
+    $("#numeroBoleta").textContent = "";
+
+    $("#conductor").disabled = false;
+
+    $("#conductor").required = true;
+
+    activar(
+        $("#cajaNombre"),
+        $("#nombre"),
+        false
+    );
+
+    activar(
+        $("#cajaOtro"),
+        $("#otro"),
+        false
+    );
+
+    document.querySelectorAll(".hora").forEach(grupo => {
+        const campos = grupo.querySelectorAll("select");
+
+        campos[0].value = "";
+        campos[1].value = "00";
+        campos[2].value = "";
+    });
+
+    document.querySelectorAll(".invalido").forEach(campo => {
+        campo.classList.remove("invalido");
+        campo.removeAttribute("aria-invalid");
+    });
+
+    $("#guardar").disabled = false;
+    $("#corregir").disabled = false;
+    $("#registrar").disabled = false;
+    $("#revisar").disabled = false;
+
+    limitesFecha();
+
+    $("#fecha").value = $("#fecha").max;
+
+    window.scrollTo(0, 0);
 }
+
 $("#nuevoServicio").onclick = nuevoServicio;
+
 </script>
+
 </body>
 </html>
