@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="es-PE">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#103957">
-
 <title>Registro de servicios | Remisse Arequipa</title>
 
 <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
 
 <style>
-
 :root {
     --azul: #103957;
     --azul-boton: #12568b;
@@ -301,7 +297,7 @@ input[type="checkbox"] {
     color: var(--gris);
 }
 
-.horas-opcionales input {
+.horas-opcionales select {
     text-align: center;
     padding: 5px !important;
     font-size: 15px !important;
@@ -795,17 +791,13 @@ dialog::backdrop {
         font-size: 13px;
     }
 }
-
 </style>
-
 </head>
 
 <body>
 
 <header class="principal">
-
     <div class="encabezado">
-
         <div class="empresa-info">
             <h1>VITESSE LINE PERÚ S.A.C.</h1>
             <p><strong>RUC:</strong> 20602556825</p>
@@ -816,9 +808,7 @@ dialog::backdrop {
         <h2 class="titulo-principal">
             Registro de servicios
         </h2>
-
     </div>
-
 </header>
 
 <main>
@@ -826,11 +816,9 @@ dialog::backdrop {
 <form id="formulario" class="panel" novalidate>
 
     <fieldset>
-
         <legend>Datos del conductor</legend>
 
         <div class="grid-conductor">
-
             <label>
                 N.º de conductor
                 <input
@@ -849,17 +837,13 @@ dialog::backdrop {
                 Nombre del conductor de apoyo
                 <input id="nombre" disabled>
             </label>
-
         </div>
-
     </fieldset>
 
     <fieldset>
-
         <legend>Datos de la empresa</legend>
 
         <div class="grid grid-empresa">
-
             <label>
                 Empresa
                 <select id="empresa" required></select>
@@ -874,28 +858,22 @@ dialog::backdrop {
                 Centro de costos
                 <input id="centroCostos" disabled>
             </label>
-
         </div>
-
     </fieldset>
 
     <fieldset>
-
         <legend>Origen y horario del servicio</legend>
 
         <div class="grid">
-
             <label>
                 Lugar de origen
                 <select id="origen" required></select>
             </label>
 
             <div class="etiqueta">
-
                 Turno
 
                 <div class="turno" id="turnos">
-
                     <label>
                         <input
                             type="radio"
@@ -911,36 +889,30 @@ dialog::backdrop {
                             value="Noche">
                         <span>Noche</span>
                     </label>
-
                 </div>
-
             </div>
 
             <label class="full" id="cajaOtro" hidden>
                 Dirección de origen
                 <input id="otro" disabled>
             </label>
-
         </div>
 
         <div class="horario-general">
 
             <div class="horas-opcionales">
-
                 <label>
                     Hora pactada o reserva
-                    <input type="time" id="reserva">
+                    <select id="reserva"></select>
                 </label>
 
                 <label>
                     Llegada del móvil
-                    <input type="time" id="llegada">
+                    <select id="llegada"></select>
                 </label>
-
             </div>
 
             <div class="horas-principales">
-
                 <div class="hora-titulo">
                     Hora de inicio
                     <div class="hora" id="inicio"></div>
@@ -950,21 +922,17 @@ dialog::backdrop {
                     Hora de término
                     <div class="hora" id="fin"></div>
                 </div>
-
             </div>
 
         </div>
-
     </fieldset>
 
     <fieldset>
-
         <legend>Datos de los pasajeros</legend>
 
         <div id="lista"></div>
 
         <div class="acciones">
-
             <button
                 type="button"
                 class="btn-blanco"
@@ -978,31 +946,23 @@ dialog::backdrop {
                 id="validarDirecciones">
                 Validar DNI y direcciones
             </button>
-
         </div>
 
         <p
             class="estado"
             id="estadoDirecciones"
-            role="status">
-        </p>
-
+            role="status"></p>
     </fieldset>
 
     <fieldset>
-
         <legend>Observaciones</legend>
-
         <textarea id="observaciones" rows="2"></textarea>
-
     </fieldset>
 
     <fieldset>
-
         <legend>Detalle del servicio</legend>
 
         <div class="grid grid-detalle">
-
             <label>
                 Tarifa S/
                 <input id="tarifa" disabled>
@@ -1037,9 +997,7 @@ dialog::backdrop {
                 Firma del usuario
                 <input id="firma" disabled>
             </label>
-
         </div>
-
     </fieldset>
 
     <p class="nota">
@@ -1047,14 +1005,12 @@ dialog::backdrop {
     </p>
 
     <div class="acciones">
-
         <button
             type="submit"
             class="btn-azul"
             id="revisar">
             Revisar
         </button>
-
     </div>
 
 </form>
@@ -1062,32 +1018,24 @@ dialog::backdrop {
 <section id="revision" class="panel" hidden>
 
     <div class="cabecera-boleta">
-
         <div class="datos-boleta">
-
             <strong>VITESSE LINE PERÚ S.A.C.</strong>
-
             RUC 20602556825<br>
             Calle Corbacho 205 · Cercado, Arequipa<br>
             971 191 146 / 927 193 056<br>
             reservas@remissearequipa.com<br>
             administracion@remissearequipa.com
-
         </div>
 
         <div class="logos">
             <img src="./sgs" id="logoSgs" alt="SGS">
             <img src="./logo" id="logoRemisse" alt="Remisse Arequipa">
         </div>
-
     </div>
 
     <div class="titulo-boleta">
-
         <span>Boleta de servicio</span>
-
         <span id="numeroBoleta"></span>
-
     </div>
 
     <div id="papel"></div>
@@ -1097,7 +1045,6 @@ dialog::backdrop {
     </p>
 
     <div class="acciones-registro">
-
         <button
             type="button"
             class="btn-rojo"
@@ -1111,7 +1058,6 @@ dialog::backdrop {
             id="registrar">
             REGISTRAR
         </button>
-
     </div>
 
 </section>
@@ -1123,9 +1069,7 @@ dialog::backdrop {
 <template id="modelo">
 
     <div class="pasajero">
-
         <div class="pasajero-grid">
-
             <label>
                 DNI
                 <input
@@ -1140,28 +1084,21 @@ dialog::backdrop {
                 Dirección destino
                 <output class="destino"></output>
             </label>
-
         </div>
 
         <label class="check">
-
             <input
                 type="checkbox"
                 class="cambiar">
-
             La dirección del directorio no coincide
-
         </label>
 
         <label class="personal" hidden>
-
             Dirección de destino correcta
-
             <input
                 class="nueva"
                 placeholder="Ingrese la dirección correcta"
                 disabled>
-
         </label>
 
         <button
@@ -1169,13 +1106,11 @@ dialog::backdrop {
             type="button">
             Quitar pasajero
         </button>
-
     </div>
 
 </template>
 
 <dialog id="aviso">
-
     <p id="mensaje"></p>
 
     <button
@@ -1184,11 +1119,9 @@ dialog::backdrop {
         id="cerrarAviso">
         Entendido
     </button>
-
 </dialog>
 
 <dialog id="exito">
-
     <h2>REGISTRADO EXITOSAMENTE</h2>
 
     <p id="numeroExito"></p>
@@ -1208,11 +1141,9 @@ dialog::backdrop {
         id="nuevoServicio">
         Registrar nuevo servicio
     </button>
-
 </dialog>
 
 <script>
-
 "use strict";
 
 const ENDPOINTS = {
@@ -1294,6 +1225,31 @@ limitesFecha();
 
 $("#fecha").value = $("#fecha").max;
 
+const minutosServicio = ["00", "30"];
+
+for (const id of ["reserva", "llegada"]) {
+    const campo = document.getElementById(id);
+
+    campo.add(new Option("--:--", ""));
+
+    for (let hora = 0; hora < 24; hora++) {
+        const hora24 = String(hora).padStart(2, "0");
+
+        const hora12 = String(
+            hora % 12 || 12
+        ).padStart(2, "0");
+
+        const periodo = hora < 12 ? "AM" : "PM";
+
+        for (const minuto of minutosServicio) {
+            campo.add(new Option(
+                hora12 + ":" + minuto + " " + periodo,
+                hora24 + ":" + minuto
+            ));
+        }
+    }
+}
+
 function crearSelectoresHora(id) {
     const contenedor = document.getElementById(id);
 
@@ -1305,13 +1261,7 @@ function crearSelectoresHora(id) {
                 (_, i) => String(i + 1).padStart(2, "0")
             )
         ],
-        [
-            "Min",
-            Array.from(
-                { length: 60 },
-                (_, i) => String(i).padStart(2, "0")
-            )
-        ],
+        ["Min", minutosServicio],
         ["AM/PM", ["AM", "PM"]]
     ];
 
@@ -1329,10 +1279,14 @@ function crearSelectoresHora(id) {
             titulo + " de " + id
         );
 
-        opciones(campo, valores);
-
         if (indice === 1) {
+            valores.forEach(minuto => {
+                campo.add(new Option(minuto, minuto));
+            });
+
             campo.value = "00";
+        } else {
+            opciones(campo, valores);
         }
 
         etiqueta.append(campo);
@@ -1376,7 +1330,7 @@ const conductor = $("#conductor");
 
 function admitirConductor(texto) {
     return /^\d{0,3}$/.test(texto) &&
-           Number(texto) <= 120;
+        Number(texto) <= 120;
 }
 
 conductor.addEventListener("beforeinput", evento => {
@@ -1829,7 +1783,6 @@ async function validarDirecciones() {
 
     } catch (error) {
         $("#estadoDirecciones").textContent = error.message;
-
     } finally {
         ocupado = false;
 
@@ -1853,7 +1806,6 @@ function* errores() {
                 "Ingrese el nombre completo del conductor de apoyo."
             ];
         }
-
     } else {
         const numero = Number(valor("conductor"));
 
@@ -1921,7 +1873,9 @@ function* errores() {
         const fila = filas[i];
 
         const dni = fila.querySelector(".dni");
+
         const cambiar = fila.querySelector(".cambiar");
+
         const nueva = fila.querySelector(".nueva");
 
         if (!/^\d{8}$/.test(dni.value)) {
@@ -2102,67 +2056,86 @@ function bloquesBoleta() {
                 "Fecha de servicio",
                 "Centro de costos"
             ],
+
             filas: [[
                 servicio.empresa,
                 servicio.fechaServicio.split("-").reverse().join("/"),
                 servicio.centroCostos
             ]],
+
             anchos: [.37, .33, .30]
         },
+
         {
             encabezados: [
                 "Lugar de origen",
                 "Turno",
                 "Horario del servicio"
             ],
+
             filas: [[
                 servicio.lugarOrigen,
                 servicio.turno,
                 servicio.horarioServicio
             ]],
+
             anchos: [.36, .18, .46]
         },
+
         {
             encabezados: [
                 "Hora pactada o reserva",
                 "Llegada del móvil"
             ],
+
             filas: [[
                 servicio.horaPactada,
                 servicio.llegadaMovil
             ]],
+
             anchos: [.5, .5]
         },
+
         {
             encabezados: [
                 "N.º de conductor",
                 "Nombre del conductor de apoyo"
             ],
+
             filas: [[
                 servicio.numeroConductor,
                 servicio.nombreApoyo
             ]],
+
             anchos: [.33, .67]
         },
+
         {
             titulo: "Pasajeros"
         },
+
         {
             encabezados: [
                 "DNI",
                 "Dirección destino"
             ],
+
             filas: servicio.pasajeros.map(p => [
                 p.dni,
                 p.direccion
             ]),
+
             anchos: [.24, .76]
         },
+
         {
             encabezados: ["Observaciones"],
+
             filas: [[servicio.observaciones]],
+
             anchos: [1]
         },
+
         {
             encabezados: [
                 "Tarifa S/",
@@ -2170,25 +2143,30 @@ function bloquesBoleta() {
                 "Peaje S/",
                 "Total S/"
             ],
+
             filas: [[
                 "",
                 servicio.tiempoEspera,
                 servicio.peaje,
                 ""
             ]],
+
             anchos: [.23, .31, .23, .23]
         },
+
         {
             encabezados: [
                 "V.º B.º",
                 "Calidad del servicio",
                 "Firma del usuario"
             ],
+
             filas: [[
                 servicio.vistoBueno,
                 "",
                 firmaMovilidad()
             ]],
+
             anchos: [.24, .34, .42]
         }
     ];
@@ -2350,6 +2328,7 @@ function prepararLogo(img) {
         const recorte = document.createElement("canvas");
 
         recorte.width = derecha - izquierda + 1;
+
         recorte.height = abajo - arriba + 1;
 
         recorte.getContext("2d").drawImage(
@@ -2397,6 +2376,7 @@ async function agregarLogoPDF(doc, selector, x, y, w, h) {
     );
 
     const ancho = lienzo.width * escala;
+
     const alto = lienzo.height * escala;
 
     doc.addImage(
@@ -2424,9 +2404,11 @@ async function generarPDF() {
     });
 
     const ancho = doc.internal.pageSize.getWidth();
+
     const alto = doc.internal.pageSize.getHeight();
 
     const margen = 4;
+
     const util = ancho - margen * 2;
 
     const bloques = bloquesBoleta();
@@ -2496,6 +2478,7 @@ async function generarPDF() {
     );
 
     doc.setDrawColor(49, 73, 87);
+
     doc.setLineWidth(.3);
 
     doc.line(
@@ -2538,6 +2521,7 @@ async function generarPDF() {
                 }
 
                 y += 3.7 * escala;
+
                 continue;
             }
 
@@ -2586,6 +2570,7 @@ async function generarPDF() {
                     let x = margen;
 
                     doc.setDrawColor(145, 160, 169);
+
                     doc.setLineWidth(.14);
 
                     lineas.forEach((grupo, i) => {
@@ -2716,6 +2701,7 @@ async function registrarServicio() {
     ocupado = true;
 
     $("#registrar").disabled = true;
+
     $("#corregir").disabled = true;
 
     $("#registrar").textContent = "REGISTRANDO...";
@@ -2803,7 +2789,6 @@ async function registrarServicio() {
             $("#registrar").disabled = false;
             $("#corregir").disabled = false;
         }
-
     } finally {
         ocupado = false;
 
@@ -2869,7 +2854,6 @@ form.onsubmit = async evento => {
 
     } catch (error) {
         $("#estado").textContent = error.message;
-
     } finally {
         ocupado = false;
 
